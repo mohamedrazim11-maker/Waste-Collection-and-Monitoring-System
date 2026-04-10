@@ -30,7 +30,7 @@
         <br><br>
         <input type="text" name="username" placeholder="Enter Username" ><br><br>
         <input type="password" name="password" placeholder="Enter Password" ><br><br>
-        <button type="submit">Login</button>
+        <button type="submit">Register</button>
     </form>
 </div>
     
