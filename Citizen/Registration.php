@@ -1,5 +1,4 @@
 <?php
-<<<<<<< HEAD
 include "../db.php";
 
 $msg = "";
@@ -23,40 +22,6 @@ if (isset($_POST['register'])) {
 }
 ?>
 
-=======
-$nic = ''; $district = ''; $username = '';
-$db_error = '';
-
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $con = mysqli_connect("localhost", "root", "", "waste_management");
-    
-    if (!$con) { die("Connection failed: " . mysqli_connect_error()); }
-
-    // Sanitize data
-    $nic = mysqli_real_escape_string($con, $_POST['nicNUM']);
-    $district = mysqli_real_escape_string($con, $_POST['district']);
-    $username = mysqli_real_escape_string($con, trim($_POST['username']));
-    $password = $_POST['password'];
-
-    // Securely hash password
-    $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-    
-    $sql = "INSERT INTO citizens (nic, district, username, password) VALUES ('$nic', '$district', '$username', '$hashedPassword')";
-    
-    if (mysqli_query($con, $sql)) {
-        echo "<script>alert('Database Record Created!'); window.location='login.php';</script>";
-        exit();
-    } else {
-        if (mysqli_errno($con) == 1062) {
-            echo "<script>alert('Error: This NIC is already registered.');</script>";
-        } else {
-            $db_error = "Error: " . mysqli_error($con);
-        }
-    }
-    mysqli_close($con);
-}
-?>
->>>>>>> a0fbd10f2c5cb72e1f77a4920058434358217222
 <!DOCTYPE html>
 <html lang="en">
 <head>
