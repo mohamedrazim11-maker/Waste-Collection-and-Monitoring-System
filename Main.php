@@ -1,3 +1,22 @@
+<?php
+
+$servername="localhost";
+$username="root";
+$password="";
+
+$con=mysqli_connect($servername,$username,$password);
+
+if(!$con){
+    die("Connection failed:" . mysqli_error($con));
+}
+
+$sql="create database waste_managment";
+if(mysqli_query($con,$sql)){
+    echo "Database created successfully<br>";
+}//else{
+   // echo "Error creating database" . mysqli_error($con)."<br>";
+//}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -83,6 +102,7 @@
       <a href="#">Terms of Service</a>
       <a href="#">Privacy Policy</a>
     </div>
+    
 
     
     
