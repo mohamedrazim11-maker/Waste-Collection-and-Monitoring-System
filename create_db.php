@@ -1,8 +1,8 @@
 <?php
 
-$servername="localhost";
+/*$servername="localhost";
 $username="root";
-$password="123";
+$password="";
 
 $con=mysqli_connect($servername,$username,$password);
 
@@ -16,7 +16,7 @@ if(mysqli_query($con,$sql)){
 }else{
     echo "Error creating database" . mysqli_error($con)."<br>";
 }
-
+*/
 mysqli_select_db($con,"waste_managment");
 
 $sql="create table households(household_id int primary key auto_increment, name varchar(100), address text, phone varchar(15), area varchar(50))";
