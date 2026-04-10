@@ -25,7 +25,8 @@
             <option value="Colombo">Colombo</option>
             <option value="Gampaha">Kurunegala</option>
             <option value="Kalutara">Kalutara</option>
-            <option value="Kandy">Puttalam</option>
+            <option value="Puttalam">Puttalam</option>
+            <option value="Hambantota">Hambantota</option>
             <option value="Galle">Galle</option>
         </select>
         <br><br>
