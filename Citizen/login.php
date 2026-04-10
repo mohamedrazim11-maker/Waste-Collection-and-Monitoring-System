@@ -6,14 +6,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Citizen Login</title>
-    <style>
+    <!-- <style>
         body {
             font-family: Arial;
             text-align: center;
         }
 
         
-    </style>
+    </style> -->
+    <link rel="stylesheet" href="Citizen.css">
 </head>
 <body>
 
