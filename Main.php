@@ -1,3 +1,6 @@
+<?php
+include "conn.php"
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -52,7 +55,7 @@
           <div class="card-icon"><img src="assets/citizen.png" alt="Citizen"></div>
           <h2 class="card-title">Citizen Login</h2>
           <p class="card-desc">Access your personal civic services</p>
-          <a href="Citizen/complaint.html" class="card-btn btn-blue">LOG IN</a>
+          <a href="Citizen/login.php" class="card-btn btn-blue">LOG IN</a>
           <a href="Citizen/Registration.php" class="card-btn btn-grn">Register</a>
         </div>
 
@@ -83,9 +86,11 @@
       <a href="#">Terms of Service</a>
       <a href="#">Privacy Policy</a>
     </div>
+    
 
     
     
   </footer>
 </body>
 </html>
+<?php mysqli_close($con);?>
