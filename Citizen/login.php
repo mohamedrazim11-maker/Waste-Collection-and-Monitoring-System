@@ -22,10 +22,10 @@
 
 
     <form method="POST" action="login_process.php">
-        <input type="text" name="username" placeholder="Enter NIC Number" ><br><br>
-        <input type="password" name="password" placeholder="Enter Password" ><br><br>
-        <button type="submit">Login</button>
-    </form>
+    <input type="text" name="nicNUM" placeholder="Enter NIC Number" required><br><br>
+    <input type="password" name="password" placeholder="Enter Password" required><br><br>
+    <button type="submit" name="login_submit">Login</button>
+</form>
 </div>
 
 </body>
