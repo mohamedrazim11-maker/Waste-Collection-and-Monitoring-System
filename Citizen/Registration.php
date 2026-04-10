@@ -8,16 +8,7 @@ $username = '';
 // Check if form was submitted
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // 1. Database Connection
-    $servername = "localhost";
-    $db_user = "root";
-    $db_pass = "";
-    $dbname = "waste_managment"; // Matches your create_db.php name
-
-    $con = mysqli_connect($servername, $db_user, $db_pass, $dbname);
-
-    if (!$con) {
-        die("Connection failed: " . mysqli_connect_error());
-    }
+    include "../conn.php";
 
     // 2. Collect and sanitize data
     $nic = mysqli_real_escape_string($con, $_POST['nicNUM'] ?? '');

@@ -1,21 +1,5 @@
 <?php
-
-$servername="localhost";
-$username="root";
-$password="";
-
-$con=mysqli_connect($servername,$username,$password);
-
-if(!$con){
-    die("Connection failed:" . mysqli_error($con));
-}
-
-$sql="create database waste_managment";
-if(mysqli_query($con,$sql)){
-    echo "Database created successfully<br>";
-}//else{
-   // echo "Error creating database" . mysqli_error($con)."<br>";
-//}
+include "conn.php"
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -71,7 +55,7 @@ if(mysqli_query($con,$sql)){
           <div class="card-icon"><img src="assets/citizen.png" alt="Citizen"></div>
           <h2 class="card-title">Citizen Login</h2>
           <p class="card-desc">Access your personal civic services</p>
-          <a href="Citizen/complaint.html" class="card-btn btn-blue">LOG IN</a>
+          <a href="Citizen/login.php" class="card-btn btn-blue">LOG IN</a>
           <a href="Citizen/Registration.php" class="card-btn btn-grn">Register</a>
         </div>
 
@@ -109,3 +93,4 @@ if(mysqli_query($con,$sql)){
   </footer>
 </body>
 </html>
+<?php mysqli_close($con);?>
