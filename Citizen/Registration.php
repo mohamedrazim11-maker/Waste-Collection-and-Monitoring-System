@@ -7,13 +7,25 @@ $username = '';
 
 // Check if form was submitted
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // 1. Collect data
-    $nic = $_POST['nicNUM'] ?? '';
-    $district = $_POST['district'] ?? '';
-    $username = trim($_POST['username'] ?? '');
+    // 1. Database Connection
+    $servername = "localhost";
+    $db_user = "root";
+    $db_pass = "";
+    $dbname = "waste_managment"; // Matches your create_db.php name
+
+    $con = mysqli_connect($servername, $db_user, $db_pass, $dbname);
+
+    if (!$con) {
+        die("Connection failed: " . mysqli_connect_error());
+    }
+
+    // 2. Collect and sanitize data
+    $nic = mysqli_real_escape_string($con, $_POST['nicNUM'] ?? '');
+    $district = mysqli_real_escape_string($con, $_POST['district'] ?? '');
+    $username = mysqli_real_escape_string($con, trim($_POST['username'] ?? ''));
     $password = $_POST['password'] ?? '';
 
-    // 2. Validation 
+    // 3. Validation Logic
     if (empty($nic) || !preg_match("/^([0-9]{9}[Vv]|[0-9]{12})$/", $nic)) {
         $errors[] = "A valid NIC is required (9 digits + V or 12 digits).";
     }
@@ -27,18 +39,33 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $errors[] = "Password must be at least 6 characters.";
     }
 
-    // 3. Process Results
+    // 4. Process Results
     if (empty($errors)) {
+        // Secure the password
         $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
         
-        // Success Message - You can also add your DB INSERT here
-        echo "<div style='text-align:center; margin-top:50px; font-family:Arial;'>";
-        echo "<h2 style='color:green;'>Registration Successful!</h2>";
-        echo "Welcome, " . htmlspecialchars($username) . " from " . htmlspecialchars($district);
-        echo '<br><br><a href="login.php">Click here to Login</a>';
-        echo "</div>";
-        exit(); // Stop showing the form after success
+        // --- DB INSERT LOGIC START ---
+        $insert_sql = "INSERT INTO citizens (nic, district, username, password) 
+                       VALUES ('$nic', '$district', '$username', '$hashedPassword')";
+
+        if (mysqli_query($con, $insert_sql)) {
+            echo "<div style='text-align:center; margin-top:50px; font-family:Arial;'>";
+            echo "<h2 style='color:green;'>Registration Successful!</h2>";
+            echo "Welcome, " . htmlspecialchars($username) . " from " . htmlspecialchars($district);
+            echo '<br><br><a href="login.php">Click here to Login</a>';
+            echo "</div>";
+            mysqli_close($con);
+            exit(); 
+        } else {
+            if (mysqli_errno($con) == 1062) { // Error code for duplicate entry
+                $errors[] = "This NIC is already registered.";
+            } else {
+                $errors[] = "Database Error: " . mysqli_error($con);
+            }
+        }
+        // --- DB INSERT LOGIC END ---
     }
+    mysqli_close($con);
 }
 ?>
 
@@ -52,7 +79,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <script src="Registration.js" defer></script>
     <style>
         body { text-align: center; font-family: Arial, sans-serif; }
-        .reg_box { margin-top: 50px; display: inline-block; text-align: left; }
+        .reg_box { margin-top: 50px; display: inline-block; text-align: left; background: #f9f9f9; padding: 20px; border-radius: 8px; border: 1px solid #ddd; }
         .error-msg { color: red; margin-bottom: 15px; }
     </style>
 </head>
@@ -70,7 +97,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <?php endif; ?>
 
         <form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
-            
             <label>NIC Number:</label><br>
             <input type="text" name="nicNUM" placeholder="Enter NIC Number" value="<?php echo htmlspecialchars($nic); ?>"><br><br>
             
@@ -95,6 +121,5 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <button type="submit">Register</button>
         </form>
     </div>
-    
 </body>
 </html>

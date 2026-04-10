@@ -60,6 +60,19 @@ if(mysqli_query($con,$sql)){
 }else{
     echo "Error creating complaints table". mysqli_error($con)."<br>";
 }
+//temporary
+$sql = "CREATE TABLE IF NOT EXISTS citizens (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nic VARCHAR(12) NOT NULL UNIQUE,
+    district VARCHAR(50) NOT NULL,
+    username VARCHAR(100) NOT NULL,
+    password VARCHAR(255) NOT NULL
+)";
 
+if(mysqli_query($con, $sql)){
+    echo "citizens table created successfully <br>";
+} else {
+    echo "Error creating citizens table: " . mysqli_error($con) . "<br>";
+}
 
 ?>
