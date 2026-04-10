@@ -1,4 +1,14 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+$error = "";
 
+if (isset($_SESSION['error'])) {
+    $error = $_SESSION['error'];
+    unset($_SESSION['error']); 
+}
+?>
 
 <!DOCTYPE html>
 <html>
@@ -29,5 +39,23 @@
     </form>
 </div>
 
+<?php if($error != ""): ?>
+    <p style="color:red;">
+        <?php echo $error; ?>
+    </p>
+<?php endif; ?>
+
+
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+$error = "";
+
+if (isset($_SESSION['error'])) {
+    $error = $_SESSION['error'];
+    unset($_SESSION['error']); // remove after showing
+}
+?>
 </body>
 </html>
