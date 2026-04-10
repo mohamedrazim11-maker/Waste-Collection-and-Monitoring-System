@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Municipal Waste CollectionSystem | Citizen Registration</title>
+    <title>Municipal Waste Collection System | Citizen Registration</title>
     <link rel="stylesheet"href="Citizen.css">
+    <script src="Registration.js" defer></script>
     <style>
         body{
             text-align: center;
@@ -14,7 +15,7 @@
 <body>
 
     <div class="reg_box">
-    <h2>Citizen Registraion</h2>
+    <h2>Citizen Registration</h2>
 
 
     <form method="POST" action="login_process.php">
