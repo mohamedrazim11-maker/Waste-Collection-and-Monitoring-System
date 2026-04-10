@@ -18,13 +18,14 @@
     <h2>Citizen Registration</h2>
 
 
-  <form method="POST" action="login_process.php">
+<form method="POST" action="login_process.php">
     <input type="text" name="nicNUM" placeholder="Enter NIC Number"><br><br>
     
     <select name="district" required>
         <option value="">Select District</option>
         <option value="Colombo">Colombo</option>
-        <option value="Kurunegala">Kurunegala</option> <option value="Kalutara">Kalutara</option>
+        <option value="Kurunegala">Kurunegala</option>
+        <option value="Kalutara">Kalutara</option>
         <option value="Puttalam">Puttalam</option>
         <option value="Hambantota">Hambantota</option>
         <option value="Galle">Galle</option>
