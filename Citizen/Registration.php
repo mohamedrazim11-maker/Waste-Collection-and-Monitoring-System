@@ -1,3 +1,20 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Municipal Waste Collection System | Citizen Registration</title>
+    <link rel="stylesheet"href="Citizen.css">
+    <script src="Registration.js" defer></script>
+    <style>
+        body{
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="reg_box">
+    <h2>Citizen Registration</h2>
 <form method="POST" action="login_process.php">
     <input type="text" name="nicNUM" placeholder="Enter NIC Number"><br><br>
     
@@ -17,3 +34,6 @@
     
     <button type="submit">Register</button>
 </form>
+</div>
+</body>
+</html>
