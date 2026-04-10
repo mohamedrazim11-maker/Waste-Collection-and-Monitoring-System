@@ -7,13 +7,13 @@ $username = '';
 
 // Check if form was submitted
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // 1. Collect and sanitize data
+    // 1. Collect data
     $nic = $_POST['nicNUM'] ?? '';
     $district = $_POST['district'] ?? '';
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
 
-    // 2. Validation Logic
+    // 2. Validation 
     if (empty($nic) || !preg_match("/^([0-9]{9}[Vv]|[0-9]{12})$/", $nic)) {
         $errors[] = "A valid NIC is required (9 digits + V or 12 digits).";
     }
