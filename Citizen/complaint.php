@@ -1,3 +1,17 @@
+<?php
+session_start();
+include "../db.php";
+?>
+
+<?php
+session_start();
+include "../db.php";
+
+if (!isset($_SESSION['citizen'])) {
+    header("Location: login.php");
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -30,11 +44,12 @@
 
         <label>District</label>
         <select name="district" required>
-            <option value="">Select District</option>
             <option value="Colombo">Colombo</option>
-            <option value="Gampaha">Kurunegala</option>
+            <option value="Gampaha">Gampaha</option>
+            <option value="Kurunegala">Kurunegala</option>
             <option value="Kalutara">Kalutara</option>
-            <option value="Kandy">Puttalam</option>
+            <option value="Kandy">Kandy</option>
+            <option value="Puttalam">Puttalam</option>
             <option value="Galle">Galle</option>
         </select>
         <br><br>
