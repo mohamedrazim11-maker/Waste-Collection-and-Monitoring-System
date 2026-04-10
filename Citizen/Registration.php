@@ -23,7 +23,7 @@
         <select name="district" required>
             <option value="">Select District</option>
             <option value="Colombo">Colombo</option>
-            <option value="Gampaha">Kurunegala</option>
+            <option value="Kurunagala">Kurunegala</option>
             <option value="Kalutara">Kalutara</option>
             <option value="Puttalam">Puttalam</option>
             <option value="Hambantota">Hambantota</option>
