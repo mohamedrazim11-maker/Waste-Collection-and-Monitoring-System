@@ -20,10 +20,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 ?>
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>Citizen Login</title>
     <link rel="stylesheet" href="Citizen.css">
 </head>
+
 <body>
     <div class="reg_box">
         <h2>Citizen Login</h2>
@@ -37,4 +39,5 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </form>
     </div>
 </body>
+
 </html>
