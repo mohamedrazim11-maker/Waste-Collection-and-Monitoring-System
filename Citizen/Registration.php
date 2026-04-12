@@ -1,172 +1,120 @@
 <?php
-$nic = ''; $district = ''; $username = '';
-$db_error = '';
+$nic = '';
+$district = '';
+$username = '';
+$msg = '';
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $con = mysqli_connect("localhost", "root", "", "waste_management");
-    
-    if (!$con) { die("Connection failed: " . mysqli_connect_error()); }
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    include '../conn.php';
 
-    // Sanitize data
-    $nic = mysqli_real_escape_string($con, $_POST['nicNUM']);
-    $district = mysqli_real_escape_string($con, $_POST['district']);
-    $username = mysqli_real_escape_string($con, trim($_POST['username']));
-    $password = $_POST['password'];
+    $nic = trim($_POST['nicNUM'] ?? '');
+    $district = trim($_POST['district'] ?? '');
+    $username = trim($_POST['username'] ?? '');
+    $passwordInput = $_POST['password'] ?? '';
 
-    // Securely hash password
-    $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-    
-    $sql = "INSERT INTO citizens (nic, district, username, password) VALUES ('$nic', '$district', '$username', '$hashedPassword')";
-    
-    if (mysqli_query($con, $sql)) {
-        echo "<script>alert('Database Record Created!'); window.location='login.php';</script>";
-        exit();
+    if ($nic === '' || $district === '' || $username === '' || $passwordInput === '') {
+        $msg = 'Please fill all fields.';
     } else {
-        if (mysqli_errno($con) == 1062) {
-            echo "<script>alert('Error: This NIC is already registered.');</script>";
+        // Ensure citizens table exists and NIC remains unique.
+        $createTableSql = "CREATE TABLE IF NOT EXISTS citizens (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            nic VARCHAR(20) NOT NULL UNIQUE,
+            district VARCHAR(50) NOT NULL,
+            username VARCHAR(100) NOT NULL,
+            password VARCHAR(255) NOT NULL
+        )";
+        mysqli_query($con, $createTableSql);
+
+        $checkStmt = mysqli_prepare($con, 'SELECT id FROM citizens WHERE nic = ? LIMIT 1');
+        if ($checkStmt) {
+            mysqli_stmt_bind_param($checkStmt, 's', $nic);
+            mysqli_stmt_execute($checkStmt);
+            mysqli_stmt_store_result($checkStmt);
+
+            if (mysqli_stmt_num_rows($checkStmt) > 0) {
+                $msg = 'Error: This NIC is already registered.';
+            } else {
+                $hashedPassword = password_hash($passwordInput, PASSWORD_DEFAULT);
+                $insertStmt = mysqli_prepare($con, 'INSERT INTO citizens (nic, district, username, password) VALUES (?, ?, ?, ?)');
+
+                if ($insertStmt) {
+                    mysqli_stmt_bind_param($insertStmt, 'ssss', $nic, $district, $username, $hashedPassword);
+
+                    if (mysqli_stmt_execute($insertStmt)) {
+                        mysqli_stmt_close($insertStmt);
+                        mysqli_stmt_close($checkStmt);
+                        mysqli_close($con);
+                        header('Location: login.php?registered=1');
+                        exit();
+                    }
+
+                    if (mysqli_errno($con) == 1062) {
+                        $msg = 'Error: This NIC is already registered.';
+                    } else {
+                        $msg = 'Registration failed: ' . mysqli_error($con);
+                    }
+
+                    mysqli_stmt_close($insertStmt);
+                } else {
+                    $msg = 'Registration failed: ' . mysqli_error($con);
+                }
+            }
+
+            mysqli_stmt_close($checkStmt);
         } else {
-            $db_error = "Error: " . mysqli_error($con);
-    $nic = $_POST['nicNUM'];
-    $district = $_POST['district'];
-    $username = $_POST['username'];
-    $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
-
-    // Check if NIC already exists
-    $check = $conn->prepare("SELECT * FROM citizens WHERE nic=?");
-    $check->bind_param("s", $nic);
-    $check->execute();
-    $result = $check->get_result();
-
-    if ($result->num_rows > 0) {
-        $msg = "NIC already exists!";
-    } else {
-
-        // Insert new user
-        $stmt = $conn->prepare("INSERT INTO citizens (nic, district, username, password) VALUES (?, ?, ?, ?)");
-        $stmt->bind_param("ssss", $nic, $district, $username, $password);
-
-        if ($stmt->execute()) {
-            $msg = "Registered Successfully!";
-        } else {
-            $msg = "Registration Failed!";
+            $msg = 'Validation failed: ' . mysqli_error($con);
         }
     }
+
     mysqli_close($con);
 }
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Citizen Registration</title>
     <link rel="stylesheet" href="Citizen.css">
 </head>
+
 <body>
     <div class="reg_box">
-        <h2>Registration</h2>
+        <h2>Citizen Registration</h2>
+
+        <?php if ($msg !== '') { ?>
+            <p class="msg"><?php echo htmlspecialchars($msg); ?></p>
+        <?php } ?>
+
         <form method="POST" action="Registration.php">
             <label>NIC Number:</label>
-            <input type="text" name="nicNUM" placeholder="Enter NIC Number" value="<?php echo htmlspecialchars($nic); ?>">
-            
+            <input type="text" name="nicNUM" placeholder="Enter NIC Number" value="<?php echo htmlspecialchars($nic); ?>" required>
+
             <label>District:</label>
-            <select name="district">
+            <select name="district" required>
                 <option value="">Select District</option>
-                <option value="Colombo" <?php if($district == 'Colombo') echo 'selected'; ?>>Colombo</option>
-                <option value="Kurunegala" <?php if($district == 'Kurunegala') echo 'selected'; ?>>Kurunegala</option>
-                <option value="Kalutara" <?php if($district == 'Kalutara') echo 'selected'; ?>>Kalutara</option>
-                <option value="Puttalam" <?php if($district == 'Puttalam') echo 'selected'; ?>>Puttalam</option>
-                <option value="Hambantota" <?php if($district == 'Hambantota') echo 'selected'; ?>>Hambantota</option>
-                <option value="Galle" <?php if($district == 'Galle') echo 'selected'; ?>>Galle</option>
+                <option value="Colombo" <?php if ($district === 'Colombo') echo 'selected'; ?>>Colombo</option>
+                <option value="Kurunegala" <?php if ($district === 'Kurunegala') echo 'selected'; ?>>Kurunegala</option>
+                <option value="Kalutara" <?php if ($district === 'Kalutara') echo 'selected'; ?>>Kalutara</option>
+                <option value="Puttalam" <?php if ($district === 'Puttalam') echo 'selected'; ?>>Puttalam</option>
+                <option value="Hambantota" <?php if ($district === 'Hambantota') echo 'selected'; ?>>Hambantota</option>
+                <option value="Galle" <?php if ($district === 'Galle') echo 'selected'; ?>>Galle</option>
             </select>
-            
+
             <label>Username:</label>
-            <input type="text" name="username" placeholder="Enter Username" value="<?php echo htmlspecialchars($username); ?>">
-            
+            <input type="text" name="username" placeholder="Enter Username" value="<?php echo htmlspecialchars($username); ?>" required>
+
             <label>Password:</label>
-            <input type="password" name="password" placeholder="Enter Password">
-            
+            <input type="password" name="password" placeholder="Enter Password" required>
+
             <button type="submit">Register</button>
         </form>
+
+        <a href="login.php">Already have an account? Login</a>
     </div>
+
     <script src="Registration.js"></script>
-
-    <style>
-        body {
-            text-align: center;
-            font-family: Arial;
-            background: #f0f2f5;
-        }
-
-        .reg_box {
-            width: 350px;
-            margin: 80px auto;
-            padding: 25px;
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 0 10px #ccc;
-        }
-
-        input, select {
-            width: 95%;
-            padding: 10px;
-            margin: 8px 0;
-        }
-
-        button {
-            padding: 10px;
-            width: 100%;
-            background: green;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: darkgreen;
-        }
-
-        .msg {
-            color: green;
-            font-weight: bold;
-        }
-    </style>
-</head>
-
-<body>
-
-<div class="reg_box">
-
-    <h2>Citizen Registration</h2>
-
-    <?php if ($msg != "") { ?>
-        <p class="msg"><?php echo $msg; ?></p>
-    <?php } ?>
-
-    <form method="POST">
-
-        <input type="text" name="nicNUM" placeholder="Enter NIC Number" required>
-
-        <select name="district" required>
-            <option value="">Select District</option>
-            <option value="Colombo">Colombo</option>
-            <option value="Kurunegala">Kurunegala</option>
-            <option value="Kalutara">Kalutara</option>
-            <option value="Puttalam">Puttalam</option>
-            <option value="Galle">Galle</option>
-        </select>
-
-        <input type="text" name="username" placeholder="Enter Username" required>
-
-        <input type="password" name="password" placeholder="Enter Password" required>
-
-        <button type="submit" name="register">Register</button>
-
-    </form>
-
-    <a href="login.php">Already have an account? Login</a>
-
-</div>
-
 </body>
+
 </html>

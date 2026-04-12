@@ -1,28 +1,4 @@
 <?php
-<<<<<<< HEAD
-session_start();
-
-if(!isset($_SESSION['admin'])){
-    header("Location: login.php");
-    exit();
-}
-?>
-
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Admin Dashboard</title>
-</head>
-<body>
-
-<h1>Welcome Admin! </h1>
-
-<p>You are successfully logged in.</p>
-
-<a href="logout_process.php">Logout</a>
-
-</body>
-=======
 
 declare(strict_types=1);
 
@@ -280,5 +256,4 @@ function badge_class(string $status): string
     </div>
 </body>
 
->>>>>>> a0fbd10f2c5cb72e1f77a4920058434358217222
 </html>

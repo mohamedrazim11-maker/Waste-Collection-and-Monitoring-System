@@ -1,9 +1,7 @@
 <?php
-$conn = new mysqli("localhost", "root", "", "waste_system");
+require_once __DIR__ . '/conn.php';
 
-if ($conn->connect_error) {
-    die("Connection Failed: " . $conn->connect_error);
-}
+// Keep backward compatibility for files that use $conn.
+$conn = $con;
 
 session_start();
-?>
