@@ -1,12 +1,12 @@
 <?php
-session_start();
+/*session_start();
 include "../db.php";
 
 // Check login
 if (!isset($_SESSION['citizen'])) {
     header("Location: login.php");
     exit();
-}
+}*/
 ?>
 
 <!DOCTYPE html>
@@ -15,6 +15,7 @@ if (!isset($_SESSION['citizen'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Submit Complaint</title>
+    <script src="complaint.js" defer></script>
 
     <link rel="stylesheet" href="Citizen.css">
 

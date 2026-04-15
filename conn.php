@@ -1,7 +1,7 @@
 <?php
 $servername = 'localhost';
 $username = 'root';
-$password = 'Amjad@302';
+$password = '';
 
 // Canonical project DB name used by Main.php and admin/dashboard_data.php.
 $primaryDbName = 'waste_managment';
