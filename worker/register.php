@@ -1,72 +1,54 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Worker Registration</title>
-
-    <style>
-        body {
-            font-family: Arial;
-            text-align: center;
-        }
-
-        .reg_box {
-            width: 300px;
-            margin: auto;
-            padding: 20px;
-            border: 1px solid #ccc;
-            border-radius: 10px;
-        }
-
-        input, select {
-            width: 90%;
-            padding: 8px;
-            margin: 5px;
-        }
-
-        button {
-            padding: 10px;
-            width: 100%;
-        }
-    </style>
+    <link rel="stylesheet" href="workerReg.css">
+    <script src="Registration.js"></script>
 </head>
 
 <body>
+    <div class="reg_box">
+        <h2>Worker Registration</h2>
 
-<div class="reg_box">
-    <h2>Worker Registration</h2>
+    
 
-    <form method="POST" action="registration_process.php">
+        <form method="POST" action="registration_process.php">
+            <label>NIC Number:</label>
+            <input type="text" name="nicNUM" placeholder="Enter NIC Number" required>
 
-        <input type="text" name="nicNUM" placeholder="Enter NIC Number" required>
+            <label>District:</label>
+            <select name="district" required>
+                <option value="">Select District</option>
+                <option value="Colombo">Colombo</option>
+                <option value="Kurunegala" >Kurunegala</option>
+                <option value="Kalutara" >Kalutara</option>
+                <option value="Puttalam">Puttalam</option>
+                <option value="Hambantota">Hambatota</option>
+                <option value="Galle">Galle</option>
+            </select>
 
-        <select name="district" required>
-            <option value="">Select District</option>
-            <option value="Colombo">Colombo</option>
-            <option value="Kurunegala">Kurunegala</option>
-            <option value="Kalutara">Kalutara</option>
-            <option value="Puttalam">Puttalam</option>
-            <option value="Hambantota">Hambantota</option>
-            <option value="Galle">Galle</option>
-        </select>
+            <label>Username:</label>
+            <input type="text" name="username" placeholder="Enter Username" required>
+            <label>Email:</label>
+            <input type="text" name="email" placeholder="Example@gmail.com" required>
+            <label>Age:</label>
+            <input type="number" name="age" placeholder="Enter Age" required>
+            <label>Password:</label>
+            <input type="password" name="password" placeholder="Enter Password" required>
 
-        <input type="text" name="username" placeholder="Enter Username" required>
+            <button type="submit">Register</button>
+        </form>
 
-        <input type="email" name="email" placeholder="Enter Email" required>
+        <a href="login.php">Already have an account? Login</a>
+    </div>
 
-        <input type="number" name="age" placeholder="Enter Age" required>
-
-        <input type="password" name="password" placeholder="Enter Password" required>
-
-        <button type="submit" name="register">Register</button>
-
-    </form>
-
-    <br>
-    <a href="login.php">Already have an account? Login</a>
-
-</div>
-
+    
 </body>
+
 </html>
+
+
