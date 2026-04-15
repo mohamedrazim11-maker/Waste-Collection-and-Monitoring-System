@@ -80,6 +80,7 @@ function badge_class(string $status): string
                 </div>
             </div>
             <div class="topbar-actions">
+                <a href="workers.php" class="btn-workers">Manage Workers</a>
                 <div class="chip">Signed in as <?php echo htmlspecialchars($adminUser, ENT_QUOTES, 'UTF-8'); ?></div>
                 <a href="logout.php" class="btn-logout">Logout</a>
             </div>
