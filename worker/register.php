@@ -43,7 +43,7 @@
             <button type="submit">Register</button>
         </form>
 
-        <a href="login.php">Already have an account? Login</a>
+        <a href="login.php" style="color:blue;">Already have an account? Login</a>
     </div>
 
     
