@@ -91,7 +91,7 @@ if (!isset($_SESSION['citizen'])) {
         <label>Complaint</label>
         <textarea name="complaint" rows="5" required></textarea>
 
-        <button type="submit">Submit Complaint</button>
+        <button type="submit" >Submit Complaint</button>
 
     </form>
 
@@ -99,3 +99,4 @@ if (!isset($_SESSION['citizen'])) {
 
 </body>
 </html>
+

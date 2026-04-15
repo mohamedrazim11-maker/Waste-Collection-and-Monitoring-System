@@ -2,7 +2,7 @@
 mysqli_report(MYSQLI_REPORT_OFF); 
 $servername = 'localhost';
 $username = 'root';
-$password = '';
+$password = '123';
 
 // Canonical project DB name used by Main.php and admin/dashboard_data.php.
 $primaryDbName = 'waste_managment';
