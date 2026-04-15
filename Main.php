@@ -79,7 +79,7 @@ if (mysqli_query($con, $sql)) {
         <div class="card">
           <div class="card-icon"><img src="assets/administrative.png" alt="Admin"></div>
           <h2 class="card-title">Administrator Login</h2>
-          <p class="card-desc">System oversight &amp; configuration</p><br>
+          <p class="card-desc">System configuration</p><br>
           <a href="admin/login.php" class="card-btn btn-navy">LOG IN</a>
         </div>
 
