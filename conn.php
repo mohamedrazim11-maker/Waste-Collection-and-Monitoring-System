@@ -1,5 +1,6 @@
 <?php
-$servername = '127.0.0.1';
+mysqli_report(MYSQLI_REPORT_OFF);
+$servername = 'localhost';
 $username = 'root';
 $password = '';
 
