@@ -34,7 +34,7 @@
             <label>Username:</label>
             <input type="text" name="username" placeholder="Enter Username" required>
             <label>Email:</label>
-            <input type="text" name="email" placeholder="Example@gmail.com" required>
+            <input type="email" name="email" placeholder="Example@gmail.com" required>
             <label>Age:</label>
             <input type="number" name="age" placeholder="Enter Age" required>
             <label>Password:</label>
