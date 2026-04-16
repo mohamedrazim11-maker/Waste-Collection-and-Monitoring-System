@@ -13,7 +13,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($row = mysqli_fetch_assoc($result)) {
         if ($password==$row['password']) {
             $_SESSION['user'] = $row['name'];
-            header("Location: dashboard.php");
+            header("Location: complaint.php");
             exit();
         } else {
             $error = "Invalid Password!";
