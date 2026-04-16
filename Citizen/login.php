@@ -5,7 +5,7 @@ $error = '';
 
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    include "../conn.php";
+    $con=mysqli_connect("localhost","root","","waste_managment");
     $nic = mysqli_real_escape_string($con, $_POST['nicNUM']);
     $password = $_POST['password'];
 

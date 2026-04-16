@@ -23,7 +23,8 @@ if(mysqli_num_rows($result)>0){
 
     $insert="UPDATE staff set staff_name='$username',district='$district',email='$email',age=$age,password='$password' WHERE nic='$nic'";
     if(mysqli_query($conn,$insert)){
-
+  
+          header("Location: login.php");
 
     }      
     else{
@@ -34,6 +35,7 @@ if(mysqli_num_rows($result)>0){
 else{
 
 }
+         header("Location: login.php");
 
 }
 

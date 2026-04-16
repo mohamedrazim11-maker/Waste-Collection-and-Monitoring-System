@@ -142,11 +142,11 @@ if (mysqli_query($con, $sql)) {
   //   echo "Error creating collection_records table". mysqli_error($con)."<br>";
 }
 
-$sql = "create table IF NOT EXISTS complaints(complaint_id int primary key auto_increment, household_id int, description text, complaint_date date, status varchar(20), foreign key(household_id) references households(household_id))";
-if (mysqli_query($con, $sql)) {
+//$sql = "create table IF NOT EXISTS complaints(complaint_id int primary key auto_increment, household_id int, description text, complaint_date date, status varchar(20), foreign key(household_id) references households(household_id))";
+//if (mysqli_query($con, $sql)) {
   //  echo "complaints table created successfully <br>";
-} else {
+//} else {
   //  echo "Error creating complaints table". mysqli_error($con)."<br>";
-}
+//}
 ?>
 <?php mysqli_close($con); ?>
