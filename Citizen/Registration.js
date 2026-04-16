@@ -1,9 +1,9 @@
 document.querySelector("form").addEventListener("submit", function(e){
-  e.preventDefault();
+  
 
-let nic = document.querySelector('[name="nicNUM"]').value;
+let nic = document.querySelector('[name="nic"]').value;
 let district = document.querySelector('[name="district"]').value;
-let username = document.querySelector('[name="username"]').value;
+let username = document.querySelector('[name="name"]').value;
 let password = document.querySelector('[name="password"]').value;
 let nicPattern = /^[0-9]{9}[Vv]$|^[0-9]{12}$/;
 let isValid = true;
@@ -27,9 +27,9 @@ if (nic===""){
 }  if (password.length < 6){
     alert("Password must be at least 6 characters!");
     isValid = false;
-} if (isValid){
-    alert("Registration successful!");
+} 
+if(!isValid){
+    e.preventDefault();
 }
-
 
 });

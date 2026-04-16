@@ -7,12 +7,12 @@ $error = '';
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $con=mysqli_connect("localhost","root","","waste_managment");
     $nic = mysqli_real_escape_string($con, $_POST['nicNUM']);
-    $password = $_POST['password'];
+    $password = md5($_POST['password']);
 
-    $result = mysqli_query($con, "SELECT * FROM citizens WHERE nic='$nic'");
+    $result = mysqli_query($con, "SELECT * FROM households WHERE nic='$nic'");
     if ($row = mysqli_fetch_assoc($result)) {
-        if (password_verify($password, $row['password'])) {
-            $_SESSION['user'] = $row['username'];
+        if ($password==$row['password']) {
+            $_SESSION['user'] = $row['name'];
             header("Location: dashboard.php");
             exit();
         } else {

@@ -107,7 +107,7 @@ if (mysqli_query($con, $sql)) {
 <?php
 mysqli_select_db($con, "waste_managment");
 
-$sql = "create table IF NOT EXISTS households(household_id int primary key auto_increment, name varchar(100), address text, phone varchar(15), area varchar(50))";
+$sql = "create table IF NOT EXISTS households(household_id int primary key auto_increment,nic varchar(100) unique, name varchar(100),district varchar(100), phone varchar(15),password varchar(50))";
 if (mysqli_query($con, $sql)) {
   //  echo "households table created successfully <br>";
 } else {
@@ -142,11 +142,11 @@ if (mysqli_query($con, $sql)) {
   //   echo "Error creating collection_records table". mysqli_error($con)."<br>";
 }
 
-//$sql = "create table IF NOT EXISTS complaints(complaint_id int primary key auto_increment, household_id int, description text, complaint_date date, status varchar(20), foreign key(household_id) references households(household_id))";
-//if (mysqli_query($con, $sql)) {
-  //  echo "complaints table created successfully <br>";
-//} else {
-  //  echo "Error creating complaints table". mysqli_error($con)."<br>";
-//}
+$sql = "create table IF NOT EXISTS complaints(complaint_id int primary key auto_increment, household_id int, description text, complaint_date date, status varchar(20), foreign key(household_id) references households(household_id))";
+if (mysqli_query($con, $sql)) {
+   echo "complaints table created successfully <br>";
+   } else {
+    echo "Error creating complaints table". mysqli_error($con)."<br>";
+}
 ?>
 <?php mysqli_close($con); ?>
