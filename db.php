@@ -5,3 +5,12 @@ require_once __DIR__ . '/conn.php';
 $conn = $con;
 
 session_start();
+
+
+//wokers database connection
+$conn = mysqli_connect("localhost", "root", "", "worker_db");
+
+if (!$conn) {
+    die("Connection Failed: " . mysqli_connect_error());
+}
+?>

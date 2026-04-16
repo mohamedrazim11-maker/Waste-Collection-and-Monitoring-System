@@ -25,6 +25,7 @@
         <button type="submit">Login</button>
     </form>
 </div>
-
+<br>
+<a href="register.php" style="color:blue;">Create an Account</a>
 </body>
 </html>
