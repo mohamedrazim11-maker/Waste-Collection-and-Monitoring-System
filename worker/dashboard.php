@@ -1,13 +1,13 @@
 <?php
-session_start();
+//session_start();
 
 
-if (!isset($_SESSION['worker'])) {
+/*if (!isset($_SESSION['worker'])) {
     header("Location: login.php");
     exit();
 }
 
-$worker = $_SESSION['worker'];
+$worker = $_SESSION['worker'];*/
 ?>
 
 <!DOCTYPE html>
@@ -21,7 +21,7 @@ $worker = $_SESSION['worker'];
 
 <h2>Worker Dashboard</h2>
 
-<p>Welcome, <?php echo $worker; ?> </p>
+<p>Welcome, </p>
 
 <hr>
 

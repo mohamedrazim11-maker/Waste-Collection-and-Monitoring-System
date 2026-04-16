@@ -16,7 +16,7 @@
 
     
 
-        <form method="POST" action="registration_process.php">
+        <form method="POST" action="register_process_sample.php">
             <label>NIC Number:</label>
             <input type="text" name="nicNUM" placeholder="Enter NIC Number" required>
 

@@ -8,7 +8,7 @@ session_start();
 
 
 //wokers database connection
-$conn = mysqli_connect("localhost", "root", "", "worker_db");
+$conn = mysqli_connect("localhost", "root", "", "waste_managment");
 
 if (!$conn) {
     die("Connection Failed: " . mysqli_connect_error());

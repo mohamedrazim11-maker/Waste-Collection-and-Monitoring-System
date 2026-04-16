@@ -1,5 +1,5 @@
 <?php
-
+/*
 include "conn.php";
 
 $sql = "create database waste_managment";

@@ -2,28 +2,28 @@
 <?php
 session_start();
 
-include "db.php";
+$conn=mysqli_connect("localhost","root","","waste_managment");
 
 if (isset($_POST['login'])) {
 
-    $username = $_POST['username'];
+    $nic = $_POST['nic'];
 
-    $password = $_POST['password'];
+    $password = md5($_POST['password']);
 
-    $sql = "SELECT * FROM workers WHERE username='$username'";
+    $sql = "SELECT * FROM staff WHERE nic='$nic'";
     $result = mysqli_query($conn, $sql);
 
     if (mysqli_num_rows($result) > 0) {
 
         $row = mysqli_fetch_assoc($result);
 
-        if (password_verify($password, $row['password'])) {
+        if ($row['password']==$password) {
 
-            $_SESSION['worker'] = $username;
+           // $_SESSION['worker'] = $username;
             echo "Login Successful!";
 
 
-            // header("Location: dashboard.php");
+             header("Location: dashboard.php");
 
         } else {
             echo "Wrong Password!";

@@ -2,13 +2,13 @@ document.querySelector("form").addEventListener("submit", function(e) {
     e.preventDefault();
 
     
-    let username = document.querySelector('[name="username"]').value;
+    let username = document.querySelector('[name="nic"]').value;
     let password = document.querySelector('[name="password"]').value;
     
     let isValid = true;
 
     if (username===""){
-        alert("Username is required!");
+        alert("NIC Number is required!");
         isValid = false;
 
     }
