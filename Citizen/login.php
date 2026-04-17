@@ -41,7 +41,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <input type="text" name="nicNUM" placeholder="Enter NIC Number" required>
             <label>Password:</label>
             <input type="password" name="password" placeholder="Enter Password" required>
-            <button type="submit">Login</button>
+            <button type="submit">Login</button><br><br>
+           <a href="main.php"> <button type="button">Main</button></a>
+            </form>
         </form>
     </div>
 </body>

@@ -65,11 +65,10 @@ if ($messageKey === 'logged_out') {
                 <input id="password" type="password" name="password" placeholder="Enter password" required>
 
                 <button type="submit">Login</button>
+                <a href="main.php"> <button type="button">Main</button></a>
             </form>
 
-            <div class="hint-box">
-                <span>Temporary credentials enabled for demo.</span>
-            </div>
+            
         </div>
     </section>
 </body>

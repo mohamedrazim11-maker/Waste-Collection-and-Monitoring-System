@@ -13,8 +13,17 @@
 <body>
     <div class="reg_box">
         <h2>Citizen Registration</h2>
-
-   
+          <?php
+           if(isset($_GET['msg'])){
+               if($_GET['msg'] == "success"){
+                   echo "<p style='color:green;'>Registration successful!</p>";
+               }
+               elseif($_GET['msg'] == "notfound"){
+                   echo "<p style='color:green;'>NIC not found!</p>";
+              }
+           }
+?>
+        
 
         <form method="POST" action="Registration_sample.php">
             <label>NIC Number:</label>
