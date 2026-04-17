@@ -1,35 +1,66 @@
-document.querySelector("form").addEventListener("submit", function(e){
-  
+function showError(input, message) {
+    let existing = input.parentNode.querySelector(".error");
+    if (existing) existing.remove();
 
-let nic = document.querySelector('[name="nic"]').value;
-let district = document.querySelector('[name="district"]').value;
-let username = document.querySelector('[name="name"]').value;
-let password = document.querySelector('[name="password"]').value;
-let nicPattern = /^[0-9]{9}[Vv]$|^[0-9]{12}$/;
-let isValid = true;
+    let span = document.createElement("span");
+    span.className = "error";
+    span.style.color = "red";
+    span.style.fontSize = "12px";
+    span.style.display = "block";
+    span.innerText = message;
 
-
-if (nic===""){
-    alert("Nic is required!");
-    isValid = false;
-} if (nic !== "" && !nicPattern.test(nic)) {
-    alert("Invalid NIC! Use format: 952345678V or 199523456789");
-    isValid = false;
-}  if (district===""){
-    alert("Select a district!");
-    isValid = false;     
-}  if (username===""){
-    alert("Username is required!");
-    isValid = false;
-}  if (password===""){
-    alert("Password is required!");
-    isValid = false;
-}  if (password.length < 6){
-    alert("Password must be at least 6 characters!");
-    isValid = false;
-} 
-if(!isValid){
-    e.preventDefault();
+    input.insertAdjacentElement("afterend", span);
 }
+
+function clearErrors() {
+    document.querySelectorAll(".error").forEach(e => e.remove());
+}
+
+document.querySelector("form").addEventListener("submit", function(e) {
+
+    let nicInput = document.querySelector('[name="nic"]');
+    let districtInput = document.querySelector('[name="district"]');
+    let usernameInput = document.querySelector('[name="name"]');
+    let passwordInput = document.querySelector('[name="password"]');
+
+    let nic = nicInput.value;
+    let district = districtInput.value;
+    let username = usernameInput.value;
+    let password = passwordInput.value;
+
+    clearErrors();
+
+    let nicPattern = /^[0-9]{9}[Vv]$|^[0-9]{12}$/;
+    let isValid = true;
+
+    if (nic === "") {
+        showError(nicInput, "NIC is required!");
+        isValid = false;
+    } else if (!nicPattern.test(nic)) {
+        showError(nicInput, "Invalid NIC! Use format: 952345678V or 199523456789");
+        isValid = false;
+    }
+
+    if (district === "") {
+        showError(districtInput, "Please select a district!");
+        isValid = false;
+    }
+
+    if (username === "") {
+        showError(usernameInput, "Username is required!");
+        isValid = false;
+    }
+
+    if (password === "") {
+        showError(passwordInput, "Password is required!");
+        isValid = false;
+    } else if (password.length < 6) {
+        showError(passwordInput, "Password must be at least 6 characters!");
+        isValid = false;
+    }
+
+    if (!isValid) {
+        e.preventDefault();
+    }
 
 });
