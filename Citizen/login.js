@@ -1,24 +1,46 @@
-document.querySelector("form").addEventListener("submit", function(e){
+function showError(input, message) {
+    let existing = input.parentNode.querySelector(".error");
+    if (existing) existing.remove();
+
+    let span = document.createElement("span");
+    span.className = "error";
+    span.style.color = "red";
+    span.style.fontSize = "12px";
+    span.style.display = "block";
+    span.innerText = message;
+
+    input.insertAdjacentElement("afterend", span);
+}
+
+function clearErrors() {
+    document.querySelectorAll(".error").forEach(e => e.remove());
+}
+
+document.querySelector("form").addEventListener("submit", function(e) {
     e.preventDefault();
 
-let nic = document.querySelector('[name ="nicNUM"]').value;
-let password = document.querySelector('[name="password"]').value;    
+    let nicInput = document.querySelector('[name="nicNUM"]');
+    let passwordInput = document.querySelector('[name="password"]');
 
-let isValid = true;
+    let nic = nicInput.value;
+    let password = passwordInput.value;
 
-if (nic===""){
-    alert("NIC is required!");
-    isValid=false;
+    clearErrors();
 
-}
+    let isValid = true;
 
-if (password===""){
-    alert("Password is required!");
-    isValid=false;
+    if (nic === "") {
+        showError(nicInput, "NIC is required!");
+        isValid = false;
+    }
 
-}
+    if (password === "") {
+        showError(passwordInput, "Password is required!");
+        isValid = false;
+    }
 
-if (isValid){
-    this.submit();
-}
+    if (isValid) {
+        this.submit();
+    }
+
 });
