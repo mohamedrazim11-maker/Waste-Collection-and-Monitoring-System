@@ -1,3 +1,22 @@
+function showError(input, message) {
+    let existing = input.parentNode.querySelector(".error");
+    if (existing) existing.remove();
+
+    let span = document.createElement("span");
+    span.className = "error";
+    span.style.color = "red";
+    span.style.fontSize = "12px";
+    span.style.display = "block";
+    span.innerText = message;
+
+    input.insertAdjacentElement("afterend", span);
+}
+
+function clearErrors() {
+    document.querySelectorAll(".error").forEach(e => e.remove());
+}
+
+
 let textarea = document.querySelector('[name="complaint"]');
 
 if (textarea) {
@@ -22,53 +41,63 @@ if (textarea) {
 document.querySelector("form").addEventListener("submit", function(e) {
     e.preventDefault();
 
-    let nic = document.querySelector('[name="nic"]').value;
-    let name = document.querySelector('[name="name"]').value;
-    let contact = document.querySelector('[name="contact"]').value;
-    let district = document.querySelector('[name="district"]').value;
-    let area = document.querySelector('[name="area"]').value;
-    let complaint = document.querySelector('[name="complaint"]').value;
+    let nicInput = document.querySelector('[name="nic"]');
+    let nameInput = document.querySelector('[name="name"]');
+    let contactInput = document.querySelector('[name="contact"]');
+    let districtInput = document.querySelector('[name="district"]');
+    let areaInput = document.querySelector('[name="area"]');
+    let complaintInput = document.querySelector('[name="complaint"]');
+
+    let nic = nicInput.value;
+    let name = nameInput.value;
+    let contact = contactInput.value;
+    let district = districtInput.value;
+    let area = areaInput.value;
+    let complaint = complaintInput.value;
+
+    clearErrors();
 
     let nicPattern = /^[0-9]{9}[Vv]$|^[0-9]{12}$/;
     let contactPattern = /^0[0-9]{9}$/;
+
     let isValid = true;
 
     if (nic === "") {
-        alert("NIC is required!");
+        showError(nicInput, "NIC is required!");
         isValid = false;
     } else if (!nicPattern.test(nic)) {
-        alert("Invalid NIC! Use format: 952345678V or 199523456789");
+        showError(nicInput, "Invalid NIC! Use format: 952345678V or 199523456789");
         isValid = false;
     }
 
     if (name === "") {
-        alert("Full name is required!");
+        showError(nameInput, "Full name is required!");
         isValid = false;
     }
 
     if (contact === "") {
-        alert("Contact is required!");
+        showError(contactInput, "Contact is required!");
         isValid = false;
     } else if (!contactPattern.test(contact)) {
-        alert("Invalid contact! Example: 0771234567");
+        showError(contactInput, "Invalid contact! Example: 0771234567");
         isValid = false;
     }
 
     if (district === "") {
-        alert("Please select a district!");
+        showError(districtInput, "Please select a district!");
         isValid = false;
     }
 
     if (area === "") {
-        alert("Area is required!");
+        showError(areaInput, "Area is required!");
         isValid = false;
     }
 
     if (complaint === "") {
-        alert("Complaint is required!");
+        showError(complaintInput, "Complaint is required!");
         isValid = false;
     } else if (complaint.length > 500) {
-        alert("Complaint must be less than 500 characters!");
+        showError(complaintInput, "Complaint must be less than 500 characters!");
         isValid = false;
     }
 
