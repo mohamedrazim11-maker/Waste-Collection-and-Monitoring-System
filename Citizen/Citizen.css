@@ -11,8 +11,9 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        height: 100vh;
+        height: 130vh;
         margin: 0;
+        
     }
     .reg_box {
         background: white;
@@ -26,6 +27,13 @@
 
     .login-logo {
     width: 90px;
+    border-radius: 12px;
+    display: block;
+    margin: 0 auto 4px;
+    }
+
+    .reg-logo {
+    width: 75px;
     border-radius: 12px;
     display: block;
     margin: 0 auto 4px;
@@ -109,4 +117,18 @@
     select {
         background-color: white;
         cursor: pointer;
+    }
+
+    .loginlink {
+    margin-top: 1rem;
+    }
+
+    .loginlink a {
+    font-size: 0.88rem;
+    color: #1a73e8;
+    text-decoration: none;
+    }
+
+    .loginlink a:hover {
+    text-decoration: underline;
     }
