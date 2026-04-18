@@ -39,6 +39,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <body>
     <div class="reg_box">
+        <div class="logo">
+             <img src="../assets/logo.png" alt="Municipal Waste logo" class="login-logo">
+        </div>
         <h2>Citizen Login</h2>
         <?php if ($error !== '') echo "<p style='color:red;'>$error</p>"; ?>
         <form method="POST" action="login.php">
