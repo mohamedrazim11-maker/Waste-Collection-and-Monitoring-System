@@ -12,6 +12,9 @@
 
 <body>
     <div class="reg_box">
+        <div class="logo">
+            <img src="../assets/logo.png" alt="Municipal Waste logo" class="reg-logo">
+        </div>
         <h2>Worker Registration</h2>
 
     
@@ -43,8 +46,9 @@
             <button type="submit" class="register-btn">Register</button>
         </form>
            
-
-        <a href="login.php" style="color:blue;">Already have an account? Login</a>
+        <div class="loginlink">
+        <a href="login.php">Already have an account? Login</a>
+        </div>
     </div>
 
     
