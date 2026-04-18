@@ -10,6 +10,8 @@ start_admin_session();
 
 $adminUser = (string)($_SESSION['admin_username'] ?? 'admin');
 $errorMessage = '';
+$successMessage = (string)($_GET['message'] ?? '');
+$formError = (string)($_GET['error'] ?? '');
 
 $kpis = [
     'households' => 0,
@@ -26,14 +28,48 @@ $vehicleBreakdown = [];
 $recentComplaints = [];
 $areaSchedules = [];
 $recentCollections = [];
+$assignableComplaints = [];
+$availableWorkersByDistrict = [];
+$availableVehiclesByDistrict = [];
+$selectedComplaintId = 0;
+$selectedWorkerId = 0;
+$selectedVehicleId = 0;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $action = (string)($_POST['action'] ?? '');
+    $selectedComplaintId = (int)($_POST['complaint_id'] ?? 0);
+    $selectedWorkerId = (int)($_POST['worker_id'] ?? 0);
+    $selectedVehicleId = (int)($_POST['vehicle_id'] ?? 0);
+
+    if ($action === 'assign_resources') {
+        try {
+            $db = admin_db_connection();
+            ensure_assignment_schema($db);
+            $assignment = assign_resources_for_complaint($db, $selectedComplaintId, $selectedWorkerId, $selectedVehicleId);
+
+            if ($assignment['ok'] === true) {
+                header('Location: dashboard.php?' . http_build_query(['message' => $assignment['message']]));
+                exit();
+            }
+
+            $formError = (string)$assignment['message'];
+        } catch (Throwable $exception) {
+            $formError = 'Unable to complete assignment at the moment.';
+        }
+    }
+}
 
 try {
     $db = admin_db_connection();
+    ensure_assignment_schema($db);
     $kpis = get_dashboard_kpis($db);
     $vehicleBreakdown = get_vehicle_status_breakdown($db);
     $recentComplaints = get_recent_complaints($db);
     $areaSchedules = get_area_schedule_summary($db);
     $recentCollections = get_recent_collection_records($db);
+    $assignableComplaints = get_assignable_pending_complaints($db);
+    $availableWorkersByDistrict = get_available_workers_by_district($db);
+    $availableVehiclesByDistrict = get_available_vehicles_by_district($db);
 } catch (Throwable $exception) {
     $errorMessage = 'Dashboard data is currently unavailable. Please verify database setup.';
 }
@@ -99,6 +135,80 @@ function badge_class(string $status): string
                 <section class="alert"><?php echo htmlspecialchars($errorMessage, ENT_QUOTES, 'UTF-8'); ?></section>
             <?php endif; ?>
 
+            <?php if ($successMessage !== ''): ?>
+                <section class="message message-success"><?php echo htmlspecialchars($successMessage, ENT_QUOTES, 'UTF-8'); ?></section>
+            <?php endif; ?>
+
+            <?php if ($formError !== ''): ?>
+                <section class="message message-error"><?php echo htmlspecialchars($formError, ENT_QUOTES, 'UTF-8'); ?></section>
+            <?php endif; ?>
+
+            <section class="panel assign-panel">
+                <div class="panel-header">
+                    <h2>Assign Complaint to Worker and Vehicle</h2>
+                    <span>Only currently available resources are shown</span>
+                </div>
+
+                <form method="POST" class="assign-form">
+                    <input type="hidden" name="action" value="assign_resources">
+
+                    <label for="complaint_id">Pending Complaint</label>
+                    <select id="complaint_id" name="complaint_id" required>
+                        <option value="">Select complaint</option>
+                        <?php foreach ($assignableComplaints as $complaint): ?>
+                            <?php
+                            $complaintDistrict = trim((string)($complaint['district'] !== '' ? $complaint['district'] : $complaint['area']));
+                            ?>
+                            <option value="<?php echo (int)$complaint['complaint_id']; ?>" data-district="<?php echo htmlspecialchars($complaintDistrict, ENT_QUOTES, 'UTF-8'); ?>" <?php echo $selectedComplaintId === (int)$complaint['complaint_id'] ? 'selected' : ''; ?>>
+                                #<?php echo (int)$complaint['complaint_id']; ?> |
+                                <?php echo htmlspecialchars((string)($complaint['district'] !== '' ? $complaint['district'] : 'Unknown district'), ENT_QUOTES, 'UTF-8'); ?> |
+                                <?php echo htmlspecialchars((string)($complaint['household_name'] !== '' ? $complaint['household_name'] : 'Unknown household'), ENT_QUOTES, 'UTF-8'); ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+
+                    <label for="worker_id">Available Worker</label>
+                    <select id="worker_id" name="worker_id" required>
+                        <option value="">Select worker</option>
+                        <?php foreach ($availableWorkersByDistrict as $district => $workers): ?>
+                            <optgroup label="<?php echo htmlspecialchars((string)$district, ENT_QUOTES, 'UTF-8'); ?>">
+                                <?php foreach ($workers as $worker): ?>
+                                    <option value="<?php echo (int)$worker['staff_id']; ?>" data-district="<?php echo htmlspecialchars((string)$worker['district'], ENT_QUOTES, 'UTF-8'); ?>" <?php echo $selectedWorkerId === (int)$worker['staff_id'] ? 'selected' : ''; ?>>
+                                        <?php echo htmlspecialchars((string)($worker['staff_name'] !== '' ? $worker['staff_name'] : 'Worker #' . $worker['staff_id']), ENT_QUOTES, 'UTF-8'); ?>
+                                        <?php if ((string)$worker['role'] !== ''): ?>
+                                            (<?php echo htmlspecialchars((string)$worker['role'], ENT_QUOTES, 'UTF-8'); ?>)
+                                        <?php endif; ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </optgroup>
+                        <?php endforeach; ?>
+                    </select>
+
+                    <label for="vehicle_id">Available Vehicle</label>
+                    <select id="vehicle_id" name="vehicle_id" required>
+                        <option value="">Select vehicle</option>
+                        <?php foreach ($availableVehiclesByDistrict as $district => $vehicles): ?>
+                            <optgroup label="<?php echo htmlspecialchars((string)$district, ENT_QUOTES, 'UTF-8'); ?>">
+                                <?php foreach ($vehicles as $vehicle): ?>
+                                    <option value="<?php echo (int)$vehicle['vehicle_id']; ?>" data-district="<?php echo htmlspecialchars((string)$vehicle['district'], ENT_QUOTES, 'UTF-8'); ?>" <?php echo $selectedVehicleId === (int)$vehicle['vehicle_id'] ? 'selected' : ''; ?>>
+                                        <?php echo htmlspecialchars((string)$vehicle['vehicle_number'], ENT_QUOTES, 'UTF-8'); ?>
+                                        <?php if ((string)$vehicle['type'] !== ''): ?>
+                                            (<?php echo htmlspecialchars((string)$vehicle['type'], ENT_QUOTES, 'UTF-8'); ?>)
+                                        <?php endif; ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </optgroup>
+                        <?php endforeach; ?>
+                    </select>
+
+                    <p class="form-note">Worker and vehicle must be in the same district as the selected complaint.</p>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Assign and Create Record</button>
+                    </div>
+                </form>
+            </section>
+
             <section class="kpi-grid">
                 <article class="kpi-card">
                     <p class="kpi-label">Households</p>
@@ -138,6 +248,7 @@ function badge_class(string $status): string
                                 <tr>
                                     <th>ID</th>
                                     <th>Household</th>
+                                    <th>Phone Number</th>
                                     <th>Area</th>
                                     <th>Date</th>
                                     <th>Status</th>
@@ -146,13 +257,14 @@ function badge_class(string $status): string
                             <tbody>
                                 <?php if (count($recentComplaints) === 0): ?>
                                     <tr>
-                                        <td colspan="5" class="empty-row">No complaints found.</td>
+                                        <td colspan="6" class="empty-row">No complaints found.</td>
                                     </tr>
                                 <?php else: ?>
                                     <?php foreach ($recentComplaints as $complaint): ?>
                                         <tr>
                                             <td>#<?php echo $complaint['complaint_id']; ?></td>
                                             <td><?php echo htmlspecialchars($complaint['household_name'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                            <td><?php echo htmlspecialchars($complaint['contact'], ENT_QUOTES, 'UTF-8'); ?></td>
                                             <td><?php echo htmlspecialchars($complaint['area'], ENT_QUOTES, 'UTF-8'); ?></td>
                                             <td><?php echo htmlspecialchars($complaint['complaint_date'], ENT_QUOTES, 'UTF-8'); ?></td>
                                             <td><span class="<?php echo badge_class($complaint['status']); ?>"><?php echo htmlspecialchars($complaint['status'], ENT_QUOTES, 'UTF-8'); ?></span></td>
@@ -228,6 +340,8 @@ function badge_class(string $status): string
                                     <th>ID</th>
                                     <th>Household</th>
                                     <th>Area</th>
+                                    <th>Worker</th>
+                                    <th>Vehicle</th>
                                     <th>Timestamp</th>
                                     <th>Status</th>
                                 </tr>
@@ -235,7 +349,7 @@ function badge_class(string $status): string
                             <tbody>
                                 <?php if (count($recentCollections) === 0): ?>
                                     <tr>
-                                        <td colspan="5" class="empty-row">No collection records found.</td>
+                                        <td colspan="7" class="empty-row">No collection records found.</td>
                                     </tr>
                                 <?php else: ?>
                                     <?php foreach ($recentCollections as $record): ?>
@@ -243,6 +357,8 @@ function badge_class(string $status): string
                                             <td>#<?php echo $record['collection_id']; ?></td>
                                             <td><?php echo htmlspecialchars($record['household_name'], ENT_QUOTES, 'UTF-8'); ?></td>
                                             <td><?php echo htmlspecialchars($record['area'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                            <td><?php echo htmlspecialchars((string)($record['worker_name'] !== '' ? $record['worker_name'] : '-'), ENT_QUOTES, 'UTF-8'); ?></td>
+                                            <td><?php echo htmlspecialchars((string)($record['vehicle_number'] !== '' ? $record['vehicle_number'] : '-'), ENT_QUOTES, 'UTF-8'); ?></td>
                                             <td><?php echo htmlspecialchars($record['timestamp'], ENT_QUOTES, 'UTF-8'); ?></td>
                                             <td><span class="<?php echo badge_class($record['status']); ?>"><?php echo htmlspecialchars($record['status'], ENT_QUOTES, 'UTF-8'); ?></span></td>
                                         </tr>
@@ -255,6 +371,59 @@ function badge_class(string $status): string
             </section>
         </main>
     </div>
+
+    <script>
+        (function() {
+            const complaintSelect = document.getElementById('complaint_id');
+            const workerSelect = document.getElementById('worker_id');
+            const vehicleSelect = document.getElementById('vehicle_id');
+
+            if (!complaintSelect || !workerSelect || !vehicleSelect) {
+                return;
+            }
+
+            function normalizeDistrict(value) {
+                return String(value || '').trim().toLowerCase();
+            }
+
+            function filterByDistrict(selectElement, districtValue) {
+                const target = normalizeDistrict(districtValue);
+                const options = Array.from(selectElement.querySelectorAll('option'));
+
+                options.forEach((option, index) => {
+                    if (index === 0) {
+                        option.hidden = false;
+                        return;
+                    }
+
+                    const optionDistrict = normalizeDistrict(option.getAttribute('data-district'));
+                    const shouldShow = target === '' || optionDistrict === target;
+                    option.hidden = !shouldShow;
+
+                    if (!shouldShow && option.selected) {
+                        selectElement.selectedIndex = 0;
+                    }
+                });
+
+                const groups = Array.from(selectElement.querySelectorAll('optgroup'));
+                groups.forEach((group) => {
+                    const visibleChildren = Array.from(group.querySelectorAll('option')).some((option) => !option.hidden);
+                    group.hidden = !visibleChildren;
+                });
+            }
+
+            function onComplaintChange() {
+                const selectedOption = complaintSelect.options[complaintSelect.selectedIndex];
+                const selectedDistrict = selectedOption ? selectedOption.getAttribute('data-district') : '';
+
+                filterByDistrict(workerSelect, selectedDistrict);
+                filterByDistrict(vehicleSelect, selectedDistrict);
+            }
+
+            complaintSelect.addEventListener('change', onComplaintChange);
+            onComplaintChange();
+        })();
+    </script>
 </body>
 
 </html>
