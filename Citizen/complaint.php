@@ -55,6 +55,12 @@ if (!isset($_SESSION['citizen'])) {
         }
     </style>
 </head>
+<?php
+$nic=$_GET['nic'];
+$district=$_GET['district'];
+$name=$_GET['name'];
+?>
+
 
 <body>
 
@@ -65,24 +71,17 @@ if (!isset($_SESSION['citizen'])) {
     <form action="submit_complaint.php" method="POST">
         
         <label>NIC Number</label>
-        <input type="text" name="nic" required>
+        <input type="text" name="nic" value="<?php echo $nic?>">
 
-        <label>Full Name</label>
-        <input type="text" name="name" required>
+        <label>Name</label>
+        <input type="text" name="name" value="<?php echo $name ?>" >
 
         <label>Contact Number</label>
         <input type="text" name="contact" required>
 
         <label>District</label>
         <select name="district" required>
-            <option value="">Select District</option>
-            <option value="Colombo">Colombo</option>
-            <option value="Gampaha">Gampaha</option>
-            <option value="Kurunegala">Kurunegala</option>
-            <option value="Kalutara">Kalutara</option>
-            <option value="Kandy">Kandy</option>
-            <option value="Puttalam">Puttalam</option>
-            <option value="Galle">Galle</option>
+            <option value="<?php $district ?>"><?php echo $district ?> </option>
         </select>
 
         <label>Area</label>

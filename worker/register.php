@@ -34,14 +34,15 @@
             <label>Username:</label>
             <input type="text" name="username" placeholder="Enter Username" required>
             <label>Email:</label>
-            <input type="email" name="email" placeholder="Example@gmail.com" required>
+            <input type="text" name="email" placeholder="Example@gmail.com" required>
             <label>Age:</label>
             <input type="number" name="age" placeholder="Enter Age" required>
             <label>Password:</label>
             <input type="password" name="password" placeholder="Enter Password" required>
 
-            <button type="submit">Register</button>
+            <button type="submit" class="register-btn">Register</button>
         </form>
+           
 
         <a href="login.php" style="color:blue;">Already have an account? Login</a>
     </div>

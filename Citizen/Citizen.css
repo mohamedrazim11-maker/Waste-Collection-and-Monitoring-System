@@ -55,12 +55,10 @@
         margin-bottom: 5px;
         color: #555;
     }
-
-    /* Primary Button matching the Purple "Register" button in screenshot */
-    button {
+        .return{
         width: 100%;
         padding: 12px;
-        background-color: #6c5ce7; /* The purple color from your screenshot */
+        background-color: #d20a0a; /* The purple color from your screenshot */
         color: white;
         border: none;
         border-radius: 8px;
@@ -71,8 +69,26 @@
         text-transform: uppercase;
     }
 
-    button:hover {
+    /* Primary Button matching the Purple "Register" button in screenshot */
+    .login {
+        width: 100%;
+        padding: 12px;
+        background-color: #585ae1; /* The purple color from your screenshot */
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        text-transform: uppercase;
+    }
+
+    .login:hover {
         background-color: #5849c4; /* Slightly darker purple on hover */
+    }
+    .return:hover {
+        background-color: #b41a1a; /* Slightly darker purple on hover */
     }
 
     /* Visual Polish for Select menu */

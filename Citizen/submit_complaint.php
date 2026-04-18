@@ -14,6 +14,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $sql = "INSERT INTO complaints (household_nic, household_name, contact, district, area, complaint_text) 
             VALUES ('$nic', '$name', '$contact', '$district', '$area', '$complaint')";
+            
 
     if (mysqli_query($con, $sql)) {
         echo "<script>alert('Complaint submitted successfully!'); window.location.href='complaint.php';</script>";

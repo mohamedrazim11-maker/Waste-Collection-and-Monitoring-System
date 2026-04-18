@@ -11,9 +11,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $result = mysqli_query($con, "SELECT * FROM households WHERE nic='$nic'");
     if ($row = mysqli_fetch_assoc($result)) {
+        $dis=$row['district'];
+        $id=$row['nic'];
+        $name=$row['name'];
         if ($password==$row['password']) {
             $_SESSION['user'] = $row['name'];
-            header("Location: complaint.php");
+           header("Location: complaint.php?nic=".$id."&district=".$dis.
+           "&name=".$name);
+          exit();
             exit();
         } else {
             $error = "Invalid Password!";
@@ -41,8 +46,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <input type="text" name="nicNUM" placeholder="Enter NIC Number" required>
             <label>Password:</label>
             <input type="password" name="password" placeholder="Enter Password" required>
-            <button type="submit">Login</button><br><br>
-           <a href="main.php"> <button type="button">Main</button></a>
+            <button type="submit" class="login">Login</button><br><br>
+           <a href="../Main.php"> <button type="button" class="return">Back To Main</button></a>
             </form>
         </form>
     </div>

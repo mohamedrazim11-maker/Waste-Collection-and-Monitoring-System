@@ -1,10 +1,7 @@
 <?php
 
-$conn=mysqli_connect("localhost","root","","waste_managment");
-if(!$conn){
-    die("Connection error : ".$conn->error);
+include '../conn.php'; 
 
-}
 $nic=$_POST['nic'];
 $district=$_POST['district'];
 $username=$_POST['name'];

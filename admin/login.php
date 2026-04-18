@@ -65,7 +65,7 @@ if ($messageKey === 'logged_out') {
                 <input id="password" type="password" name="password" placeholder="Enter password" required>
 
                 <button type="submit">Login</button>
-                <a href="main.php"> <button type="button">Main</button></a>
+                <a href="../Main.php"> <button type="button" class>Main</button></a>
             </form>
 
             
