@@ -5,11 +5,12 @@
     }
 
     body {
-        background-color: #f4f7f6; /* Light gray background to make the box pop */
+        background:linear-gradient(130deg, rgba(27, 44, 29, 0.82), rgba(27, 44, 29, 0.6)),
+        url('../assets/background.png') center/cover no-repeat;
         display: flex;
         justify-content: center;
         align-items: center;
-        height: 100vh;
+        height: 150vh;
         margin: 0;
     }
     .reg_box {
@@ -20,6 +21,13 @@
         width: 100%;
         max-width: 400px;
         text-align: center;
+    }
+
+    .reg-logo {
+    width: 80px;
+    border-radius: 12px;
+    display: block;
+    margin: 0 auto 4px;
     }
 
     h2 {
@@ -45,7 +53,7 @@
     }
 
     input:focus, select:focus {
-        border-color: #4CAF50; /* Green focus */
+        border-color: #2eb032; /* Green focus */
     }
 
     label {
@@ -61,7 +69,7 @@
     button {
         width: 100%;
         padding: 12px;
-        background-color: #6c5ce7; /* The purple color from your screenshot */
+        background-color: #2eb032; /* The purple color from your screenshot */
         color: white;
         border: none;
         border-radius: 8px;
@@ -73,11 +81,27 @@
     }
 
     button:hover {
-        background-color: #5849c4; /* Slightly darker purple on hover */
+        transform: translateY(-2px);
+        background-color: #2eb032;
+        box-shadow: 0 8px 20px rgba(15, 134, 21, 0.35);
     }
 
     /* Visual Polish for Select menu */
     select {
         background-color: white;
         cursor: pointer;
+    }
+
+    .loginlink {
+    margin-top: 1rem;
+    }
+
+    .loginlink a {
+    font-size: 0.88rem;
+    color: #1a73e8;
+    text-decoration: none;
+    }
+
+    .loginlink a:hover {
+    text-decoration: underline;
     }

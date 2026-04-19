@@ -12,6 +12,9 @@
 
 <body>
     <div class="reg_box">
+        <div class="logo">
+             <img src="../assets/logo.png" alt="Municipal Waste logo" class="reg-logo">
+        </div>
         <h2>Citizen Registration</h2>
           <?php
            if(isset($_GET['msg'])){
@@ -46,10 +49,11 @@
             <label>Password:</label>
             <input type="password" name="password" placeholder="Enter Password" required>
 
-            <button type="submit">Register</button>
+            <button type="submit" class="return" >Register</button>
         </form>
-
+        <div class="loginlink">
         <a href="login.php">Already have an account? Login</a>
+        </div>
     </div>
 
     <script src="Registration.js" ></script>

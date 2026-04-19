@@ -5,12 +5,15 @@
     }
 
     body {
-        background-color: #f4f7f6; /* Light gray background to make the box pop */
+        background:
+        linear-gradient(130deg, rgba(27, 44, 29, 0.82), rgba(27, 44, 29, 0.6)),
+        url('../assets/background.png') center/cover no-repeat;
         display: flex;
         justify-content: center;
         align-items: center;
-        height: 100vh;
+        height: 120vh;
         margin: 0;
+        
     }
     .reg_box {
         background: white;
@@ -22,9 +25,24 @@
         text-align: center;
     }
 
+    .login-logo {
+    width: 90px;
+    border-radius: 12px;
+    display: block;
+    margin: 0 auto 4px;
+    }
+
+    .reg-logo {
+    width: 75px;
+    border-radius: 12px;
+    display: block;
+    margin: 0 auto 4px;
+    }
+
+
     h2 {
-        color: #333;
-        margin-bottom: 30px;
+        color: #211f1f;
+        margin-bottom: 32px;
         text-transform: uppercase;
         letter-spacing: 1px;
     }
@@ -44,7 +62,7 @@
     }
 
     input:focus, select:focus {
-        border-color: #4CAF50; /* Green focus */
+        border-color: #2eb032; /* Green focus */
     }
 
     label {
@@ -58,7 +76,7 @@
         .return{
         width: 100%;
         padding: 12px;
-        background-color: #d20a0a; /* The purple color from your screenshot */
+        background-color: #2eb032; /* The purple color from your screenshot */
         color: white;
         border: none;
         border-radius: 8px;
@@ -73,7 +91,7 @@
     .login {
         width: 100%;
         padding: 12px;
-        background-color: #585ae1; /* The purple color from your screenshot */
+        background-color: #2eb032; /* The purple color from your screenshot */
         color: white;
         border: none;
         border-radius: 8px;
@@ -85,14 +103,32 @@
     }
 
     .login:hover {
-        background-color: #5849c4; /* Slightly darker purple on hover */
+        transform: translateY(-2px);
+        background-color: #2eb032;
+        box-shadow: 0 8px 20px rgba(15, 134, 21, 0.35);
     }
     .return:hover {
-        background-color: #b41a1a; /* Slightly darker purple on hover */
+        transform: translateY(-2px);
+        background-color: #2eb032;
+        box-shadow: 0 8px 20px rgba(15, 134, 21, 0.35);
     }
 
     /* Visual Polish for Select menu */
     select {
         background-color: white;
         cursor: pointer;
+    }
+
+    .loginlink {
+    margin-top: 1rem;
+    }
+
+    .loginlink a {
+    font-size: 0.88rem;
+    color: #1a73e8;
+    text-decoration: none;
+    }
+
+    .loginlink a:hover {
+    text-decoration: underline;
     }
