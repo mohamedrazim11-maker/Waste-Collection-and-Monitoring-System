@@ -1,12 +1,12 @@
 <?php
-/*session_start();
+session_start();
 include "../db.php";
 
-// Check login
+ //Check login
 if (!isset($_SESSION['citizen'])) {
     header("Location: login.php");
-    exit();
-}*/
+    exit();}
+
 ?>
 
 <!DOCTYPE html>

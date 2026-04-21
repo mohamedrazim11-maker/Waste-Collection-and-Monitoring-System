@@ -56,7 +56,7 @@
         </div>
     </div>
 
-    <script src="Registration.js" ></script>
+    <script src="" ></script>
 </body>
    
 
