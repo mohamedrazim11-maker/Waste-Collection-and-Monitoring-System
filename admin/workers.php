@@ -77,6 +77,11 @@ function nic_is_used(mysqli $con, string $nic, int $excludeId = 0): bool
     return $result && mysqli_fetch_assoc($result) !== null;
 }
 
+function hash_worker_password(string $password): string
+{
+    return md5($password);
+}
+
 ensure_staff_schema($con);
 
 $message = (string)($_GET['message'] ?? '');
@@ -100,9 +105,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $workerId = (int)($_POST['staff_id'] ?? 0);
         $role = trim((string)($_POST['role'] ?? ''));
         $nic = trim((string)($_POST['nic'] ?? ''));
+        $password = trim((string)($_POST['password'] ?? ''));
 
         if ($nic === '') {
             redirect_with_message('error', 'NIC is required.');
+        }
+
+        if ($workerId === 0 && $password === '') {
+            redirect_with_message('error', 'Password is required for new workers.');
         }
 
         if (nic_is_used($con, $nic, $workerId)) {
@@ -110,19 +120,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if ($workerId > 0) {
-            $statement = mysqli_prepare($con, 'UPDATE staff SET role = ?, nic = ? WHERE staff_id = ?');
-            if ($statement) {
-                mysqli_stmt_bind_param($statement, 'ssi', $role, $nic, $workerId);
-                mysqli_stmt_execute($statement);
-                redirect_with_message('message', 'Worker record updated successfully.');
+            if ($password !== '') {
+                $statement = mysqli_prepare($con, 'UPDATE staff SET role = ?, nic = ?, password = ? WHERE staff_id = ?');
+                if ($statement) {
+                    $hashedPassword = hash_worker_password($password);
+                    mysqli_stmt_bind_param($statement, 'sssi', $role, $nic, $hashedPassword, $workerId);
+                    mysqli_stmt_execute($statement);
+                    redirect_with_message('message', 'Worker record updated successfully.');
+                }
+            } else {
+                $statement = mysqli_prepare($con, 'UPDATE staff SET role = ?, nic = ? WHERE staff_id = ?');
+                if ($statement) {
+                    mysqli_stmt_bind_param($statement, 'ssi', $role, $nic, $workerId);
+                    mysqli_stmt_execute($statement);
+                    redirect_with_message('message', 'Worker record updated successfully.');
+                }
             }
 
             redirect_with_message('error', 'Unable to update worker record.');
         }
 
-        $statement = mysqli_prepare($con, 'INSERT INTO staff (role, nic) VALUES (?, ?)');
+        $statement = mysqli_prepare($con, 'INSERT INTO staff (role, nic, password) VALUES (?, ?, ?)');
         if ($statement) {
-            mysqli_stmt_bind_param($statement, 'ss', $role, $nic);
+            $hashedPassword = hash_worker_password($password);
+            mysqli_stmt_bind_param($statement, 'sss', $role, $nic, $hashedPassword);
             mysqli_stmt_execute($statement);
             redirect_with_message('message', 'Worker registered successfully.');
         }
@@ -158,6 +179,7 @@ $submitLabel = $editingWorker ? 'Update Worker' : 'Register Worker';
 $formStaffId = $editingWorker['staff_id'] ?? 0;
 $formRole = (string)($editingWorker['role'] ?? '');
 $formNic = (string)($editingWorker['nic'] ?? '');
+$formPassword = '';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -209,7 +231,6 @@ $formNic = (string)($editingWorker['nic'] ?? '');
                 <article class="workers-panel">
                     <div class="panel-header">
                         <h2><?php echo htmlspecialchars($formTitle, ENT_QUOTES, 'UTF-8'); ?></h2>
-                        <span>Only NIC and role can be managed by admin</span>
                     </div>
                     <form method="POST" class="worker-form">
                         <input type="hidden" name="action" value="save">
@@ -220,6 +241,9 @@ $formNic = (string)($editingWorker['nic'] ?? '');
 
                         <label for="nic">NIC</label>
                         <input id="nic" type="text" name="nic" value="<?php echo htmlspecialchars($formNic, ENT_QUOTES, 'UTF-8'); ?>" placeholder="Enter NIC" required>
+
+                        <label for="password">Password</label>
+                        <input id="password" type="password" name="password" value="<?php echo htmlspecialchars($formPassword, ENT_QUOTES, 'UTF-8'); ?>" placeholder="<?php echo $editingWorker ? 'Enter a new password to change it' : 'Create a password for the worker'; ?>" <?php echo $editingWorker ? '' : 'required'; ?>>
 
                         <div class="form-actions">
                             <button type="submit" class="btn-primary"><?php echo htmlspecialchars($submitLabel, ENT_QUOTES, 'UTF-8'); ?></button>
