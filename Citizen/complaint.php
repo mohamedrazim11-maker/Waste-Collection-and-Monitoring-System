@@ -1,11 +1,6 @@
 <?php
-session_start();
-include "../db.php";
 
- //Check login
-if (!isset($_SESSION['citizen'])) {
-    header("Location: login.php");
-    exit();}
+include "../db.php";
 
 ?>
 
