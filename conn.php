@@ -1,7 +1,7 @@
 <?php
 $servername = 'localhost';
 $username = 'root';
-$password = 'Amjad@302';
+$password = '';
 $dbname = 'waste_managment';
 
 

@@ -18,7 +18,7 @@ $password=md5($_POST['password']);
 
  if(mysqli_num_rows($result1)==0){
 
-     $sql="INSERT INTO households ('nic','name','district','password')
+     $sql="INSERT INTO households (nic,name,district,password)
                                      VALUES ('$nic','$username','$district','$password')";
      
        if(mysqli_query($conn,$sql)){
@@ -26,14 +26,14 @@ $password=md5($_POST['password']);
           exit();  
        }                              
        else{
-         header("Location: Registration.php?msg=notfound");
+         header("Location: Registration.php?msg=error");
          exit();
        }                              
 }
-//else{
+else{
     
- ////   header("Location: Registration.php?msg=notfound");
- //   exit();
-//}
+    header("Location: Registration.php?msg=avail");
+   exit();
+     }
 
 ?>

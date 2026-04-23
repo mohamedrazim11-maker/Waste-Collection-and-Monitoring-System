@@ -21,8 +21,11 @@
                if($_GET['msg'] == "success"){
                    echo "<p style='color:green;'>Registration successful!</p>";
                }
-               elseif($_GET['msg'] == "notfound"){
-                   echo "<p style='color:green;'>NIC not found!</p>";
+               elseif($_GET['msg'] == "error"){
+                   echo "<p style='color:red;'>Cannot Register</p>";
+              }
+              elseif($_GET['msg'] == "avail"){
+                   echo "<p style='color:red;'>Already Registered</p>";
               }
            }
 ?>
