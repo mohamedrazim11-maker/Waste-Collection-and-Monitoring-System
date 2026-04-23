@@ -16,6 +16,22 @@
             <img src="../assets/logo.png" alt="Municipal Waste logo" class="reg-logo">
         </div>
         <h2>Worker Registration</h2>
+        <?php
+           if(isset($_GET['msg'])){
+               if($_GET['msg'] == "Reg"){
+                   echo "<p style='color:green;'>Registration successful!</p>";
+               }
+               elseif($_GET['msg'] == "error"){
+                   echo "<p style='color:red;'>Cannot Register</p>";
+              }
+              elseif($_GET['msg'] == "not_found"){
+                   echo "<p style='color:red;'>NIC Not Found</p>";
+              }
+              elseif($_GET['msg'] == "allreg"){
+                   echo "<p style='color:red;'>All Ready Registered</p>";
+              }
+           }
+?>
 
     
 
