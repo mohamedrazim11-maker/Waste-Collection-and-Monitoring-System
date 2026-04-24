@@ -75,8 +75,8 @@ $name=$_GET['name'];
         <input type="text" name="contact" required>
 
         <label>District</label>
-        <select name="district" required>
-            <option value="<?php $district ?>"><?php echo $district ?> </option>
+        <select name="district" >
+            <option value="<?php echo $district ?>"><?php echo $district ?> </option>
         </select>
 
         <label>Area</label>

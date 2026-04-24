@@ -6,7 +6,6 @@ $conn=mysqli_connect("localhost","root","","waste_managment");
 if (isset($_POST['login'])) {
 
     $nic = $_POST['nic'];
-
     $password = md5($_POST['password']);
 
     $sql = "SELECT * FROM staff WHERE nic='$nic'";
@@ -21,8 +20,10 @@ if (isset($_POST['login'])) {
 
         if ($row['password']==$password) {
 
-        
-             header("Location: complaint.php");
+             $name=$row['name'];
+             $district=$row['district'];
+             header("Location: complaint.php?nic=".$nic."&name=".
+                     $name."&district=".$district);
 
         } else {
             echo "Wrong Password!";
