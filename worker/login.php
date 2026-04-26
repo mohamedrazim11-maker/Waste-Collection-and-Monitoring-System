@@ -45,6 +45,8 @@
 
                 <button type="submit" class="btn_login">LOGIN</button>
 
+                <a href="forgot_password.php" class="btn_forgot">Forgot Password?</a>
+
                 <a href="../Main.php" class="btn_back">BACK TO MAIN</a>
 
             </form>
