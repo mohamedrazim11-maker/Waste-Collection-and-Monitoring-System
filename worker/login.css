@@ -211,3 +211,18 @@ body {
         font-size: 1.4rem;
     }
 }
+
+.btn_forgot {
+    display: block;
+    text-align: center;
+    margin: 8px 0;
+    color: #f0a500;
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.btn_forgot:hover {
+    color: #211f1f;
+    text-decoration: underline;
+}
