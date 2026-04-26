@@ -26,14 +26,19 @@
         
         <form method="POST" action="login_process.php">
             <label>NIC Number:</label>
-            <input type="text" name="nic" placeholder="Enter NIC Number" required>
+            <input type="text" name="nic" id="nic" placeholder="Enter NIC Number" required>
+           <span id="nicError" style="color:red; font-size:12px; display:block;"></span>
+
             <label>Password:</label>
-            <input type="password" name="password" placeholder="Enter Password" required>
+            <input type="password" name="password" id="password" placeholder="Enter Password" required>
+            <span id="passwordError" style="color:red; font-size:12px; display:block;"></span>
+           
             <button type="submit" name="login" class="login">Login</button><br><br>
            <a href="../Main.php"> <button type="button" class="return">Back To Main</button></a>
-            </form>
+            
         </form>
     </div>
+    <script src="login.js"></script>
 </body>
 
 </html>
