@@ -1,13 +1,22 @@
 <?php
 require_once __DIR__ . '/conn.php';
 
-// Keep backward compatibility for files that use $conn.
 $conn = $con;
+
+$sql = "create database IF NOT EXISTS waste_managment";
+if (mysqli_query($conn, $sql)) {
+  
+       
+} else {
+
+  
+}
+
+
 
 session_start();
 
 
-//wokers database connection
 $conn = mysqli_connect("localhost", "root", "", "waste_managment");
 
 if (!$conn) {

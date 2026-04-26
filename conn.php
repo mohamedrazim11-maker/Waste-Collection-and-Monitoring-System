@@ -2,10 +2,9 @@
 $servername = 'localhost';
 $username = 'root';
 $password = '';
-$dbname = 'waste_managment';
 
 
-$con = mysqli_connect($servername, $username, $password, $dbname);
+$con = mysqli_connect($servername, $username, $password);
 
 if (!$con) {
     die('Connection failed: ' . mysqli_connect_error());

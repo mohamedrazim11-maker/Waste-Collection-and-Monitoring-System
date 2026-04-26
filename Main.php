@@ -1,12 +1,6 @@
 <?php
-include "conn.php";
-$sql = "create database IF NOT EXISTS waste_managment";
-if (mysqli_query($con, $sql)) {
-  //   echo "Database created successfully<br>";
-} else {
 
-  // echo "Error creating database" . mysqli_error($con)."<br>";
-}
+include 'db.php';
 
 ?>
 <!DOCTYPE html>

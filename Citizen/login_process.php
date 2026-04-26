@@ -8,7 +8,7 @@ if (isset($_POST['login'])) {
     $nic = $_POST['nic'];
     $password = md5($_POST['password']);
 
-    $sql = "SELECT * FROM staff WHERE nic='$nic'";
+    $sql = "SELECT * FROM households WHERE nic='$nic'";
     $result = mysqli_query($conn, $sql);
     if(!$result){
         echo "error";
