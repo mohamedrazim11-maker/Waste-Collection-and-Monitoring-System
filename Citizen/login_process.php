@@ -26,12 +26,13 @@ if (isset($_POST['login'])) {
                      $name."&district=".$district);
 
         } else {
-            echo "Wrong Password!";
+             header("Location:login.php?msg=pwd");
         }
 
 
     } else {
-        echo "User Not Found!";
+        
+            header("Location: login.php?msg=nic");
     }
 }
 ?>

@@ -12,6 +12,17 @@
              <img src="../assets/logo.png" alt="Municipal Waste logo" class="login-logo">
         </div>
         <h2>Citizen Login</h2>
+        <?php
+        if(isset($_GET['msg'])){
+               if($_GET['msg'] == "pwd"){
+                   echo "<p style='color:red;'>Invalid Password!</p>";
+               }
+               elseif($_GET['msg'] == "nic"){
+                   echo "<p style='color:red;'>Invalid NIC Number !</p>";
+              }
+              
+           }
+           ?>
         
         <form method="POST" action="login_process.php">
             <label>NIC Number:</label>
