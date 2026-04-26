@@ -33,10 +33,11 @@
 
         <form method="POST" action="Registration_sample.php">
             <label>NIC Number:</label>
-            <input type="text" name="nic" placeholder="Enter NIC Number" required>
+            <input type="text" name="nic" id="nic" placeholder="Enter NIC Number" required>
+            <span id="nicError" style="color:red; font-size:12px; display:block;"></span>
 
             <label>District:</label>
-            <select name="district" required>
+            <select name="district" id="district" required>
                 <option value="">Select District</option>
                 <option value="Colombo">Colombo</option>
                 <option value="Kurunegala">Kurunegala</option>
@@ -45,12 +46,15 @@
                 <option value="Hambantota" >Hambantota</option>
                 <option value="Galle" >Galle</option>
             </select>
+                <span id="districtError" style="color:red; font-size:12px; display:block;"></span>    
 
             <label>Username:</label>
-            <input type="text" name="name" placeholder="Enter Username" required>
+            <input type="text" name="name" id="name" placeholder="Enter Username" required>
+            <span id="nameError" style="color:red; font-size:12px; display:block;"></span>
 
             <label>Password:</label>
-            <input type="password" name="password" placeholder="Enter Password" required>
+            <input type="password" name="password" id="password" placeholder="Enter Password" required>
+            <span id="passwordError" style="color:red; font-size:12px; display:block;"></span>
 
             <button type="submit" class="return" >Register</button>
         </form>
@@ -59,7 +63,7 @@
         </div>
     </div>
 
-    <script src="" ></script>
+    <script src="Registration.js" ></script>
 </body>
    
 
