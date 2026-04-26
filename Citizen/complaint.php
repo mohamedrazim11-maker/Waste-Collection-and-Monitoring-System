@@ -63,7 +63,7 @@ $name=$_GET['name'];
 
     <h2>Citizen Complaint Form</h2>
 
-    <form action="submit_complaint.php" method="POST">
+    <form action="submit_complaint.php" method="POST" id="form">
         
         <label>NIC Number</label>
         <input type="text" name="nic" value="<?php echo $nic?>">
@@ -72,7 +72,8 @@ $name=$_GET['name'];
         <input type="text" name="name" value="<?php echo $name ?>" >
 
         <label>Contact Number</label>
-        <input type="text" name="contact" required>
+        <input type="text" name="contact" id="contact" required>
+        <span id="contactError" style="color:red; font-size:12px; display:block;"></span>
 
         <label>District</label>
         <select name="district" >
@@ -80,10 +81,12 @@ $name=$_GET['name'];
         </select>
 
         <label>Area</label>
-        <input type="text" name="area" required>
+        <input type="text" name="area" id="area" required>
+         <span id="areaError" style="color:red; font-size:12px; display:block;"></span>
 
         <label>Complaint</label>
-        <textarea name="complaint" rows="5" required></textarea>
+        <textarea name="complaint" rows="5" id="complaint" required></textarea>
+         <span id="complaintError" style="color:red; font-size:12px; display:block;"></span>
 
         <button type="submit" >Submit Complaint</button>
 
