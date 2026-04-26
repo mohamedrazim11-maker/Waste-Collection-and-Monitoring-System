@@ -16,16 +16,16 @@ if (mysqli_num_rows($result) > 0) {
      $row = mysqli_fetch_assoc($result);
      if ($row['password']==$password) {
 
-           header("Location: Workers.php");
+           header("Location: worker.php");// if password matches
 
         } else {
-            header("Location:login.php?msg=pwd");
+            header("Location:login.php?msg=pwd");// if password wrong
         }
 
 
     } 
 else {
-            header("Location: login.php?msg=nic");
+            header("Location: login.php?msg=nic");//if nic not entered by admin
     }
 
 ?>
