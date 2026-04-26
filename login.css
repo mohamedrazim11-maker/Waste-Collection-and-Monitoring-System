@@ -1,0 +1,213 @@
+/* ── Reset ── */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ── Body & Background ── */
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        linear-gradient(130deg, rgba(27, 44, 29, 0.82), rgba(27, 44, 29, 0.6)),
+        url('../assets/background.png') center/cover no-repeat;
+}
+
+/* ── Dark overlay on background ── */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.55);
+    z-index: 0;
+}
+
+/* ── Wrapper centers the card ── */
+.login_wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+/* ── Login card ── */
+.login_box {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 2.5rem 2.25rem 2rem;
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Logo ── */
+.login-logo {
+    width: 80px;
+    border-radius: 12px;
+    display: block;
+    margin: 0 auto 4px;
+}
+
+/* ── Heading ── */
+.login_box h2 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #211f1f;
+    margin-bottom: 0.35rem;
+}
+
+/* ── Subtitle ── */
+.subtitle {
+    font-size: 0.9rem;
+    color: #666666;
+    margin-bottom: 1.75rem;
+}
+
+/* ── Form groups ── */
+.form_group {
+    text-align: left;
+    margin-bottom: 1.1rem;
+}
+
+.form_group label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #211f1f;
+    margin-bottom: 0.4rem;
+}
+
+.form_group input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    color: #211f1f;
+    border: 1.5px solid #d0d0d0;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    background-color: #ffffff;
+}
+
+.form_group input::placeholder {
+    color: #aaaaaa;
+}
+
+.form_group input:focus {
+    border-color: #2eb032;
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+}
+
+/* ── Validation: red border on input ── */
+.form_group input.input-error {
+    border-color: #c62828;
+    box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.1);
+}
+
+/* ── Validation: error message ── */
+.error {
+    display: block;
+    font-size: 0.78rem;
+    color: #c62828;
+    margin-top: 0.3rem;
+    padding-left: 2px;
+}
+
+/* ── LOGIN button ── */
+.btn_login {
+    width: 100%;
+    padding: 0.85rem;
+    margin-top: 0.5rem;
+    background-color: #2eb032;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    border: none;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.btn_login:hover {
+    transform: translateY(-2px);
+    background-color: #2eb032;
+    box-shadow: 0 8px 20px rgba(15, 134, 21, 0.35);
+}
+
+.btn_login:active {
+    transform: scale(0.98);
+    background-color: #2eb032;
+    box-shadow: none;
+}
+
+/* ── BACK TO MAIN button ── */
+.btn_back {
+    display: block;
+    width: 100%;
+    padding: 0.85rem;
+    margin-top: 0.75rem;
+    background-color: #2eb032;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    border: none;
+    border-radius: 11px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.btn_back:hover {
+    transform: translateY(-2px);
+    background-color: #2eb032;
+    box-shadow: 0 8px 20px rgba(15, 134, 21, 0.35);
+}
+
+.btn_back:active {
+    transform: scale(0.98);
+    background-color: #2eb032;
+    box-shadow: none;
+}
+
+/* ── Demo note ── */
+.demo_note {
+    font-size: 0.82rem;
+    color: #888888;
+    margin-top: 1rem;
+}
+
+/* ── Register link ── */
+.register_link {
+    margin-top: 1rem;
+}
+
+.register_link a {
+    font-size: 0.88rem;
+    color: #1a73e8;
+    text-decoration: none;
+}
+
+.register_link a:hover {
+    text-decoration: underline;
+}
+
+/* ── Responsive ── */
+@media (max-width: 520px) {
+    .login_box {
+        padding: 2rem 1.5rem;
+    }
+
+    .login_box h2 {
+        font-size: 1.4rem;
+    }
+}

@@ -1,0 +1,107 @@
+
+    * {
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        background:linear-gradient(130deg, rgba(27, 44, 29, 0.82), rgba(27, 44, 29, 0.6)),
+        url('../assets/background.png') center/cover no-repeat;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 150vh;
+        margin: 0;
+    }
+    .reg_box {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+    }
+
+    .reg-logo {
+    width: 80px;
+    border-radius: 12px;
+    display: block;
+    margin: 0 auto 4px;
+    }
+
+    h2 {
+        color: #333;
+        margin-bottom: 30px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* Form Elements */
+    input[type="text"], 
+    input[type="password"],
+    input[type="number"],
+    select {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.3s;
+    }
+
+    input:focus, select:focus {
+        border-color: #2eb032; /* Green focus */
+    }
+
+    label {
+        display: block;
+        text-align: left;
+        font-size: 14px;
+        font-weight: bold;
+        margin-bottom: 5px;
+        color: #555;
+    }
+
+    /* Primary Button matching the Purple "Register" button in screenshot */
+    button {
+        width: 100%;
+        padding: 12px;
+        background-color: #2eb032; /* The purple color from your screenshot */
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        text-transform: uppercase;
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+        background-color: #2eb032;
+        box-shadow: 0 8px 20px rgba(15, 134, 21, 0.35);
+    }
+
+    /* Visual Polish for Select menu */
+    select {
+        background-color: white;
+        cursor: pointer;
+    }
+
+    .loginlink {
+    margin-top: 1rem;
+    }
+
+    .loginlink a {
+    font-size: 0.88rem;
+    color: #1a73e8;
+    text-decoration: none;
+    }
+
+    .loginlink a:hover {
+    text-decoration: underline;
+    }
