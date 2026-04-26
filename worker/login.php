@@ -19,6 +19,17 @@
 
             <h2>Worker Login</h2>
             <p class="subtitle">Municipal Waste Management Command Center</p>
+            <?php
+           if(isset($_GET['msg'])){
+               if($_GET['msg'] == "pwd"){
+                   echo "<p style='color:red;'>Invalid Password!</p>";
+               }
+               elseif($_GET['msg'] == "nic"){
+                   echo "<p style='color:red;'>Invalid NIC Number !</p>";
+              }
+              
+           }
+?>
 
             <form id="loginForm" method="POST" action="login_process.php" novalidate>
 

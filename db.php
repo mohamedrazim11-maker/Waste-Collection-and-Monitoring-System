@@ -12,11 +12,6 @@ if (mysqli_query($conn, $sql)) {
   
 }
 
-
-
-session_start();
-
-
 $conn = mysqli_connect("localhost", "root", "", "waste_managment");
 
 if (!$conn) {
