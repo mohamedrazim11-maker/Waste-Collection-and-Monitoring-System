@@ -10,18 +10,19 @@ $age=$_POST['age'];
 $password=md5($_POST['password']);
 
 $sql="SELECT * FROM staff WHERE nic='$nic'";
-$sql1="SELECT * FROM staff WHERE nic='$nic' and district='$district'";
+$avoid_rep_reg="SELECT * FROM staff WHERE nic='$nic' and Registered = FALSE";//avoid duplication
 $result=mysqli_query($conn,$sql);
-$result1=mysqli_query($conn,$sql1);
+$result1=mysqli_query($conn,$avoid_rep_reg);
 if(!$result1){
     die("Connection error");
 }
 
-if(mysqli_num_rows($result1)==0){
+if(mysqli_num_rows($result1)> 0){
 
     if(mysqli_num_rows($result)>0){
 
-        $insert="UPDATE staff set staff_name='$username',district='$district',email='$email',age=$age,password='$password' WHERE nic='$nic'";
+        $insert="UPDATE staff set staff_name='$username',district='$district',email='$email',age=$age,password='$password',Registered
+        = TRUE WHERE nic='$nic'";
         if(mysqli_query($conn,$insert)){
   
               header("Location: register.php?msg=Reg");

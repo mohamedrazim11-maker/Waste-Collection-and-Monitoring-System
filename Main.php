@@ -115,7 +115,7 @@ if (mysqli_query($con, $sql)) {
   //   echo "Error creating vehicles table". mysqli_error($con) ."<br>";
 }
 
-$sql = "create table IF NOT EXISTS staff(staff_id int primary key auto_increment, staff_name varchar(100),district varchar(100),role varchar(50), phone varchar(15),email varchar(50),age int, nic varchar(20) unique, password varchar(255))";
+$sql = "create table IF NOT EXISTS staff(staff_id int primary key auto_increment, staff_name varchar(100),district varchar(100),role varchar(50), phone varchar(15),email varchar(50),age int, nic varchar(20) unique, password varchar(255),Registered BOOLEAN DEFAULT FALSE)";
 if (mysqli_query($con, $sql)) {
   //   echo "staff table created successfully <br>";
 } else {
