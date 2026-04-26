@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Registration</title>
+    <link rel="stylesheet" href="Citizen.css">
+    
+</head>
+
+<body>
+    <div class="reg_box">
+        <div class="logo">
+             <img src="../assets/logo.png" alt="Municipal Waste logo" class="reg-logo">
+        </div>
+        <h2>Citizen Registration</h2>
+          <?php
+           if(isset($_GET['msg'])){
+               if($_GET['msg'] == "success"){
+                   echo "<p style='color:green;'>Registration successful!</p>";
+               }
+               elseif($_GET['msg'] == "error"){
+                   echo "<p style='color:red;'>Cannot Register</p>";
+              }
+              elseif($_GET['msg'] == "avail"){
+                   echo "<p style='color:red;'>Already Registered</p>";
+              }
+           }
+?>
+        
+
+        <form method="POST" action="Registration_sample.php">
+            <label>NIC Number:</label>
+            <input type="text" name="nic" placeholder="Enter NIC Number" required>
+
+            <label>District:</label>
+            <select name="district" required>
+                <option value="">Select District</option>
+                <option value="Colombo">Colombo</option>
+                <option value="Kurunegala">Kurunegala</option>
+                <option value="Kalutara" >Kalutara</option>
+                <option value="Puttalam">Puttalam</option>
+                <option value="Hambantota" >Hambantota</option>
+                <option value="Galle" >Galle</option>
+            </select>
+
+            <label>Username:</label>
+            <input type="text" name="name" placeholder="Enter Username" required>
+
+            <label>Password:</label>
+            <input type="password" name="password" placeholder="Enter Password" required>
+
+            <button type="submit" class="return" >Register</button>
+        </form>
+        <div class="loginlink">
+        <a href="login.php">Already have an account? Login</a>
+        </div>
+    </div>
+
+    <script src="" ></script>
+</body>
+   
+
+</html>
