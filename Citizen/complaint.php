@@ -50,11 +50,7 @@ include "../db.php";
         }
     </style>
 </head>
-<?php
-$nic=$_GET['nic'];
-$district=$_GET['district'];
-$name=$_GET['name'];
-?>
+
 
 
 <body>
@@ -64,6 +60,11 @@ $name=$_GET['name'];
     <h2>Citizen Complaint Form</h2>
 
     <form action="submit_complaint.php" method="POST" id="form">
+        <?php
+$nic=$_GET['nic'];
+$district=$_GET['district'];
+$name=$_GET['name'];
+?>
         
         <label>NIC Number</label>
         <input type="text" name="nic" value="<?php echo $nic?>">

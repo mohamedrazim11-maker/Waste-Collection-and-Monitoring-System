@@ -136,7 +136,7 @@ if (mysqli_query($con, $sql)) {
      echo "Error creating collection_records table". mysqli_error($con)."<br>";
 }
 
-$sql = "create table IF NOT EXISTS complaints(complaint_id int primary key auto_increment, household_nic varchar(50),household_name varchar(50),contact varchar(20),district varchar(50),area varchar(100),complaint_text varchar(200), status varchar(20))";
+$sql = "create table IF NOT EXISTS complaints(complaint_id int primary key auto_increment, household_nic varchar(50),household_name varchar(50),contact varchar(20),district varchar(50),area varchar(100),complaint_text varchar(200), status varchar(20) DEFAULT 'Pending')";
 if (mysqli_query($con, $sql)) {
  // echo "complaints table created successfully <br>";
 } else {
