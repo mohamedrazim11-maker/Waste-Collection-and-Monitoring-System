@@ -5,7 +5,7 @@ include '../db.php';
 $nic=$_POST['nic'];
 $district=$_POST['district'];
 $username=$_POST['name'];
-$password=md5($_POST['password']);
+$password = password_hash($_POST['password'], PASSWORD_DEFAULT);
 
  $confirm="SELECT * FROM households WHERE nic='$nic'";
  $result1=mysqli_query($conn,$confirm);

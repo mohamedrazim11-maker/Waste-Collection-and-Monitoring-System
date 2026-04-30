@@ -101,7 +101,7 @@ include 'db.php';
 <?php
 mysqli_select_db($con, "waste_managment");
 
-$sql = "create table IF NOT EXISTS households(household_id int primary key auto_increment,nic varchar(100) unique, name varchar(100),district varchar(100), phone varchar(15),password varchar(50))";
+$sql = "create table IF NOT EXISTS households(household_id int primary key auto_increment,nic varchar(100) unique, name varchar(100),district varchar(100), phone varchar(15),password varchar(255))";
 if (mysqli_query($con, $sql)) {
   //  echo "households table created successfully <br>";
 } else {

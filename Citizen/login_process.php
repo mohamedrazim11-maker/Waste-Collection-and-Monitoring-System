@@ -1,38 +1,37 @@
 <?php
 session_start();
 
-$conn=mysqli_connect("localhost","root","","waste_managment");
+include '../db.php'; 
 
 if (isset($_POST['login'])) {
 
     $nic = $_POST['nic'];
-    $password = md5($_POST['password']);
+    $password = $_POST['password']; 
 
-    $sql = "SELECT * FROM households WHERE nic='$nic'";
-    $result = mysqli_query($conn, $sql);
-    if(!$result){
-        echo "error";
-    }
+    $stmt = $conn->prepare("SELECT * FROM households WHERE nic = ?");
+    $stmt->bind_param("s", $nic);
+    $stmt->execute();
+    $result = $stmt->get_result();
 
-    if (mysqli_num_rows($result) > 0) {
+    if ($result->num_rows > 0) {
+        $row = $result->fetch_assoc();
 
-        $row = mysqli_fetch_assoc($result);
-
-        if ($row['password']==$password) {
-
-             $name=$row['name'];
-             $district=$row['district'];
-             header("Location: complaint.php?nic=".$nic."&name=".
-                     $name."&district=".$district);
+        if (password_verify($password, $row['password'])) {
+             
+             $name = $row['name'];
+             $district = $row['district'];
+         
+             header("Location: complaint.php?nic=".$nic."&name=".$name."&district=".$district);
+             exit();
 
         } else {
-             header("Location:login.php?msg=pwd");
+             header("Location: login.php?msg=pwd");
+             exit();
         }
 
-
     } else {
-        
-            header("Location: login.php?msg=nic");
+        header("Location: login.php?msg=nic");
+        exit();
     }
 }
 ?>
