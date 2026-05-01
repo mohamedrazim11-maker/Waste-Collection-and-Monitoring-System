@@ -1,25 +1,40 @@
 <?php
+session_start();
 include '../db.php'; 
 
-
+// login check
+if(!isset($_SESSION['nic'])) {
+    header("Location: ../login.php");
+    exit();
+}
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    
-    $nic = mysqli_real_escape_string($conn, $_POST['nic']);
-    $name = mysqli_real_escape_string($conn, $_POST['name']);
+
+    // SESSION values (safe)
+    $nic = $_SESSION['nic'];
+    $name = $_SESSION['name'];
+
+    // USER inputs
     $contact = mysqli_real_escape_string($conn, $_POST['contact']);
     $district = mysqli_real_escape_string($conn, $_POST['district']);
     $area = mysqli_real_escape_string($conn, $_POST['area']);
     $complaint = mysqli_real_escape_string($conn, $_POST['complaint']);
 
-    $sql = "INSERT INTO complaints (household_nic, household_name, contact, district, area, complaint_text) 
-            VALUES ('$nic', '$name', '$contact', '$district', '$area', '$complaint')";
-            
+    // INSERT query
+    $sql = "INSERT INTO complaints 
+    (household_nic, household_name, contact, district, area, complaint_text) 
+    VALUES 
+    ('$nic', '$name', '$contact', '$district', '$area', '$complaint')";
 
     if (mysqli_query($conn, $sql)) {
-        echo "<script>alert('Complaint submitted successfully!'); window.location.href='../index.php';</script>";
+
+        echo "<script>
+            alert('Complaint submitted successfully!');
+            window.location.href='complain.php';
+        </script>";
+
     } else {
-        echo "Error: " . $sql . "<br>" . mysqli_error($con);
+        echo "Error: " . mysqli_error($conn);
     }
 }
 
