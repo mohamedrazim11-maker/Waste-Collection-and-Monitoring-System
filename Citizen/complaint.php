@@ -1,24 +1,48 @@
 <?php
-
+session_start();
 include "../db.php";
 
+// check login
+if(!isset($_SESSION['nic'])) {
+    header("Location: login.php");
+    exit();
+}
+
+$nic = $_SESSION['nic'];
+$name = $_SESSION['name'];
+$district = $_SESSION['district'];
 ?>
 
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Submit Complaint</title>
-    <script src="complaint.js" defer></script>
-
-    <link rel="stylesheet" href="Citizen.css">
 
     <style>
         body {
             font-family: Arial;
             background-color: #f2f2f2;
-            text-align: center;
+            margin: 0;
+        }
+
+        
+        .navbar {
+            background: #333;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .navbar a {
+            color: white;
+            margin-left: 15px;
+            text-decoration: none;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
         }
 
         .container {
@@ -42,7 +66,6 @@ include "../db.php";
             background: green;
             color: white;
             border: none;
-            cursor: pointer;
         }
 
         button:hover {
@@ -50,15 +73,22 @@ include "../db.php";
         }
     </style>
 </head>
-<?php
-$nic=$_GET['nic'];
-$district=$_GET['district'];
-$name=$_GET['name'];
-?>
-
 
 <body>
 
+<!-- NAVBAR -->
+<div class="navbar">
+    <div><b>Complaint System</b></div>
+
+    <div>
+        Welcome, <?php echo $name; ?>
+        <a href="complain.php">Home</a>
+        <a href="profile.php">Profile</a>
+        <a href="logout.php">Logout</a>
+    </div>
+</div>
+
+<!-- FORM -->
 <div class="container">
 
     <h2>Citizen Complaint Form</h2>
@@ -66,18 +96,16 @@ $name=$_GET['name'];
     <form action="submit_complaint.php" method="POST">
         
         <label>NIC Number</label>
-        <input type="text" name="nic" value="<?php echo $nic?>">
+        <input type="text" name="nic" value="<?php echo $nic ?>" readonly>
 
         <label>Name</label>
-        <input type="text" name="name" value="<?php echo $name ?>" >
+        <input type="text" name="name" value="<?php echo $name ?>" readonly>
 
         <label>Contact Number</label>
         <input type="text" name="contact" required>
 
         <label>District</label>
-        <select name="district" >
-            <option value="<?php echo $district ?>"><?php echo $district ?> </option>
-        </select>
+        <input type="text" name="district" value="<?php echo $district ?>" readonly>
 
         <label>Area</label>
         <input type="text" name="area" required>
@@ -85,7 +113,7 @@ $name=$_GET['name'];
         <label>Complaint</label>
         <textarea name="complaint" rows="5" required></textarea>
 
-        <button type="submit" >Submit Complaint</button>
+        <button type="submit">Submit Complaint</button>
 
     </form>
 
@@ -93,4 +121,3 @@ $name=$_GET['name'];
 
 </body>
 </html>
-
