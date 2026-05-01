@@ -25,7 +25,7 @@ if (mysqli_num_rows($result) > 0) {
 
     } 
 else {
-            header("Location: login.php?msg=nic");//if nic not entered by admin
+            header("Location: login.php?msg=nic");//if nic not entered by admingit
     }
 
 ?>

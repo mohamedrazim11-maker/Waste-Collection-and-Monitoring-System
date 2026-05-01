@@ -1,46 +1,25 @@
-function showError(input, message) {
-    let existing = input.parentNode.querySelector(".error");
-    if (existing) existing.remove();
-
-    let span = document.createElement("span");
-    span.className = "error";
-    span.style.color = "red";
-    span.style.fontSize = "12px";
-    span.style.display = "block";
-    span.innerText = message;
-
-    input.insertAdjacentElement("afterend", span);
-}
-
-function clearErrors() {
-    document.querySelectorAll(".error").forEach(e => e.remove());
-}
-
 document.querySelector("form").addEventListener("submit", function(e) {
-    e.preventDefault();
 
-    let usernameInput = document.getElementById("username");
-    let passwordInput = document.getElementById("password");
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
 
-    let username = usernameInput.value;
-    let password = passwordInput.value;
-
-    clearErrors();
+    document.getElementById("usernameError").innerText = "";
+    document.getElementById("passwordError").innerText = "";
 
     let isValid = true;
 
-    if (username === "") {
-        showError(usernameInput, "Username is required!");
+    if (username == "") {
+        document.getElementById("usernameError").innerText = "Username is required!";
         isValid = false;
     }
 
-    if (password === "") {
-        showError(passwordInput, "Password is required!");
+    if (password == "") {
+        document.getElementById("passwordError").innerText = "Password is required!";
         isValid = false;
     }
 
-    if (isValid) {
-        this.submit();
+    if (!isValid) {
+        e.preventDefault();
     }
 
 });

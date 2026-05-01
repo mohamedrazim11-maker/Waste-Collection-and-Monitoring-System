@@ -36,6 +36,10 @@
             <input type="text" name="nic" id="nic" placeholder="Enter NIC Number" required>
             <span id="nicError" style="color:red; font-size:12px; display:block;"></span>
 
+        <label>Phone Number:</label>
+        <input type="text" name="phone" id="phone" placeholder="Enter phone Number" required>
+        <span id="phoneError" style="color:red; font-size:12px; display:block;"></span>
+
             <label>District:</label>
             <select name="district" id="district" required>
                 <option value="">Select District</option>
