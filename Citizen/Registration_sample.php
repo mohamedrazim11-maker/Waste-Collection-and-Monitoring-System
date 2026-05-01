@@ -3,6 +3,7 @@
 include '../db.php';
 
 $nic=$_POST['nic'];
+$phone=$_POST['phone'];
 $district=$_POST['district'];
 $username=$_POST['name'];
 $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
@@ -18,8 +19,8 @@ $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
 
  if(mysqli_num_rows($result1)==0){
 
-     $sql="INSERT INTO households (nic,name,district,password)
-                                     VALUES ('$nic','$username','$district','$password')";
+     $sql="INSERT INTO households (nic,phone,name,district,password)
+                                     VALUES ('$nic','$phone','$username','$district','$password')";
      
        if(mysqli_query($conn,$sql)){
           header("Location: Registration.php?msg=success");

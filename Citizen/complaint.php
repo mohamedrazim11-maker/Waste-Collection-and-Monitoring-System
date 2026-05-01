@@ -60,25 +60,27 @@ include "../db.php";
     <h2>Citizen Complaint Form</h2>
 
     <form action="submit_complaint.php" method="POST" id="form">
-        <?php
-$nic=$_GET['nic'] ?? '';
-$district=$_GET['district'] ?? '';
-$name=$_GET['name'] ?? '';
+<?php
+
+$nic = $_GET['nic'] ?? '';
+$contact = $_GET['contact'] ?? '';
+$district = $_GET['district'] ?? '';
+$name = $_GET['name'] ?? '';
+
 ?>
         
         <label>NIC Number</label>
-        <input type="text" name="nic" value="<?php echo $nic?>"required>
+        <input type="text" name="nic" value="<?php echo $nic?>" required>
 
         <label>Name</label>
         <input type="text" name="name" value="<?php echo $name ?>" required>
 
         <label>Contact Number</label>
-        <input type="text" name="contact" id="contact" required>
-        <span id="contactError" style="color:red; font-size:12px; display:block;"></span>
+        <input type="text" name="contact" value="<?php echo $contact ?>" required>
 
         <label>District</label>
         <select name="district" >
-            <option value="<?php echo $district ?>"><?php echo $district ?> </option>
+            <option value="<?php echo $district ?>" required><?php echo $district ?> </option>
         </select>
 
         <label>Area</label>
