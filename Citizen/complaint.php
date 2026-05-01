@@ -61,16 +61,16 @@ include "../db.php";
 
     <form action="submit_complaint.php" method="POST" id="form">
         <?php
-$nic=$_GET['nic'];
-$district=$_GET['district'];
-$name=$_GET['name'];
+$nic=$_GET['nic'] ?? '';
+$district=$_GET['district'] ?? '';
+$name=$_GET['name'] ?? '';
 ?>
         
         <label>NIC Number</label>
-        <input type="text" name="nic" value="<?php echo $nic?>">
+        <input type="text" name="nic" value="<?php echo $nic?>"required>
 
         <label>Name</label>
-        <input type="text" name="name" value="<?php echo $name ?>" >
+        <input type="text" name="name" value="<?php echo $name ?>" required>
 
         <label>Contact Number</label>
         <input type="text" name="contact" id="contact" required>
