@@ -33,15 +33,15 @@
 
         <form method="POST" action="Registration_sample.php">
             <label>NIC Number:</label>
-            <input type="text" name="nic" id="nic" placeholder="Enter NIC Number" required>
+            <input type="text" name="nic" id="nic" placeholder="Enter NIC Number" >
             <span id="nicError" style="color:red; font-size:12px; display:block;"></span>
 
         <label>Phone Number:</label>
-        <input type="text" name="phone" id="phone" placeholder="Enter phone Number" required>
+        <input type="text" name="phone" id="phone" placeholder="Enter phone Number" >
         <span id="phoneError" style="color:red; font-size:12px; display:block;"></span>
 
             <label>District:</label>
-            <select name="district" id="district" required>
+            <select name="district" id="district" >
                 <option value="">Select District</option>
                 <option value="Colombo">Colombo</option>
                 <option value="Kurunegala">Kurunegala</option>
@@ -53,11 +53,11 @@
                 <span id="districtError" style="color:red; font-size:12px; display:block;"></span>    
 
             <label>Username:</label>
-            <input type="text" name="name" id="name" placeholder="Enter Username" required>
+            <input type="text" name="name" id="name" placeholder="Enter Username" >
             <span id="nameError" style="color:red; font-size:12px; display:block;"></span>
 
             <label>Password:</label>
-            <input type="password" name="password" id="password" placeholder="Enter Password" required>
+            <input type="password" name="password" id="password" placeholder="Enter Password" >
             <span id="passwordError" style="color:red; font-size:12px; display:block;"></span>
 
             <button type="submit" class="return" >Register</button>

@@ -115,30 +115,30 @@ $name = $_GET['name'] ?? '';
         <label>Name</label>
         <input type="text" name="name" value="<?php echo $name ?>" readonly>
 =======
-        <input type="text" name="nic" value="<?php echo $nic?>" required>
+        <input type="text" name="nic" value="<?php echo $nic?>" >
 
         <label>Name</label>
-        <input type="text" name="name" value="<?php echo $name ?>" required>
+        <input type="text" name="name" value="<?php echo $name ?>" >
 >>>>>>> 75351fe4a94d85cc08c77d5a3bc0dc4e973888ee
 
         <label>Contact Number</label>
-        <input type="text" name="contact" value="<?php echo $contact ?>" required>
+        <input type="text" name="contact" value="<?php echo $contact ?>" >
 
         <label>District</label>
 <<<<<<< HEAD
         <input type="text" name="district" value="<?php echo $district ?>" readonly>
 =======
         <select name="district" >
-            <option value="<?php echo $district ?>" required><?php echo $district ?> </option>
+            <option value="<?php echo $district ?>" ><?php echo $district ?> </option>
         </select>
 >>>>>>> 75351fe4a94d85cc08c77d5a3bc0dc4e973888ee
 
         <label>Area</label>
-        <input type="text" name="area" id="area" required>
+        <input type="text" name="area" id="area" >
          <span id="areaError" style="color:red; font-size:12px; display:block;"></span>
 
         <label>Complaint</label>
-        <textarea name="complaint" rows="5" id="complaint" required></textarea>
+        <textarea name="complaint" rows="5" id="complaint" ></textarea>
          <span id="complaintError" style="color:red; font-size:12px; display:block;"></span>
 
         <button type="submit">Submit Complaint</button>

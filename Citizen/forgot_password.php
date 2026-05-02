@@ -7,15 +7,22 @@
 <body>
     <div class="reg_box">
         <h2>Reset Account</h2>
-        <form method="POST" action="verify_user.php">
+        <form method="POST" action="verify_user.php" id="forgotForm">
             <label>Username:</label>
-            <input type="text" name="name" placeholder="Enter your username" required><br><br>
+            <input type="text" name="name" id="name" placeholder="Enter your username" ><br><br>
+            <span id="nameError" style="color:red; font-size:12px; display:block;"></span><br>
+            
             <label>Phone Number:</label>
-            <input type="text" name="phone" placeholder="Enter phone number" required><br><br>
+            <input type="text" name="phone" id="phone" placeholder="Enter phone number" ><br><br>
+           <span id="phoneError" style="color:red; font-size:12px; display:block;"></span><br>
+
             <label>NIC:</label>
-            <input type="text" name="nic" placeholder="Enter NIC" required><br><br>
+            <input type="text" name="nic" id="nic" placeholder="Enter NIC" ><br><br>
+            <span id="nicError" style="color:red; font-size:12px; display:block;"></span><br>
+
             <button type="submit" name="verify">Verify</button>
         </form>
     </div>
+    <script src="forgot_password.js"></script>
 </body>
 </html>

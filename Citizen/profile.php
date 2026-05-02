@@ -35,13 +35,16 @@ if(isset($_POST['update'])) {
 
 <form method="POST">
     <label>Name</label>
-    <input type="text" name="name" required>
+    <input type="text" name="name" id="name" >
+    <span id="nameError" style="color:red; font-size:12px; display:block;"></span>
 
     <label>New Password</label>
-    <input type="password" name="password" required>
+    <input type="password" name="password" id="password" >
+    <span id="passwordError" style="color:red; font-size:12px; display:block;"></span>
 
     <button type="submit" name="update">Update</button>
 </form>
+<script src="profile.js"></script>
 
 </body>
 </html>

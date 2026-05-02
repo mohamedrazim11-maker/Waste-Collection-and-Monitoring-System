@@ -28,11 +28,11 @@
         
         <form method="POST" action="login_process.php">
             <label>NIC Number:</label>
-            <input type="text" name="nic" id="nic" placeholder="Enter NIC Number" required>
+            <input type="text" name="nic" id="nic" placeholder="Enter NIC Number" >
            <span id="nicError" style="color:red; font-size:12px; display:block;"></span>
 
             <label>Password:</label>
-            <input type="password" name="password" id="password" placeholder="Enter Password" required>
+            <input type="password" name="password" id="password" placeholder="Enter Password" >
             <span id="passwordError" style="color:red; font-size:12px; display:block;"></span>
            
             
