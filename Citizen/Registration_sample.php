@@ -6,7 +6,7 @@ $nic=$_POST['nic'];
 $phone=$_POST['phone'];
 $district=$_POST['district'];
 $username=$_POST['name'];
-$password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+$password = md5($_POST['password']);
 
  $confirm="SELECT * FROM households WHERE nic='$nic'";
  $result1=mysqli_query($conn,$confirm);

@@ -73,11 +73,6 @@ $district = $_SESSION['district'];
         }
     </style>
 </head>
-<<<<<<< HEAD
-=======
-
-
->>>>>>> 75351fe4a94d85cc08c77d5a3bc0dc4e973888ee
 
 <body>
 
@@ -109,29 +104,16 @@ $name = $_GET['name'] ?? '';
 ?>
         
         <label>NIC Number</label>
-<<<<<<< HEAD
         <input type="text" name="nic" value="<?php echo $nic ?>" readonly>
 
         <label>Name</label>
         <input type="text" name="name" value="<?php echo $name ?>" readonly>
-=======
-        <input type="text" name="nic" value="<?php echo $nic?>" required>
-
-        <label>Name</label>
-        <input type="text" name="name" value="<?php echo $name ?>" required>
->>>>>>> 75351fe4a94d85cc08c77d5a3bc0dc4e973888ee
 
         <label>Contact Number</label>
         <input type="text" name="contact" value="<?php echo $contact ?>" required>
 
         <label>District</label>
-<<<<<<< HEAD
         <input type="text" name="district" value="<?php echo $district ?>" readonly>
-=======
-        <select name="district" >
-            <option value="<?php echo $district ?>" required><?php echo $district ?> </option>
-        </select>
->>>>>>> 75351fe4a94d85cc08c77d5a3bc0dc4e973888ee
 
         <label>Area</label>
         <input type="text" name="area" id="area" required>

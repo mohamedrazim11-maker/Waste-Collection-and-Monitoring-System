@@ -6,21 +6,22 @@ include '../db.php';
 if (isset($_POST['login'])) {
 
     $nic = $_POST['nic'];
-    $password = $_POST['password']; 
+    $password =md5($_POST['password']); 
 
-    $stmt = $conn->prepare("SELECT * FROM households WHERE nic = ?");
-    $stmt->bind_param("s", $nic);
-    $stmt->execute();
-    $result = $stmt->get_result();
-
+    $sql ="SELECT * FROM households WHERE nic =$nic";
+    $result=mysqli_query($conn,$sql);
+    
     if ($result->num_rows > 0) {
-        $row = $result->fetch_assoc();
+        $row = mysqli_fetch_assoc($result);
 
-        if (password_verify($password, $row['password'])) {
+        if ($password == $row['password']) {
              
              $name = $row['name'];
              $district = $row['district'];
-         
+             
+             $_SESSION['nic']=$nic;
+             $_SESSION['name']=$name;
+             $_SESSION['district']=$district;
              header("Location: complaint.php?nic=".$nic."&name=".$name."&district=".$district);
              exit();
 
