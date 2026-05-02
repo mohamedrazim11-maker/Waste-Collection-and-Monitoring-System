@@ -69,7 +69,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
                 <div class="form_group">
                     <label for="nic">NIC Number</label>
                     <input type="text" id="nic" name="nic"
-                           placeholder="Enter your NIC Number" required>
+                           placeholder="Enter your NIC Number" >
                 </div>
                 <button type="submit" class="btn_login">FIND MY ACCOUNT</button>
                 <a href="login.php" class="btn_back">BACK TO LOGIN</a>
@@ -84,12 +84,12 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
                 <div class="form_group">
                     <label for="new_password">New Password</label>
                     <input type="password" id="new_password" name="new_password"
-                           placeholder="Enter new password" required>
+                           placeholder="Enter new password" >
                 </div>
                 <div class="form_group">
                     <label for="confirm_password">Confirm Password</label>
                     <input type="password" id="confirm_password" name="confirm_password"
-                           placeholder="Confirm new password" required>
+                           placeholder="Confirm new password" >
                 </div>
                 <button type="submit" class="btn_login">RESET PASSWORD</button>
                 <a href="login.php" class="btn_back">CANCEL</a>
