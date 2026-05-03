@@ -18,7 +18,6 @@ if(!$result){
 
     while($row=mysqli_fetch_assoc($result)){
 
-        $remove_btn;
         
         if(isset($_GET['submit'])){
 
@@ -40,12 +39,10 @@ if(!$result){
           <th>Area</th>
           <th>Contact Number</th>
           <th>Status</th>
-          <th>do\t</th>";
-
-          if($remove_btn="avail"){
-            
-          echo "<th>Remove</th>";
-          }          
+          <th>do\t</th>            
+          <th>Remove</th>
+          <th>Completed</th>";
+               
          
         echo "</tr>";
         echo "<tr>";
@@ -54,13 +51,10 @@ if(!$result){
         echo "<td>".$row['Area']."</td>";
         echo "<td>".$row['contact']."</td>";
         echo "<td>".$row['status'];"</td>";
-        echo "<form method='GET' action='worker.php'>";
-        echo "<td> <button name='submit'>DO</button></td>";
-         if($remove_btn="avail"){
-            
-          echo "<td> <button name='submit_r'>Remove</button></td>";;
-          } 
-        
+        echo "<form method='GET' action='worker_back.php'>";
+        echo "<td> <button name='submit'>DO</button></td>";            
+        echo "<td> <button name='submit_r'>Remove</button></td>";
+        echo "<td> <button name='completed'>Completed</button></td>";
         echo "</form>";
         echo "</tr>";
     }
