@@ -5,27 +5,38 @@ include '../db.php';
  
         
         if(isset($_GET['submit'])){
+          if(isset($_GET['complaint_id'])){
+             $c_id=$_GET['complaint_id'];
 
-             $sql="UPDATE complaints SET status='Picked' ";
+             $sql="UPDATE complaints SET status='Picked' where
+             complaint_id=$c_id";
              $update=mysqli_query($conn,$sql);
 
              $_SESSION['remove']="remove";
              header("Location: worker.php");
+          }
 
         };
         if(isset($_GET['submit_r'])){
+          if(isset($_GET['complaint_id'])){
+            $c_id=$_GET['complaint_id'];
 
-             $sql="UPDATE complaints SET status='Pending' ";
+             $sql="UPDATE complaints SET status='Pending' where
+             complaint_id=$c_id";
              $update=mysqli_query($conn,$sql);
              header("Location: worker.php");
 
-              };
+        }};
          if(isset($_GET['completed'])){
+           if(isset($_GET['complaint_id'])){
+             $c_id=$_GET['complaint_id'];
 
-             $sql="UPDATE complaints SET status='completed' ";
+             $sql="UPDATE complaints SET status='completed' where
+             complaint_id=$c_id";
              $update=mysqli_query($conn,$sql);
              header("Location: worker.php");
 
+           }
               };     
              
 

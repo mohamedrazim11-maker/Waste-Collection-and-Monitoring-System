@@ -30,7 +30,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         echo "<script>
             alert('Complaint submitted successfully!');
-            window.location.href='complain.php';
+            window.location.href='complaint.php';
         </script>";
 
     } else {

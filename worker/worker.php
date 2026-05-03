@@ -3,37 +3,92 @@
 
 include '../db.php';
 
-$sql="select c.household_name, c.district, c.Area , c.contact , c.status from complaints c 
+$sql="select c.complaint_id,c.household_name, c.district, c.Area , c.contact , c.status from complaints c 
 inner join staff s where c.district=s.district";
 
 $result=mysqli_query($conn,$sql);
 
 if(!$result){
     die("SQL Error: " . mysqli_error($conn));
-}
+};
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worker Dashboard - Municipal Waste Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 
-    echo  "<h2>Complaint Details Table</h2>";
+    <link rel="stylesheet" href="../main.css">
+    <style>
+       /*razim*/
+        .content-container {
+            padding: 40px;
+            background: white;
+            margin: 20px auto;
+            width: 90%;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th {
+            background-color: #2eb032;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .btn-action {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+            font-weight: 600;
+        }
+        .btn-do { background-color: #2eb032; }
+        .btn-rem { background-color: #e74c3c; }
+        .btn-comp { background-color: #585ae1; }
+        
+    </style>
+</head>
+<body>
+    <div class="banner">
+        
+        <nav class="navbar">
+            <div class="nav-brand">
+                <img src="../assets/logo.png" class="logo" alt="Logo">
+                <div class="nav-brand-text">
+                    <div class="brand-name">MUNCIPAL WASTE</div>
+                    <div class="brand-sub">MANAGEMENT SYSTEM</div>
+                </div>
+            </div>
+            <div class="nav-right">
+                <ul>
+                    <li><a href="worker_dashboard.php">Profile</a></li>
+                    <li><a href="#">My Tasks</a></li>
+                    <li><a href="../index.php">Logout</a></li>
+</ul>
+            </div>
+        </nav>
+    <?php    
+
+
+    echo  "<div class='content-container'><h2>Complaint Details Table</h2>";
     echo  "<table border='1' cellpadding='10'>";
     
 
-    while($row=mysqli_fetch_assoc($result)){
-
-        
-        if(isset($_GET['submit'])){
-
-             $sql="UPDATE complaints SET status='Picked' ";
-             $update=mysqli_query($conn,$sql);
-             $remove_btn="avail";
-
-        };
-        if(isset($_GET['submit_r'])){
-
-             $sql="UPDATE complaints SET status='Pending' ";
-             $update=mysqli_query($conn,$sql);
-             
-
-        };
-        echo  "<tr>
+    
+         echo  "<tr>
          <th>Complaint Name</th>
           <th>District</th>
           <th>Area</th>
@@ -42,8 +97,11 @@ if(!$result){
           <th>do\t</th>            
           <th>Remove</th>
           <th>Completed</th>";
-               
-         
+        while($row=mysqli_fetch_assoc($result)){
+     
+       if($row['status']!="completed"){       
+        
+        
         echo "</tr>";
         echo "<tr>";
         echo "<td>".$row['household_name']."</td>";
@@ -52,12 +110,13 @@ if(!$result){
         echo "<td>".$row['contact']."</td>";
         echo "<td>".$row['status'];"</td>";
         echo "<form method='GET' action='worker_back.php'>";
-        echo "<td> <button name='submit'>DO</button></td>";            
-        echo "<td> <button name='submit_r'>Remove</button></td>";
-        echo "<td> <button name='completed'>Completed</button></td>";
+        echo "<input type='hidden' name='complaint_id' value='" . $row['complaint_id'] . "'>";
+        echo "<td> <button name='submit'class='btn-action btn-do' >DO</button></td>";            
+        echo "<td> <button name='submit_r' class='btn-action btn-rem'>Remove</button></td>";
+        echo "<td> <button name='completed' class='btn-action btn-comp'>Completed</button></td>";
         echo "</form>";
         echo "</tr>";
-    }
+    }};
    echo "</table>";       
      
 ?>
