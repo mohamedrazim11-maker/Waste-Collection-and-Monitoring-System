@@ -11,6 +11,7 @@ if(!isset($_SESSION['nic'])) {
 $nic = $_SESSION['nic'];
 $name = $_SESSION['name'];
 $district = $_SESSION['district'];
+$contact = $_SESSION['phone'];
 ?>
 
 <!DOCTYPE html>
@@ -232,6 +233,13 @@ $district = $_SESSION['district'];
 <body>
 
 <!-- NAVBAR -->
+ <?php
+ $_SESSION['nic']=$nic;
+$_SESSION['name']=$name;
+$_SESSION['district']=$district;
+$_SESSION['phone']=$contact;
+
+?>
 
 <div class="navbar">
     <div class="nav-brand"><b>Complaint System</b></div>
@@ -263,14 +271,7 @@ $district = $_SESSION['district'];
     <h2>Citizen Complaint Form</h2>
 
     <form action="submit_complaint.php" method="POST" id="form">
-<?php
 
-$nic = $_GET['nic'] ?? '';
-$contact = $_GET['contact'] ?? '';
-$district = $_GET['district'] ?? '';
-$name = $_GET['name'] ?? '';
-
-?>
         
         <label>NIC Number</label>
         <input type="text" name="nic" value="<?php echo $nic ?>" readonly>

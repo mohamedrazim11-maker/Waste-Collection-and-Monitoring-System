@@ -1,28 +1,22 @@
-<!-- profile reset page -->
+
 <?php
 session_start();
 include "../db.php";
+
+$nic = $_SESSION['nic'];
+$name = $_SESSION['name'];
+$district = $_SESSION['district'];
+$contact = $_SESSION['phone'];
 
 if(!isset($_SESSION['nic'])) {
     header("Location: login.php");
     exit();
 }
 
-$nic = $_SESSION['nic'];
 
-if(isset($_POST['update'])) {
-
-    $name = $_POST['name'];
-    $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
-
-    $sql = "UPDATE users SET name='$name', password='$password' WHERE nic='$nic'";
-    mysqli_query($conn, $sql);
-
-    $_SESSION['name'] = $name;
-
-    echo "<script>alert('Profile Updated Successfully');</script>";
-}
 ?>
+
+
 
 <!DOCTYPE html>
 <html>
@@ -31,16 +25,29 @@ if(isset($_POST['update'])) {
 </head>
 <body>
 
-<h2>Update Profile</h2>
 
-<form method="POST">
+
+<h2>My Profile</h2>
+
+<form method="POST" action="edit_prof.php">
+
+    <label>NIC</label>
+    <input value="<?php echo $nic ?>">
+    
+    <?php
+    $_SESSION['nic']=$nic;
+    ?>
+
     <label>Name</label>
-    <input type="text" name="name" required>
+    <input  value="<?php echo $name ?>">
 
-    <label>New Password</label>
-    <input type="password" name="password" required>
+    <label>District</label>
+    <input  value="<?php echo $district ?>">
 
-    <button type="submit" name="update">Update</button>
+    <label>contact number</label>
+    <input  value="<?php echo $contact ?>"> 
+
+    <button type="submit" name="update">Edit Profile</button>
 </form>
 
 </body>

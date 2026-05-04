@@ -18,11 +18,13 @@ if (isset($_POST['login'])) {
              
              $name = $row['name'];
              $district = $row['district'];
+             $phone = $row['phone'];
              
              $_SESSION['nic']=$nic;
              $_SESSION['name']=$name;
              $_SESSION['district']=$district;
-             header("Location: complaint.php?nic=".$nic."&name=".$name."&district=".$district);
+             $_SESSION['phone']=$phone;
+             header("Location: complaint.php?nic=".$nic."&name=".$name."&district=".$district."&phone=".$phone);
              exit();
 
         } else {
