@@ -32,7 +32,7 @@ if(!isset($_SESSION['nic'])) {
 <form method="POST" action="edit_prof.php">
 
     <label>NIC</label>
-    <input value="<?php echo $nic ?>">
+    <input value="<?php echo $nic ?> "readonly>
     
     <?php
     $_SESSION['nic']=$nic;

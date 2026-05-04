@@ -246,17 +246,13 @@ $_SESSION['phone']=$contact;
 
     <div class="nav-right">
         <a href="../Main.php">Home</a>
-        <a href="profile.php">Profile</a>
         <a href="logout.php">Logout</a>
-
-        <div class="user-dropdown">
-            <img src="../assets/profile.png" alt="Profile" class="profile">
-            <div class="dropdown-content">
-                <p><b>Name:</b> <?php echo $name; ?></p>
-                <p><b>NIC:</b> <?php echo $nic; ?></p>
-                <p><b>District:</b> <?php echo $district; ?></p>
-            </div>
+        <div class="icon">
+        <a href="profile.php"><img src="../assets/profile.png" alt="Profile" class="profile"></a>
         </div>
+        
+
+       
     </div>
 </div>
 
