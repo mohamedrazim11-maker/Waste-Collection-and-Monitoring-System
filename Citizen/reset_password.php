@@ -13,13 +13,16 @@ if(!isset($_SESSION['reset_nic'])){
 </head> 
 <body>
     <div class="reg_box">
+        <div class="log">
+            <img src="../assets/logo.png" alt="Municipal Waste logo" class="log">
+        </div>
         <h2>New Password</h2>
         <form method="POST" action="update_password.php">
             <label>New Password:</label>
             <input type="password" name="new_password" required><br><br>
             <label>Confirm Password:</label>
             <input type="password" name="confirm_password" required><br><br>
-            <button type="submit" name="updatepassword">Update Password</button>
+            <button class="update" type="submit" name="updatepassword">Update Password</button>
         </form>
     </div>
 </body>

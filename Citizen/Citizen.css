@@ -11,8 +11,19 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        height: 120vh;
+        height: 100vh;
         margin: 0;
+        
+    }
+
+     .log_box {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        width: 100%;
+        max-width: 460px;
+        text-align: center;
         
     }
     .reg_box {
@@ -132,3 +143,61 @@
     .loginlink a:hover {
     text-decoration: underline;
     }
+
+    
+        .verify {
+            width: 100%;
+            padding: 12px;
+            background-color: #2eb032; 
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            text-transform: uppercase;
+            
+        }
+
+        .verify:hover {
+            transform: translateY(-2px);
+            background-color: #2eb032;
+            box-shadow: 0 8px 20px rgba(15, 134, 21, 0.35);
+        }
+
+        .update {
+            width: 100%;
+            padding: 12px;
+            background-color: #2eb032; 
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            text-transform: uppercase;
+            
+        }
+
+        .update:hover {
+            transform: translateY(-2px);
+            background-color: #2eb032;
+            box-shadow: 0 8px 20px rgba(15, 134, 21, 0.35);
+        }
+
+        .lo{
+            width: 70px;
+            border-radius: 12px;
+            display: block;
+            margin: 0 auto 4px;
+        }
+
+        .log{
+            width: 70px;
+            border-radius: 12px;
+            display: block;
+            margin: 0 auto 4px;
+        }
+    

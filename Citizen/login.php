@@ -7,7 +7,7 @@
 </head>
 
 <body>
-    <div class="reg_box">
+    <div class="log_box">
         <div class="logo">
              <img src="../assets/logo.png" alt="Municipal Waste logo" class="login-logo">
         </div>
