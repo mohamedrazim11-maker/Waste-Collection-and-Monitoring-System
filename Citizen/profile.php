@@ -47,13 +47,13 @@ if(!isset($_SESSION['nic'])) {
     ?>
 
     <label>Name</label>
-    <input  value="<?php echo $name ?>">
+    <input  value="<?php echo $name ?>"readonly>
 
     <label>District</label>
-    <input  value="<?php echo $district ?>">
+    <input  value="<?php echo $district ?>"readonly>
 
     <label>contact number</label>
-    <input  value="<?php echo $contact ?>"> 
+    <input  value="<?php echo $contact ?>"readonly> 
 
     <button type="submit" name="update">Edit Profile</button>
 </form>
