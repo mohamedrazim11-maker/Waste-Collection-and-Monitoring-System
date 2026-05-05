@@ -56,5 +56,5 @@
         }, 500);
         
     }, 3000); // Your 5-second delay
-});
+});s
 </script>

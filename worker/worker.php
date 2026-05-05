@@ -1,10 +1,15 @@
 <?php
+session_start();
+$nic = $_SESSION['nic'];
+$name = $_SESSION['name'];
+$district = $_SESSION['district'];
+
 
 
 include '../db.php';
 
 $sql="select c.complaint_id,c.household_name, c.district, c.Area , c.contact , c.status from complaints c 
-inner join staff s where c.district=s.district";
+ where c.district='$district'";
 
 $result=mysqli_query($conn,$sql);
 
@@ -97,12 +102,13 @@ if(!$result){
           <th>do\t</th>            
           <th>Remove</th>
           <th>Completed</th>";
+          echo "</tr>";
         while($row=mysqli_fetch_assoc($result)){
      
        if($row['status']!="completed"){       
         
         
-        echo "</tr>";
+        
         echo "<tr>";
         echo "<td>".$row['household_name']."</td>";
         echo "<td>".$row['district']."</td>";
