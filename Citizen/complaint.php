@@ -281,9 +281,9 @@ $_SESSION['phone']=$contact;
 
         
 
-
-        <label>Contact Number</label>
-        <input type="text" name="contact" value="<?php echo $contact ?>" >
+       <label>Contact Number</label>
+        <input type="text" name="contact" id="contact" value="<?php echo $contact ?>">
+        <span id="contactError" style="color:red; font-size:12px; display:block;"></span>
 
         <label>District</label>
         <select name="district" >
