@@ -9,7 +9,7 @@ if(isset($_POST['updatepassword']) && isset($_SESSION['reset_nic'])){
 
     if($pass1 === $pass2){
 
-        $hashed_password = password_hash($pass1, PASSWORD_DEFAULT);
+        $hashed_password = md5($pass1);
 
         $stmt = $conn->prepare("UPDATE households SET password=? WHERE nic=?");
         $stmt->bind_param("ss", $hashed_password, $nic);

@@ -1,3 +1,4 @@
+<?php include('../loader.php'); ?>
 <?php
 session_start();
 
@@ -15,7 +16,11 @@ if (mysqli_num_rows($result) > 0) {
 
      $row = mysqli_fetch_assoc($result);
      if ($row['password']==$password) {
-
+           
+             $_SESSION['nic']=$nic;
+             $_SESSION['name']=$$row['staff_name'];
+             $_SESSION['district']=$row['district'];
+            
            header("Location: worker.php");// if password matches
 
         } else {

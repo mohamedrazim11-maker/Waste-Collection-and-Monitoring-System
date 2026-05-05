@@ -7,7 +7,7 @@
 </head>
 
 <body>
-    <div class="reg_box">
+    <div class="log_box">
         <div class="logo">
              <img src="../assets/logo.png" alt="Municipal Waste logo" class="login-logo">
         </div>
@@ -28,6 +28,7 @@
         
         <form method="POST" action="login_process.php">
             <label>NIC Number:</label>
+            <input type="text" name="nic" id="nic" placeholder="Enter NIC Number" >
             <input type="text" name="nic" id="nic" placeholder="Enter NIC Number" >
            <span id="nicError" style="color:red; font-size:12px; display:block;"></span>
 

@@ -1,6 +1,7 @@
 <?php
 
 include 'db.php';
+include 'loader.php';
 
 ?>
 <!DOCTYPE html>
@@ -20,11 +21,13 @@ include 'db.php';
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="main.css">
+  <script src="main.js" defer></script>
 </head>
 
 
 
 <body>
+
   <div class="banner">
     <nav class="navbar">
       <div class="nav-brand">
@@ -136,7 +139,7 @@ if (mysqli_query($con, $sql)) {
      echo "Error creating collection_records table". mysqli_error($con)."<br>";
 }
 
-$sql = "create table IF NOT EXISTS complaints(complaint_id int primary key auto_increment, household_nic varchar(50),household_name varchar(50),contact varchar(20),district varchar(50),area varchar(100),complaint_text varchar(200), status varchar(20) DEFAULT 'Pending')";
+$sql = "create table IF NOT EXISTS complaints(complaint_id int primary key auto_increment, household_nic varchar(50),household_name varchar(50),contact varchar(20),district varchar(50),area varchar(100),complaint_text varchar(200), status varchar(20) DEFAULT 'Pending',worker_nic varchar(20))";
 if (mysqli_query($con, $sql)) {
  // echo "complaints table created successfully <br>";
 } else {

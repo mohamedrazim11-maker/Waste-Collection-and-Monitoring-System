@@ -6,6 +6,9 @@
 </head> 
 <body>
     <div class="reg_box">
+        <div class="lo">
+            <img src="../assets/logo.png" alt="Municipal Waste logo" class="lo">
+        </div>
         <h2>Reset Account</h2>
         <form method="POST" action="verify_user.php" id="forgotForm">
             <label>Username:</label>
