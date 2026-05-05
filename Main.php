@@ -1,6 +1,7 @@
 <?php
 
 include 'db.php';
+include 'loader.php';
 
 ?>
 <!DOCTYPE html>
@@ -20,11 +21,13 @@ include 'db.php';
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="main.css">
+  <script src="main.js" defer></script>
 </head>
 
 
 
 <body>
+
   <div class="banner">
     <nav class="navbar">
       <div class="nav-brand">

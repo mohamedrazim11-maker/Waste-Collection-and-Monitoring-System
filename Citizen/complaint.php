@@ -1,5 +1,7 @@
+<?php include('../loader.php'); ?>
 <?php
 session_start();
+
 include "../db.php";
 
 // check login

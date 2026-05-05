@@ -1,7 +1,8 @@
 <?php
 session_start();
 
-include '../db.php'; 
+include '../db.php';
+include '../loader.php'; 
 
 if (isset($_POST['login'])) {
 
@@ -24,6 +25,7 @@ if (isset($_POST['login'])) {
              $_SESSION['name']=$name;
              $_SESSION['district']=$district;
              $_SESSION['phone']=$phone;
+             
              header("Location: complaint.php?nic=".$nic."&name=".$name."&district=".$district."&phone=".$phone);
              exit();
 
