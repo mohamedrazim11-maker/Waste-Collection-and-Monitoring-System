@@ -1,11 +1,10 @@
-<?php include('../loader.php'); ?>
 <?php
 session_start();
 
 include "../db.php";
 
 // check login
-if(!isset($_SESSION['nic'])) {
+if (!isset($_SESSION['nic'])) {
     header("Location: login.php");
     exit();
 }
@@ -14,10 +13,13 @@ $nic = $_SESSION['nic'];
 $name = $_SESSION['name'];
 $district = $_SESSION['district'];
 $contact = $_SESSION['phone'];
+
+include('../loader.php');
 ?>
 
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset="UTF-8">
     <title>Submit Complaint</title>
@@ -25,13 +27,13 @@ $contact = $_SESSION['phone'];
     <style>
         body {
             font-family: Arial;
-            background:linear-gradient(130deg, rgba(27, 44, 29, 0.82), rgba(27, 44, 29, 0.6)),
-            url('../assets/background.png') center/cover no-repeat;
+            background: linear-gradient(130deg, rgba(27, 44, 29, 0.82), rgba(27, 44, 29, 0.6)),
+                url('../assets/background.png') center/cover no-repeat;
             margin: 0;
             height: 170vh;
         }
 
-        
+
         .navbar {
             background: #fff;
             color: white;
@@ -90,7 +92,7 @@ $contact = $_SESSION['phone'];
             padding: 12px 16px;
             border-radius: 8px;
             width: 220px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
             z-index: 100;
         }
 
@@ -102,6 +104,7 @@ $contact = $_SESSION['phone'];
         .user-dropdown:hover .dropdown-content {
             display: block;
         }
+
         .container {
             width: 100%;
             max-width: 400px;
@@ -112,13 +115,14 @@ $contact = $_SESSION['phone'];
             box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
         }
 
-        .container h2{
+        .container h2 {
             font-size: 1.6rem;
             font-weight: 700;
             color: #333;
             margin-bottom: 0.8rem;
             text-align: center;
         }
+
         .comp-logo {
             width: 70px;
             border-radius: 12px;
@@ -156,13 +160,13 @@ $contact = $_SESSION['phone'];
             box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
         }
 
-/* ΓöÇΓöÇ Validation: red border on input ΓöÇΓöÇ */
+        /* ΓöÇΓöÇ Validation: red border on input ΓöÇΓöÇ */
         .container input.input-error {
             border-color: #c62828;
             box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.1);
         }
 
-/* ΓöÇΓöÇ Validation: error message ΓöÇΓöÇ */
+        /* ΓöÇΓöÇ Validation: error message ΓöÇΓöÇ */
         .error {
             display: block;
             font-size: 0.78rem;
@@ -172,27 +176,30 @@ $contact = $_SESSION['phone'];
         }
 
         select {
-        width: 100%;
-        padding: 12px;
-        margin-bottom: 15px;
-        border: 1px solid #ddd;
-        border-radius: 8px;
-        font-size: 14px;
-        outline: none;
-        transition: border-color 0.3s;
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
         }
 
-        input:focus, select:focus {
-        border-color: #2eb032; 
+        input:focus,
+        select:focus {
+            border-color: #2eb032;
         }
 
-       input, select, textarea {
+        input,
+        select,
+        textarea {
             width: 95%;
             padding: 10px;
             margin: 8px 0;
         }
 
-        textarea{
+        textarea {
             width: 90%;
             padding: 0.75rem 1rem;
             font-size: 0.95rem;
@@ -212,7 +219,7 @@ $contact = $_SESSION['phone'];
         button {
             width: 100%;
             padding: 12px;
-            background-color: #2eb032; 
+            background-color: #2eb032;
             color: white;
             border: none;
             border-radius: 8px;
@@ -221,7 +228,7 @@ $contact = $_SESSION['phone'];
             cursor: pointer;
             transition: background 0.3s ease;
             text-transform: uppercase;
-            
+
         }
 
         button:hover {
@@ -234,77 +241,78 @@ $contact = $_SESSION['phone'];
 
 <body>
 
-<!-- NAVBAR -->
- <?php
- $_SESSION['nic']=$nic;
-$_SESSION['name']=$name;
-$_SESSION['district']=$district;
-$_SESSION['phone']=$contact;
+    <!-- NAVBAR -->
+    <?php
+    $_SESSION['nic'] = $nic;
+    $_SESSION['name'] = $name;
+    $_SESSION['district'] = $district;
+    $_SESSION['phone'] = $contact;
 
-?>
+    ?>
 
-<div class="navbar">
-    <div class="nav-brand"><b>Complaint System</b></div>
+    <div class="navbar">
+        <div class="nav-brand"><b>Complaint System</b></div>
 
-    <div class="nav-right">
-        <a href="../Main.php">Home</a>
-        <a href="logout.php">Logout</a>
-        <div class="icon">
-        <a href="profile.php"><img src="../assets/profile.png" alt="Profile" class="profile"></a>
+        <div class="nav-right">
+            <a href="../Main.php">Home</a>
+            <a href="logout.php">Logout</a>
+            <div class="icon">
+                <a href="profile.php"><img src="../assets/profile.png" alt="Profile" class="profile"></a>
+            </div>
+
+
+
         </div>
-        
-
-       
     </div>
-</div>
 
 
 
-<!-- FORM -->
-<div class="container">
-     <div class="logo">
-        <img src="../assets/logo.png" alt="Municipal Waste logo" class="comp-logo">
-     </div>
+    <!-- FORM -->
+    <div class="container">
+        <div class="logo">
+            <img src="../assets/logo.png" alt="Municipal Waste logo" class="comp-logo">
+        </div>
 
-    <h2>Citizen Complaint Form</h2>
+        <h2>Citizen Complaint Form</h2>
 
-    <form action="submit_complaint.php" method="POST" id="form">
-
-        
-        <label>NIC Number</label>
-        <input type="text" name="nic" value="<?php echo $nic ?>" readonly>
-
-        <label>Name</label>
-        <input type="text" name="name" value="<?php echo $name ?>" readonly>
-
-        
-
-        
-
-       <label>Contact Number</label>
-        <input type="text" name="contact" id="contact" value="<?php echo $contact ?>">
-        <span id="contactError" style="color:red; font-size:12px; display:block;"></span>
-
-        <label>District</label>
-        <select name="district" >
-            <option value="<?php echo $district ?>" ><?php echo $district ?> </option>
-        </select>
+        <form action="submit_complaint.php" method="POST" id="form">
 
 
-        <label>Area</label>
-        <input type="text" name="area" id="area" >
-         <span id="areaError" style="color:red; font-size:12px; display:block;"></span>
-        
-        <label>Complaint</label>
-        <textarea name="complaint" rows="5" id="complaint" ></textarea>
-         <span id="complaintError" style="color:red; font-size:12px; display:block;"></span>
+            <label>NIC Number</label>
+            <input type="text" name="nic" value="<?php echo $nic ?>" readonly>
+
+            <label>Name</label>
+            <input type="text" name="name" value="<?php echo $name ?>" readonly>
 
 
-        <button type="submit">Submit Complaint</button>
 
-    </form>
 
-</div>
+
+            <label>Contact Number</label>
+            <input type="text" name="contact" id="contact" value="<?php echo $contact ?>">
+            <span id="contactError" style="color:red; font-size:12px; display:block;"></span>
+
+            <label>District</label>
+            <select name="district">
+                <option value="<?php echo $district ?>"><?php echo $district ?> </option>
+            </select>
+
+
+            <label>Area</label>
+            <input type="text" name="area" id="area">
+            <span id="areaError" style="color:red; font-size:12px; display:block;"></span>
+
+            <label>Complaint</label>
+            <textarea name="complaint" rows="5" id="complaint"></textarea>
+            <span id="complaintError" style="color:red; font-size:12px; display:block;"></span>
+
+
+            <button type="submit">Submit Complaint</button>
+
+        </form>
+
+    </div>
 
 </body>
+
 </html>
