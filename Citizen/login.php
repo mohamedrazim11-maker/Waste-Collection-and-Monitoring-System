@@ -22,6 +22,9 @@
               }elseif($_GET['msg'] == "success"){
                 echo "<p style='color:green; font-weight:bold;'>Password Updated! Please Login.</p>";
             }
+            elseif($_GET['msg'] == "updt"){
+                echo "<p style='color:green; font-weight:bold;'>Profile Updated! Please Login.</p>";
+            }
               
            }
            ?>

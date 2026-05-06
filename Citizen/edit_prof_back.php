@@ -16,7 +16,7 @@ $update = "UPDATE households
 $result = mysqli_query($conn, $update);
 
 if($result){
-    header("Location: login.php");
+    header("Location: login.php?msg=updt");
     exit();
 } else {
     echo "Update Failed: " . mysqli_error($conn);
