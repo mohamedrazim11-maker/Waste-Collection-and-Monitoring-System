@@ -18,7 +18,7 @@
     width: 50px;
     height: 50px;
     border: 5px solid rgba(255, 255, 255, 0.1);
-    border-top-color: #3498db;
+    border-top-color: #2eb032;
     border-radius: 50%;
     animation: spin 1s linear infinite;
 }
@@ -55,6 +55,6 @@
             loader.style.display = "none"; 
         }, 500);
         
-    }, 3000); // Your 5-second delay
+    }, 1250); // Your 5-second delay
 });s
 </script>

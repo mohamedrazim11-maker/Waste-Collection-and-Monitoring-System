@@ -47,12 +47,14 @@ if(!isset($_SESSION['nic'])) {
     ?>
 
     <label>Name</label>
-    <input type="text" name="name" id="name" >
-    <span id="nameError" style="color:red; font-size:12px; display:block;"></span>
+    <input name="name" id="name" value="<?php echo $name ?>"readonly>
 
-    <label>New Password</label>
-    <input type="password" name="password" id="password" >
-    <span id="passwordError" style="color:red; font-size:12px; display:block;"></span>
+    <label>District</label>
+    <input  value="<?php echo $district ?>"readonly>
+
+    <label>contact number</label>
+    <input  value="<?php echo $contact ?>"readonly>
+
 
     <button type="submit" name="update">Edit Profile</button>
 </form>
