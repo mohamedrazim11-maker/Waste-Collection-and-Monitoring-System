@@ -80,7 +80,7 @@ if(!$result){
             <div class="nav-right">
                 <ul>
                     <li><a href="worker_dashboard.php">Profile</a></li>
-                    <li><a href="#">My Tasks</a></li>
+                    <li><a href="worker_tasks.php">My Tasks</a></li>
                     <li><a href="../index.php">Logout</a></li>
 </ul>
             </div>
