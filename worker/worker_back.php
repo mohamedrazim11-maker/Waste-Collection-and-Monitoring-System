@@ -1,5 +1,5 @@
 <?php
-
+session_start();
 include '../db.php';
 
  
@@ -29,7 +29,7 @@ include '../db.php';
         }};
         if(isset($_GET['completed'])){
    if(isset($_GET['complaint_id'])){
-     session_start();
+    
      $c_id=$_GET['complaint_id'];
      $worker_nic=$_SESSION['nic'];
 

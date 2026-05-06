@@ -6,7 +6,6 @@ $worker_nic = $_SESSION['nic'];
 
 $sql = "SELECT * FROM complaints WHERE status='completed' AND worker_nic='$worker_nic'";
 $result = mysqli_query($conn, $sql);
-
 ?>
 <!DOCTYPE html>
 <html>
@@ -14,9 +13,7 @@ $result = mysqli_query($conn, $sql);
     <meta charset="UTF-8">
     <title>My Tasks</title>
     <link rel="stylesheet" href="../main.css">
-
     <style>
-
         .content-container {
             padding: 40px;
             background: white;
@@ -25,37 +22,30 @@ $result = mysqli_query($conn, $sql);
             border-radius: 15px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
-
         h2{
             color: #333;
         }
-
         table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 20px;
         }
-
         th {
             background-color: #2eb032;
             color: white;
             padding: 12px;
             text-align: left;
         }
-
         td {
             padding: 10px;
             border-bottom: 1px solid #ddd;
         }
-
         tr:hover{
             background-color: #f2f2f2;
         }
-
     </style>
 </head>
 <body>
-
 <div class="banner">
     <nav class="navbar">
         <div class="nav-brand">
@@ -74,11 +64,8 @@ $result = mysqli_query($conn, $sql);
         </div>
     </nav>
 </div>
-
 <div class="content-container">
-
     <h2>My Completed Tasks</h2>
-
     <table border="1" cellpadding="10">
         <tr>
             <th>Name</th>
@@ -87,7 +74,6 @@ $result = mysqli_query($conn, $sql);
             <th>Contact</th>
             <th>Status</th>
         </tr>
-
         <?php
         while($row = mysqli_fetch_assoc($result)){
             echo "<tr>";
@@ -99,10 +85,7 @@ $result = mysqli_query($conn, $sql);
             echo "</tr>";
         }
         ?>
-
     </table>
-
 </div>
-
 </body>
 </html>
