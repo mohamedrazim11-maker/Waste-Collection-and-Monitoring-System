@@ -42,7 +42,7 @@ include 'loader.php';
 
       <div class="nav-right">
         <ul>
-          <li><a href="#">About</a></li>
+          <li><a href="about.php">About</a></li>
           <li><a href="#">FAQ</a></li>
           <li><a href="#">Contact Support</a></li>
         </ul>
