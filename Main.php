@@ -44,7 +44,7 @@ include 'loader.php';
         <ul>
           <li><a href="about.php">About</a></li>
           <li><a href="#">FAQ</a></li>
-          <li><a href="#">Contact Support</a></li>
+          <li><a href="contact_support.php">Contact Support</a></li>
         </ul>
         <div class="lang-btn">🌐 Global ▾</div>
       </div>
