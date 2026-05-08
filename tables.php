@@ -45,6 +45,13 @@ if (mysqli_query($conn, $sql)) {
 } else {
   echo "Error creating complaints table" . mysqli_error($conn) . "<br>";
 }
+$sql = "create table  IF NOT EXISTS support_messages (id int primary key auto_increment,name varchar(100),email varchar(100),subject varchar(200),message text,rating int,created_at timestamp default current_timestamp)";
+if (mysqli_query($conn, $sql)) {
+ // echo "support_messages table created successfully <br>";
+} else {
+  echo "Error creating support_messages table" . mysqli_error($conn) . "<br>";
+}
+
 ?>
 <?php mysqli_close($conn); ?>
 
