@@ -28,6 +28,9 @@ if(!isset($_SESSION['reset_nic'])){
            
             <button type="submit" name="updatepassword">Update Password</button>
         </form>
+        <a href="login.php" >
+            <button type="button">Cancel</button>
+        </a>
     </div>
         <script src="reset_password.js"></script>
 

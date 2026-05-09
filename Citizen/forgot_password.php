@@ -24,6 +24,9 @@
             <span id="nicError" style="color:red; font-size:12px; display:block;"></span><br>
 
             <button type="submit" name="verify">Verify</button>
+            <a href="login.php" >
+                <button type="button">Cancel</button>
+            </a>
         </form>
     </div>
     <script src="forgot_password.js"></script>
