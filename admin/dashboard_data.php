@@ -440,7 +440,7 @@ function get_available_vehicles_by_district(mysqli $con): array
 {
     $hasDistrict = table_column_exists($con, 'vehicles', 'district');
     $hasType = table_column_exists($con, 'vehicles', 'type');
-    $statusFilter = "WHERE LOWER(COALESCE(status, 'available')) = 'available'";
+    $statusFilter = "WHERE LOWER(COALESCE(status, 'active')) IN ('active', 'available')";
 
     $districtSelect = $hasDistrict ? 'district' : "'' AS district";
     $typeSelect = $hasType ? 'type' : "'' AS type";
@@ -653,7 +653,7 @@ function assign_resources_for_complaint(mysqli $con, int $complaintId, int $work
         }
 
         $vehicleStatus = strtolower(trim((string)($vehicle['status'] ?? 'available')));
-        if ($vehicleStatus !== 'available') {
+        if (!in_array($vehicleStatus, ['available', 'active'], true)) {
             throw new RuntimeException('Selected vehicle is not currently available.');
         }
 

@@ -144,67 +144,98 @@ function badge_class(string $status): string
             <?php endif; ?>
 
             <section class="panel assign-panel">
-                <div class="panel-header">
-                    <h2>Assign Complaint to Worker and Vehicle</h2>
+                <div class="panel-header assign-panel-header">
+                    <div class="panel-title">
+                        <!-- small assignment SVG icon -->
+                        <svg class="assign-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path fill="currentColor" d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zM3 6v14h18V6H3zm16 12H5V8h14v10zM7 4h10v2H7z" />
+                        </svg>
+                        <h2>Assign Complaint to Worker and Vehicle</h2>
+                    </div>
                     <span>Only currently available resources are shown</span>
                 </div>
 
                 <form method="POST" class="assign-form">
                     <input type="hidden" name="action" value="assign_resources">
 
-                    <label for="complaint_id">Pending Complaint</label>
-                    <select id="complaint_id" name="complaint_id" required>
-                        <option value="">Select complaint</option>
-                        <?php foreach ($assignableComplaints as $complaint): ?>
-                            <?php
-                            $complaintDistrict = trim((string)($complaint['district'] !== '' ? $complaint['district'] : $complaint['area']));
-                            ?>
-                            <option value="<?php echo (int)$complaint['complaint_id']; ?>" data-district="<?php echo htmlspecialchars($complaintDistrict, ENT_QUOTES, 'UTF-8'); ?>" <?php echo $selectedComplaintId === (int)$complaint['complaint_id'] ? 'selected' : ''; ?>>
-                                #<?php echo (int)$complaint['complaint_id']; ?> |
-                                <?php echo htmlspecialchars((string)($complaint['district'] !== '' ? $complaint['district'] : 'Unknown district'), ENT_QUOTES, 'UTF-8'); ?> |
-                                <?php echo htmlspecialchars((string)($complaint['household_name'] !== '' ? $complaint['household_name'] : 'Unknown household'), ENT_QUOTES, 'UTF-8'); ?>
-                            </option>
-                        <?php endforeach; ?>
-                    </select>
-
-                    <label for="worker_id">Available Worker</label>
-                    <select id="worker_id" name="worker_id" required>
-                        <option value="">Select worker</option>
-                        <?php foreach ($availableWorkersByDistrict as $district => $workers): ?>
-                            <optgroup label="<?php echo htmlspecialchars((string)$district, ENT_QUOTES, 'UTF-8'); ?>">
-                                <?php foreach ($workers as $worker): ?>
-                                    <option value="<?php echo (int)$worker['staff_id']; ?>" data-district="<?php echo htmlspecialchars((string)$worker['district'], ENT_QUOTES, 'UTF-8'); ?>" <?php echo $selectedWorkerId === (int)$worker['staff_id'] ? 'selected' : ''; ?>>
-                                        <?php echo htmlspecialchars((string)($worker['staff_name'] !== '' ? $worker['staff_name'] : 'Worker #' . $worker['staff_id']), ENT_QUOTES, 'UTF-8'); ?>
-                                        <?php if ((string)$worker['role'] !== ''): ?>
-                                            (<?php echo htmlspecialchars((string)$worker['role'], ENT_QUOTES, 'UTF-8'); ?>)
-                                        <?php endif; ?>
+                    <div class="assign-form-grid">
+                        <div class="assign-field assign-field-wide">
+                            <label for="complaint_id" class="assign-field-label">
+                                <svg class="field-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path fill="currentColor" d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM12 3c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM7 9h10v2H7V9zm0 4h10v2H7v-2z" />
+                                </svg>
+                                <span>Pending Complaint</span>
+                            </label>
+                            <select id="complaint_id" name="complaint_id" required>
+                                <option value="">Select complaint</option>
+                                <?php foreach ($assignableComplaints as $complaint): ?>
+                                    <?php
+                                    $complaintDistrict = trim((string)($complaint['district'] !== '' ? $complaint['district'] : $complaint['area']));
+                                    ?>
+                                    <option value="<?php echo (int)$complaint['complaint_id']; ?>" data-district="<?php echo htmlspecialchars($complaintDistrict, ENT_QUOTES, 'UTF-8'); ?>" <?php echo $selectedComplaintId === (int)$complaint['complaint_id'] ? 'selected' : ''; ?>>
+                                        #<?php echo (int)$complaint['complaint_id']; ?> |
+                                        <?php echo htmlspecialchars((string)($complaint['district'] !== '' ? $complaint['district'] : 'Unknown district'), ENT_QUOTES, 'UTF-8'); ?> |
+                                        <?php echo htmlspecialchars((string)($complaint['household_name'] !== '' ? $complaint['household_name'] : 'Unknown household'), ENT_QUOTES, 'UTF-8'); ?>
                                     </option>
                                 <?php endforeach; ?>
-                            </optgroup>
-                        <?php endforeach; ?>
-                    </select>
+                            </select>
+                        </div>
 
-                    <label for="vehicle_id">Available Vehicle</label>
-                    <select id="vehicle_id" name="vehicle_id" required>
-                        <option value="">Select vehicle</option>
-                        <?php foreach ($availableVehiclesByDistrict as $district => $vehicles): ?>
-                            <optgroup label="<?php echo htmlspecialchars((string)$district, ENT_QUOTES, 'UTF-8'); ?>">
-                                <?php foreach ($vehicles as $vehicle): ?>
-                                    <option value="<?php echo (int)$vehicle['vehicle_id']; ?>" data-district="<?php echo htmlspecialchars((string)$vehicle['district'], ENT_QUOTES, 'UTF-8'); ?>" <?php echo $selectedVehicleId === (int)$vehicle['vehicle_id'] ? 'selected' : ''; ?>>
-                                        <?php echo htmlspecialchars((string)$vehicle['vehicle_number'], ENT_QUOTES, 'UTF-8'); ?>
-                                        <?php if ((string)$vehicle['type'] !== ''): ?>
-                                            (<?php echo htmlspecialchars((string)$vehicle['type'], ENT_QUOTES, 'UTF-8'); ?>)
-                                        <?php endif; ?>
-                                    </option>
+                        <div class="assign-field">
+                            <label for="worker_id" class="assign-field-label">
+                                <svg class="field-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path fill="currentColor" d="M12 12c2.7 0 4.9-2.2 4.9-4.9S14.7 2.2 12 2.2 7.1 4.4 7.1 7.1 9.3 12 12 12zm0 2.4c-3 0-9 1.5-9 4.5V21h18v-2.1c0-3-6-4.5-9-4.5z" />
+                                </svg>
+                                <span>Available Worker</span>
+                            </label>
+                            <select id="worker_id" name="worker_id" required>
+                                <option value="">Select worker</option>
+                                <?php foreach ($availableWorkersByDistrict as $district => $workers): ?>
+                                    <optgroup label="<?php echo htmlspecialchars((string)$district, ENT_QUOTES, 'UTF-8'); ?>">
+                                        <?php foreach ($workers as $worker): ?>
+                                            <option value="<?php echo (int)$worker['staff_id']; ?>" data-district="<?php echo htmlspecialchars((string)$worker['district'], ENT_QUOTES, 'UTF-8'); ?>" <?php echo $selectedWorkerId === (int)$worker['staff_id'] ? 'selected' : ''; ?>>
+                                                <?php echo htmlspecialchars((string)($worker['staff_name'] !== '' ? $worker['staff_name'] : 'Worker #' . $worker['staff_id']), ENT_QUOTES, 'UTF-8'); ?>
+                                                <?php if ((string)$worker['role'] !== ''): ?>
+                                                    (<?php echo htmlspecialchars((string)$worker['role'], ENT_QUOTES, 'UTF-8'); ?>)
+                                                <?php endif; ?>
+                                            </option>
+                                        <?php endforeach; ?>
+                                    </optgroup>
                                 <?php endforeach; ?>
-                            </optgroup>
-                        <?php endforeach; ?>
-                    </select>
+                            </select>
+                        </div>
 
-                    <p class="form-note">Worker and vehicle must be in the same district as the selected complaint.</p>
+                        <div class="assign-field">
+                            <label for="vehicle_id" class="assign-field-label">
+                                <svg class="field-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path fill="currentColor" d="M5 11h11l3 4v3h-2a2 2 0 0 1-4 0H8a2 2 0 0 1-4 0H2v-3l3-4zm13 2h-9l-2.5 3.5H18V13zM7 6h8v2H7V6z" />
+                                </svg>
+                                <span>Available Vehicle</span>
+                            </label>
+                            <select id="vehicle_id" name="vehicle_id" required>
+                                <option value="">Select vehicle</option>
+                                <?php foreach ($availableVehiclesByDistrict as $district => $vehicles): ?>
+                                    <optgroup label="<?php echo htmlspecialchars((string)$district, ENT_QUOTES, 'UTF-8'); ?>">
+                                        <?php foreach ($vehicles as $vehicle): ?>
+                                            <option value="<?php echo (int)$vehicle['vehicle_id']; ?>" data-district="<?php echo htmlspecialchars((string)$vehicle['district'], ENT_QUOTES, 'UTF-8'); ?>" <?php echo $selectedVehicleId === (int)$vehicle['vehicle_id'] ? 'selected' : ''; ?>>
+                                                <?php echo htmlspecialchars((string)$vehicle['vehicle_number'], ENT_QUOTES, 'UTF-8'); ?>
+                                                <?php if ((string)$vehicle['type'] !== ''): ?>
+                                                    (<?php echo htmlspecialchars((string)$vehicle['type'], ENT_QUOTES, 'UTF-8'); ?>)
+                                                <?php endif; ?>
+                                            </option>
+                                        <?php endforeach; ?>
+                                    </optgroup>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                    </div>
 
-                    <div class="form-actions">
-                        <button type="submit" class="btn-primary">Assign and Create Record</button>
+                    <div class="assign-form-footer">
+                        <p class="form-note">Worker and vehicle must be in the same district as the selected complaint.</p>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Assign and Create Record</button>
+                        </div>
                     </div>
                 </form>
             </section>
