@@ -1,5 +1,5 @@
 <?php
-
+session_start();
 include '../db.php';
 
  
@@ -27,17 +27,17 @@ include '../db.php';
              header("Location: worker.php");
 
         }};
-         if(isset($_GET['completed'])){
-           if(isset($_GET['complaint_id'])){
-             $c_id=$_GET['complaint_id'];
+        if(isset($_GET['completed'])){
+   if(isset($_GET['complaint_id'])){
+    
+     $c_id=$_GET['complaint_id'];
+     $worker_nic=$_SESSION['nic'];
 
-             $sql="UPDATE complaints SET status='completed' where
-             complaint_id=$c_id";
-             $update=mysqli_query($conn,$sql);
-             header("Location: worker.php");
-
-           }
-              };     
+     $sql="UPDATE complaints SET status='completed', worker_nic='$worker_nic' WHERE complaint_id=$c_id";
+     $update=mysqli_query($conn,$sql);
+     header("Location: worker.php");
+   }
+};    
              
 
 

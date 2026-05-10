@@ -2,6 +2,7 @@
 session_start();
 $nic= $_SESSION['nic'];
 
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -23,7 +24,8 @@ $nic= $_SESSION['nic'];
 <form method="POST" action="edit_prof_back.php">
 
     <label>NIC</label>
-    <input value="<?php echo $nic ?>" readonly>
+    <input name='nic's value="<?php echo $nic ?>" readonly>
+
 
     <label>Name</label>
     <input type="text" name="up_name" >

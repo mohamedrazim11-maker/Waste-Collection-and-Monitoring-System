@@ -10,16 +10,16 @@ $age=$_POST['age'];
 $password=md5($_POST['password']);
 
 $sql="SELECT * FROM staff WHERE nic='$nic'";
-$avoid_rep_reg="SELECT * FROM staff WHERE nic='$nic' and Registered = FALSE";//avoid duplication
 $result=mysqli_query($conn,$sql);
+$avoid_rep_reg="SELECT * FROM staff WHERE nic='$nic' and Registered = FALSE";//avoid duplication
 $result1=mysqli_query($conn,$avoid_rep_reg);
 if(!$result1){
     die("Connection error");
 }
 
-if(mysqli_num_rows($result1)> 0){
+if(mysqli_num_rows($result)>0){
 
-    if(mysqli_num_rows($result)>0){
+    if(mysqli_num_rows($result1)> 0){
 
         $insert="UPDATE staff set staff_name='$username',district='$district',email='$email',age=$age,password='$password',Registered
         = TRUE WHERE nic='$nic'";
@@ -28,7 +28,7 @@ if(mysqli_num_rows($result1)> 0){
               header("Location: register.php?msg=Reg");
 
         }      
-     else{
+         else{
           
               header("Location: register.php?msg=error"); 
 
@@ -36,14 +36,15 @@ if(mysqli_num_rows($result1)> 0){
     
 }
 
-else{
-         header("Location: register.php?msg=not_found"); 
+    else{
+         
+         header("Location: register.php?msg=allreg"); 
 
 }}
 
 else{
-         header("Location: register.php?msg=allreg"); 
-
+         
+         header("Location: register.php?msg=not_found"); 
 }
          
 
