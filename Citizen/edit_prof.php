@@ -9,7 +9,8 @@ $nic= $_SESSION['nic'];
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="editstyle.css"> 
+    <link rel="stylesheet" href="editstyle.css">
+    
 </head>
 <body>
 <div class="container">
@@ -30,14 +31,23 @@ $nic= $_SESSION['nic'];
     <label>Name</label>
     <input type="text" name="up_name" >
 
-    <label>District</label>
-    <input  type="text" name="up_district">
+    <label>District:</label>
+            <select name="up_district" id="district" >
+                <option value="">Select District</option>
+                <option value="Colombo">Colombo</option>
+                <option value="Kurunegala">Kurunegala</option>
+                <option value="Kalutara" >Kalutara</option>
+                <option value="Puttalam">Puttalam</option>
+                <option value="Hambantota" >Hambantota</option>
+                <option value="Galle" >Galle</option>
+            </select>
 
     <label>contact number</label>
     <input  type="text" name="up_contact"> 
     
 
     <button type="submit" name="update">Update Profile</button>
+    <a href="complaint.php"> <button type="button" class="return">Return</button></a>
 </form>
 </div>
     

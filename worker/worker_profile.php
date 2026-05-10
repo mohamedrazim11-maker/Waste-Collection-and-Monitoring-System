@@ -16,11 +16,7 @@ if ($result && mysqli_num_rows($result) > 0) {
     $row = mysqli_fetch_assoc($result);
     $name = $row['staff_name'];
     $district = $row['district'];
-    $contact = !empty($row['phone']) ? $row['phone'] : "Not Provided";
-} else {
-    $name = isset($_SESSION['name']) ? $_SESSION['name'] : "Unknown";
-    $district = "Unknown";
-    $contact = "Not Provided";
+  
 }
 ?>
 <!DOCTYPE html>
@@ -138,10 +134,6 @@ if ($result && mysqli_num_rows($result) > 0) {
                 <div class="profile-value"><?php echo htmlspecialchars($district); ?></div>
             </div>
 
-            <div class="profile-row">
-                <div class="profile-label">Contact Number</div>
-                <div class="profile-value"><?php echo htmlspecialchars($contact); ?></div>
-            </div>
 
         </div>
     </div>

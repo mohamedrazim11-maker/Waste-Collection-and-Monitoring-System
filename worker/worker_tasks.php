@@ -22,6 +22,11 @@ $result = mysqli_query($conn, $sql);
             border-radius: 15px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
+        .banner {
+  width: 100%;
+  display: flex; 
+  flex-direction: column;
+}
         h2{
             color: #333;
         }
@@ -43,6 +48,20 @@ $result = mysqli_query($conn, $sql);
         tr:hover{
             background-color: #f2f2f2;
         }
+        
+        .navbar {
+            width: 90%;
+            margin: 0 auto;
+            padding: 2px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+           }
+.nav-brand { 
+  display: flex;
+  align-items: center;
+  gap: 2px;
+ }
     </style>
 </head>
 <body>

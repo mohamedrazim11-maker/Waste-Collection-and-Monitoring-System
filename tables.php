@@ -11,13 +11,6 @@ if (mysqli_query($conn, $sql)) {
     echo "Error creating households table". mysqli_error($con). "<br>";
 }
 
-$sql = "create table IF NOT EXISTS vehicles(vehicle_id int primary key auto_increment, vehicle_number varchar(20), type varchar(50), capacity int , status varchar(20), district varchar(20))";
-if (mysqli_query($conn, $sql)) {
-  // echo "vehicles table created successfully <br>";
-} else {
-    echo "Error creating vehicles table". mysqli_error($con) ."<br>";
-}
-
 $sql = "create table IF NOT EXISTS staff(staff_id int primary key auto_increment, staff_name varchar(100),district varchar(100),role varchar(50), phone varchar(15),email varchar(50),age int, nic varchar(20) unique, password varchar(255),Registered BOOLEAN DEFAULT FALSE)";
 if (mysqli_query($conn, $sql)) {
   //   echo "staff table created successfully <br>";
@@ -56,4 +49,3 @@ if (mysqli_query($conn, $sql)) {
 <?php mysqli_close($conn); ?>
 
 
-?>

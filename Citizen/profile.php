@@ -57,6 +57,7 @@ if(!isset($_SESSION['nic'])) {
 
 
     <button type="submit" name="update">Edit Profile</button>
+    <a href="complaint.php"> <button type="button" class="return">Return</button></a>
 </form>
 <script src="profile.js"></script>
 
