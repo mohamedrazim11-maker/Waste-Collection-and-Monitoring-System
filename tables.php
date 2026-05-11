@@ -18,7 +18,7 @@ if (mysqli_query($conn, $sql)) {
      echo "Error creating staff table". mysqli_error($con) ."<br>";
 }
 
-$sql = "create table IF NOT EXISTS collection_schedule(schedule_id int primary key auto_increment, area varchar(50), collection_date date , collection_time time, vehicle_id int, foreign key(vehicle_id) references vehicles(vehicle_id))";
+$sql = "create table IF NOT EXISTS collection_schedule(schedule_id int primary key auto_increment, area varchar(50), collection_date date , collection_time time)";
 if (mysqli_query($conn, $sql)) {
   //  echo "collection_schedule created successfully <br>";
 } else {
