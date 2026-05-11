@@ -1,7 +1,7 @@
 <?php
 $servername = '127.0.0.1';
 $username = 'root';
-$password = 'Amjad@302';
+$password = 'Rsn@4478';
 
 
 $con = mysqli_connect($servername, $username, $password);
