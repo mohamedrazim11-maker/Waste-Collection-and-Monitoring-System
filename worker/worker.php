@@ -117,7 +117,7 @@ if(!$result){
         echo "<td>".$row['status'];"</td>";
         echo "<form method='GET' action='worker_back.php'>";
         echo "<input type='hidden' name='complaint_id' value='" . $row['complaint_id'] . "'>";
-        echo "<td> <button name='submit'class='btn-action btn-do' >DO</button></td>";            
+        echo "<td> <button name='submit_process'class='btn-action btn-do' >Process</button></td>";            
         echo "<td> <button name='submit_r' class='btn-action btn-rem'>Remove</button></td>";
         echo "<td> <button name='completed' class='btn-action btn-comp'>Completed</button></td>";
         echo "</form>";

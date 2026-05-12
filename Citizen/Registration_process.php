@@ -13,7 +13,6 @@ $password = md5($_POST['password']);
 
  if(!$result1){
    echo "database connect error : ";
-   // header("Location: Registration.php?msg=notfound");
    exit();
  }
 

@@ -4,11 +4,12 @@ include '../db.php';
 
  
         
-        if(isset($_GET['submit'])){
+        if(isset($_GET['submit_process'])){
           if(isset($_GET['complaint_id'])){
              $c_id=$_GET['complaint_id'];
+             $worker_nic=$_SESSION['nic'];
 
-             $sql="UPDATE complaints SET status='Picked' where
+             $sql="UPDATE complaints SET status='Picked', worker_nic='$worker_nic' where
              complaint_id=$c_id";
              $update=mysqli_query($conn,$sql);
 
