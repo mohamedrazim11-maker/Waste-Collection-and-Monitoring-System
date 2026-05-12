@@ -3,12 +3,13 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/auth.php';
-require_once __DIR__ . '../tables.php';
+// Corrected Version
+require_once __DIR__ . '/../db.php';
 
 require_admin_auth();
 start_admin_session();
 
-function ensure_staff_schema(mysqli $con): void
+function ensure_staff_schema(mysqli $conn): void
 {
     $createSql = "CREATE TABLE IF NOT EXISTS staff (
         staff_id INT PRIMARY KEY AUTO_INCREMENT,
@@ -19,7 +20,7 @@ function ensure_staff_schema(mysqli $con): void
         password VARCHAR(255) NULL
     )";
 
-    mysqli_query($con, $createSql);
+    mysqli_query($conn, $createSql);
 
     $requiredColumns = [
         'staff_name' => 'ALTER TABLE staff ADD COLUMN staff_name VARCHAR(100) NULL',
@@ -30,17 +31,17 @@ function ensure_staff_schema(mysqli $con): void
     ];
 
     foreach ($requiredColumns as $column => $alterSql) {
-        $checkResult = mysqli_query($con, "SHOW COLUMNS FROM staff LIKE '" . mysqli_real_escape_string($con, $column) . "'");
+        $checkResult = mysqli_query($conn, "SHOW COLUMNS FROM staff LIKE '" . mysqli_real_escape_string($conn, $column) . "'");
         if ($checkResult && mysqli_num_rows($checkResult) === 0) {
-            mysqli_query($con, $alterSql);
+            mysqli_query($conn, $alterSql);
         }
     }
 
-    mysqli_query($con, 'ALTER TABLE staff MODIFY COLUMN staff_name VARCHAR(100) NULL');
-    mysqli_query($con, 'ALTER TABLE staff MODIFY COLUMN role VARCHAR(50) NULL');
-    mysqli_query($con, 'ALTER TABLE staff MODIFY COLUMN phone VARCHAR(15) NULL');
-    mysqli_query($con, 'ALTER TABLE staff MODIFY COLUMN nic VARCHAR(20) NULL');
-    mysqli_query($con, 'ALTER TABLE staff MODIFY COLUMN password VARCHAR(255) NULL');
+    mysqli_query($conn, 'ALTER TABLE staff MODIFY COLUMN staff_name VARCHAR(100) NULL');
+    mysqli_query($conn, 'ALTER TABLE staff MODIFY COLUMN role VARCHAR(50) NULL');
+    mysqli_query($conn, 'ALTER TABLE staff MODIFY COLUMN phone VARCHAR(15) NULL');
+    mysqli_query($conn, 'ALTER TABLE staff MODIFY COLUMN nic VARCHAR(20) NULL');
+    mysqli_query($conn, 'ALTER TABLE staff MODIFY COLUMN password VARCHAR(255) NULL');
 }
 
 function redirect_with_message(string $key, string $message): void
@@ -49,9 +50,9 @@ function redirect_with_message(string $key, string $message): void
     exit();
 }
 
-function fetch_worker_by_id(mysqli $con, int $workerId): ?array
+function fetch_worker_by_id(mysqli $conn, int $workerId): ?array
 {
-    $statement = mysqli_prepare($con, 'SELECT staff_id, staff_name, role, phone, nic FROM staff WHERE staff_id = ? LIMIT 1');
+    $statement = mysqli_prepare($conn, 'SELECT staff_id, staff_name, role, phone, nic FROM staff WHERE staff_id = ? LIMIT 1');
     if (!$statement) {
         return null;
     }
@@ -63,9 +64,9 @@ function fetch_worker_by_id(mysqli $con, int $workerId): ?array
     return $result ? mysqli_fetch_assoc($result) ?: null : null;
 }
 
-function nic_is_used(mysqli $con, string $nic, int $excludeId = 0): bool
+function nic_is_used(mysqli $conn, string $nic, int $excludeId = 0): bool
 {
-    $statement = mysqli_prepare($con, 'SELECT staff_id FROM staff WHERE nic = ? AND staff_id <> ? LIMIT 1');
+    $statement = mysqli_prepare($conn, 'SELECT staff_id FROM staff WHERE nic = ? AND staff_id <> ? LIMIT 1');
     if (!$statement) {
         return false;
     }
@@ -77,7 +78,7 @@ function nic_is_used(mysqli $con, string $nic, int $excludeId = 0): bool
     return $result && mysqli_fetch_assoc($result) !== null;
 }
 
-ensure_staff_schema($con);
+ensure_staff_schema($conn);
 
 $message = (string)($_GET['message'] ?? '');
 $error = (string)($_GET['error'] ?? '');
@@ -105,12 +106,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             redirect_with_message('error', 'NIC is required.');
         }
 
-        if (nic_is_used($con, $nic, $workerId)) {
+        if (nic_is_used($conn, $nic, $workerId)) {
             redirect_with_message('error', 'This NIC is already registered.');
         }
 
         if ($workerId > 0) {
-            $statement = mysqli_prepare($con, 'UPDATE staff SET role = ?, nic = ? WHERE staff_id = ?');
+            $statement = mysqli_prepare($conn, 'UPDATE staff SET role = ?, nic = ? WHERE staff_id = ?');
             if ($statement) {
                 mysqli_stmt_bind_param($statement, 'ssi', $role, $nic, $workerId);
                 mysqli_stmt_execute($statement);
@@ -120,7 +121,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             redirect_with_message('error', 'Unable to update worker record.');
         }
 
-        $statement = mysqli_prepare($con, 'INSERT INTO staff (role, nic) VALUES (?, ?)');
+        $statement = mysqli_prepare($conn, 'INSERT INTO staff (role, nic) VALUES (?, ?)');
         if ($statement) {
             mysqli_stmt_bind_param($statement, 'ss', $role, $nic);
             mysqli_stmt_execute($statement);
@@ -146,7 +147,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $workers = [];
-$result = mysqli_query($con, 'SELECT staff_id, staff_name, role, phone, nic FROM staff ORDER BY staff_id DESC');
+$result = mysqli_query($conn, 'SELECT staff_id, staff_name, role, phone, nic FROM staff ORDER BY staff_id DESC');
 if ($result) {
     while ($row = mysqli_fetch_assoc($result)) {
         $workers[] = $row;

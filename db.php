@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/conn.php';
+include 'conn.php';
 
 $conn = $con;
 

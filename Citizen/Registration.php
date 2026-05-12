@@ -31,7 +31,7 @@
 ?>
         
 
-        <form method="POST" action="Registration_sample.php">
+        <form method="POST" action="Registration_process.php">
             <label>NIC Number:</label>
             <input type="text" name="nic" id="nic" placeholder="Enter NIC Number" >
             <span id="nicError" style="color:red; font-size:12px; display:block;"></span>
