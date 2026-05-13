@@ -8,7 +8,7 @@ $district = $_SESSION['district'];
 
 include '../db.php';
 
-$sql="select c.complaint_id,c.household_name, c.district, c.Area , c.contact , c.status ,c.submited_at from complaints c 
+$sql="select c.complaint_id,c.household_name, c.district, c.Area ,c.worker_nic,c.contact ,c.status ,c.submited_at from complaints c 
  where c.district='$district'";
 
 $result=mysqli_query($conn,$sql);
@@ -67,11 +67,10 @@ if(!$result){
           <th>Remove</th>
           <th>Completed</th>";
           echo "</tr>";
-        while($row=mysqli_fetch_assoc($result)){
+ while($row=mysqli_fetch_assoc($result)){
      
-       if(($row['status']!="completed") && $row['status']='Picked'){       
-        
-        
+ if(($row['worker_nic']==$nic && $row['status'] =='Picked') || ($row['status']!="completed" && $row['status'] !='Picked')){      //if one worker picked one job
+                                                                                                                                //it wont show to others        
         
         echo "<tr>";
         echo "<td>".$row['household_name']."</td>";
@@ -93,9 +92,9 @@ if(!$result){
 
         echo "</form>";
         echo "</tr>";
-
+    }
        
-    }};
+    };
    echo "</table>";       
      
 ?>
