@@ -11,7 +11,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        height: 100vh;
+        height: 140vh;
         margin: 0;
         
     }
@@ -26,6 +26,8 @@
         text-align: center;
         
     }
+
+    
     .reg_box {
         background: white;
         padding: 40px;
@@ -87,7 +89,7 @@
         .return{
         width: 100%;
         padding: 12px;
-        background-color: #2eb032; /* The purple color from your screenshot */
+        background-color: #2eb032; 
         color: white;
         border: none;
         border-radius: 8px;
@@ -98,7 +100,7 @@
         text-transform: uppercase;
     }
 
-    /* Primary Button matching the Purple "Register" button in screenshot */
+
     .login {
         width: 100%;
         padding: 12px;
@@ -145,7 +147,7 @@
     }
 
     
-        .verify {
+    .verify {
             width: 100%;
             padding: 12px;
             background-color: #2eb032; 
@@ -157,6 +159,7 @@
             cursor: pointer;
             transition: background 0.3s ease;
             text-transform: uppercase;
+            margin-bottom: 10px;
             
         }
 
@@ -178,10 +181,32 @@
             cursor: pointer;
             transition: background 0.3s ease;
             text-transform: uppercase;
+            margin-bottom: 10px;
             
         }
 
         .update:hover {
+            transform: translateY(-2px);
+            background-color: #2eb032;
+            box-shadow: 0 8px 20px rgba(15, 134, 21, 0.35);
+        }
+
+        .cancel {
+            width: 100%;
+            padding: 12px;
+            background-color: #2eb032; 
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            text-transform: uppercase;
+            
+        }
+
+        .cancel:hover {
             transform: translateY(-2px);
             background-color: #2eb032;
             box-shadow: 0 8px 20px rgba(15, 134, 21, 0.35);
@@ -200,4 +225,5 @@
             display: block;
             margin: 0 auto 4px;
         }
+
     
