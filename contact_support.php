@@ -34,9 +34,14 @@ if(isset($_POST['submit'])){
 <html>
 <head>
     <title>Contact Support</title>
+    <link rel="stylesheet" href="contact.css">
 </head>
 
 <body>
+<div class="container">
+        <div class="logo">
+            <img src="assets/logo.png" alt="Municipal Waste logo" class="comp-logo">
+        </div>
 
 <h2>Contact Support</h2>
 
@@ -66,12 +71,15 @@ if(isset($_POST['submit'])){
     </select>
 
     <br><br>
-
-    <input type="submit" name="submit" value="Send Message">
-
+    
+    <button type="submit" name="submit" class="button">Send Message</button>
+    
 </form>
 <br>
-<a href=admin_view_support.php>Support Messages</a>
+    <div class="link">
+        <a href=admin_view_support.php>Support Messages</a>
+    </div>
+</div>
 
 </body>
 </html>

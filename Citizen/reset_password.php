@@ -26,10 +26,10 @@ if(!isset($_SESSION['reset_nic'])){
             <input type="password" name="confirm_password" id="confirm_password"><br><br>
             <span id="confirmError" style="color:red; font-size:12px; display:block;"></span><br>
            
-            <button type="submit" name="updatepassword">Update Password</button>
+            <button type="submit" name="updatepassword" class="update">Update Password</button>
         </form>
         <a href="login.php" >
-            <button type="button">Cancel</button>
+            <button type="button" class="cancel">Cancel</button>
         </a>
     </div>
         <script src="reset_password.js"></script>

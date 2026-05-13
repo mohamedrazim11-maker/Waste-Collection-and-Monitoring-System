@@ -23,9 +23,9 @@
             <input type="text" name="nic" id="nic" placeholder="Enter NIC" ><br><br>
             <span id="nicError" style="color:red; font-size:12px; display:block;"></span><br>
 
-            <button type="submit" name="verify">Verify</button>
+            <button type="submit" name="verify" class="verify">Verify</button>
             <a href="login.php" >
-                <button type="button">Cancel</button>
+                <button type="button" class="cancel">Cancel</button>
             </a>
         </form>
     </div>

@@ -8,7 +8,7 @@ $district = $_SESSION['district'];
 
 include '../db.php';
 
-$sql="select c.complaint_id,c.household_name, c.district, c.Area , c.contact , c.status from complaints c 
+$sql="select c.complaint_id,c.household_name, c.district, c.Area , c.contact , c.status ,c.submited_at from complaints c 
  where c.district='$district'";
 
 $result=mysqli_query($conn,$sql);
@@ -27,6 +27,7 @@ if(!$result){
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="../main.css">
+
     <style>
        /*razim*/
         .content-container {
@@ -99,6 +100,7 @@ if(!$result){
           <th>Area</th>
           <th>Contact Number</th>
           <th>Status</th>
+          <th>Submitted_on</th>
           <th>do\t</th>            
           <th>Remove</th>
           <th>Completed</th>";
@@ -115,13 +117,22 @@ if(!$result){
         echo "<td>".$row['Area']."</td>";
         echo "<td>".$row['contact']."</td>";
         echo "<td>".$row['status'];"</td>";
-        echo "<form method='GET' action='worker_back.php'>";
+        echo "<td>".$row['submited_at'];"</td>";
+
+        echo "<form method='GET' action='worker_back.php' onsubmit='return confirm(\"Are You Want To Proceed\")'>"
+        ;
         echo "<input type='hidden' name='complaint_id' value='" . $row['complaint_id'] . "'>";
-        echo "<td> <button name='submit'class='btn-action btn-do' >DO</button></td>";            
-        echo "<td> <button name='submit_r' class='btn-action btn-rem'>Remove</button></td>";
-        echo "<td> <button name='completed' class='btn-action btn-comp'>Completed</button></td>";
+
+        echo "<td> <button   name='submit_process' id='process' class='btn-action btn-do' >Process</button></td>"; 
+
+        echo "<td> <button   name='submit_r' class='btn-action btn-rem'>Remove</button></td>";
+
+        echo "<td> <button   name='completed' class='btn-action btn-comp'>Completed</button></td>";
+
         echo "</form>";
         echo "</tr>";
+
+       
     }};
    echo "</table>";       
      

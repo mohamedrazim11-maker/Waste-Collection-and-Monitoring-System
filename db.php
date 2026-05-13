@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/conn.php';
+include 'conn.php';
 
 $conn = $con;
 
@@ -8,7 +8,7 @@ if (mysqli_query($conn, $sql)) {
 } else {
 }
 
-$conn = mysqli_connect("127.0.0.1", "root", "Amjad@302", "waste_managment");
+$conn = mysqli_connect("localhost", "root", "", "waste_managment");
 
 if (!$conn) {
     die("Connection Failed: " . mysqli_connect_error());

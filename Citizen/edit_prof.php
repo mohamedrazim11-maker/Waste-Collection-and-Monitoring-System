@@ -22,17 +22,19 @@ $nic= $_SESSION['nic'];
     </div>
 <h2>Update Profile</h2>
 
-<form method="POST" action="edit_prof_back.php">
+<form method="POST" action="edit_prof_back.php" id="edit_prof">
 
     <label>NIC</label>
     <input name='nic's value="<?php echo $nic ?>" readonly>
 
 
     <label>Name</label>
-    <input type="text" name="up_name" >
+    <input type="text" name="up_name" id="up_name" >
+    <span id="nameError" style="color:red; font-size 12px; display:block;"></span>
+
 
     <label>District:</label>
-            <select name="up_district" id="district" >
+            <select name="up_district" id="up_district">
                 <option value="">Select District</option>
                 <option value="Colombo">Colombo</option>
                 <option value="Kurunegala">Kurunegala</option>
@@ -41,9 +43,11 @@ $nic= $_SESSION['nic'];
                 <option value="Hambantota" >Hambantota</option>
                 <option value="Galle" >Galle</option>
             </select>
+  <span id="districtError" style="color:red; font-size 12px; display:block;"></span>
 
     <label>contact number</label>
-    <input  type="text" name="up_contact"> 
+    <input  type="text" name="up_contact" id="up_contact"> 
+    <span id="contactError" style="color:red; font-size 12px; display:block;"></span>
     
 
     <button type="submit" name="update">Update Profile</button>

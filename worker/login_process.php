@@ -7,7 +7,9 @@ include '../loader.php';
 
 
 $nic = $_POST['nic'];
-$password = md5($_POST['password']);
+$password = $_POST['password'];
+
+$enc_password=md5($password);
 
 $sql = "SELECT * FROM staff WHERE nic='$nic'";
 $result = mysqli_query($conn, $sql);
@@ -15,7 +17,7 @@ $result = mysqli_query($conn, $sql);
 if (mysqli_num_rows($result) > 0) {
 
     $row = mysqli_fetch_assoc($result);
-    if ($row['password'] == $password) {
+    if ($row['password'] == $enc_password) {
 
         $_SESSION['nic'] = $nic;
         $_SESSION['name'] = $$row['staff_name'];

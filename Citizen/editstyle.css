@@ -3,7 +3,7 @@ body {
             background:linear-gradient(130deg, rgba(27, 44, 29, 0.82), rgba(27, 44, 29, 0.6)),
             url('../assets/background.png') center/cover no-repeat;
             margin: 0;
-            height: 100vh;
+            height: 130vh;
         }
 
         .container {
@@ -73,15 +73,34 @@ body {
             box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
         }
 
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #2eb032;
+        }
+
+        
+
         button {
             width: 100%;
             padding: 12px;
-            background-color: #2eb032; 
+            margin-top: 0.5rem;
+            background-color: #2eb032;
             color: white;
-            border: none;
-            border-radius: 8px;
             font-size: 16px;
             font-weight: bold;
+            border: none;
+            border-radius: 8px;
             cursor: pointer;
             transition: background 0.3s ease;
             text-transform: uppercase;

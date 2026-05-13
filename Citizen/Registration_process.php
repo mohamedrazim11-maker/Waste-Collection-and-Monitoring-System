@@ -6,20 +6,22 @@ $nic=$_POST['nic'];
 $phone=$_POST['phone'];
 $district=$_POST['district'];
 $username=$_POST['name'];
-$password=md5($_POST['password']);
+$password = md5($_POST['password']);
 
  $confirm="SELECT * FROM households WHERE nic='$nic'";
- $result=mysqli_query($conn,$confirm);
+ $result1=mysqli_query($conn,$confirm);
 
- $check=mysqli_fetch_assoc($result);
+ if(!$result1){
+   echo "database connect error : ";
+   exit();
+ }
 
- if(mysqli_num_rows($result) > 0 && $check['Registered']==FALSE){
-  
+ if(mysqli_num_rows($result1)==0){
 
-        $sql="INSERT INTO households (nic,name,district,password,Registered)
-                                     VALUES ('$nic','$username','$district','$password',TRUE)";
+     $sql="INSERT INTO households (nic,phone,name,district,password)
+                                     VALUES ('$nic','$phone','$username','$district','$password')";
      
-         if(mysqli_query($conn,$sql)){
+       if(mysqli_query($conn,$sql)){
           header("Location: Registration.php?msg=success");
           exit();  
        }                              
@@ -27,7 +29,7 @@ $password=md5($_POST['password']);
          header("Location: Registration.php?msg=error");
          exit();
        }                              
- }
+}
 else{
     
     header("Location: Registration.php?msg=avail");
