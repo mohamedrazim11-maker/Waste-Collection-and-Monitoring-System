@@ -1,7 +1,6 @@
 <?php
 
 include 'tables.php';
-include 'loader.php';
 
 ?>
 <!DOCTYPE html>
@@ -27,6 +26,7 @@ include 'loader.php';
 
 
 <body>
+  <?php include 'loader.php'; ?>
 
   <div class="banner">
     <nav class="navbar">

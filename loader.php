@@ -39,7 +39,6 @@
 </style>
 
 <script src="/main.js" defer></script>
-</head>
 <div id="loader-wrapper">
     <div class="spinner"></div>
     <div class="loading-text">Preparing your site...</div>
@@ -60,5 +59,4 @@
 
         }, 1250); // Your 5-second delay
     });
-    s
 </script>
