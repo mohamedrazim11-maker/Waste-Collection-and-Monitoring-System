@@ -52,6 +52,10 @@
             <input type="text" name="username" id="username" placeholder="Enter Username">
             <span id="usernameError" style="color:red; font-size:12px; display:block;"></span>
 
+            <label>Phone Number:</label>
+            <input type="text" name="phone" id="phone" placeholder="Enter phone Number" >
+            <span id="phoneError" style="color:red; font-size:12px; display:block;"></span>
+
             <label>Email:</label>
             <input type="text" name="email" id="email" placeholder="Example@gmail.com">
             <span id="emailError" style="color:red; font-size:12px; display:block;"></span>

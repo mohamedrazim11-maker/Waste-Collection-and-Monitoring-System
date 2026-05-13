@@ -16,6 +16,7 @@ if ($result && mysqli_num_rows($result) > 0) {
     $row = mysqli_fetch_assoc($result);
     $name = $row['staff_name'];
     $district = $row['district'];
+    $contact =$row['phone'];
   
 }
 ?>
@@ -133,7 +134,13 @@ if ($result && mysqli_num_rows($result) > 0) {
                 <div class="profile-label">District</div>
                 <div class="profile-value"><?php echo htmlspecialchars($district); ?></div>
             </div>
+            <div class="profile-row">
+                <div class="profile-label">Contact Number</div>
+                <div class="profile-value"><?php echo htmlspecialchars($contact); ?></div>
 
+            <a href="edit_profile.php"> <button type="button" >Edit Profile</button></a>
+             <a href="worker.php"> <button type="button" class="return">Return</button></a>
+            
 
         </div>
     </div>

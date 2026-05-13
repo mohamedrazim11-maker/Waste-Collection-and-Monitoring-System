@@ -1,11 +1,11 @@
 <?php
-$servername = '127.0.0.1';
+$servername = 'localhost';
 $username = 'root';
-$password = 'Amjad@302';
+$password = '';
 $port = 3306;
 
 
-$con = mysqli_connect($servername, $username, $password, null, $port);
+$con = mysqli_connect($servername, $username, $password);
 
 if (!$con) {
     die('Connection failed: ' . mysqli_connect_error());
