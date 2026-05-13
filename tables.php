@@ -25,14 +25,14 @@ if (mysqli_query($conn, $sql)) {
     echo "Error creating collection_schedule table". mysqli_error($conn)."<br>";
 }
 
-$sql = "create table IF NOT EXISTS collection_records(collection_id int primary key auto_increment, household_id int, schedule_id int, status varchar(20), timestamp datetime, foreign key(household_id) references households(household_id), foreign key(schedule_id) references collection_schedule(schedule_id))";
+$sql = "create table IF NOT EXISTS collection_records(collection_id int primary key auto_increment, household_id int, schedule_id int, status varchar(20), foreign key(household_id) references households(household_id), foreign key(schedule_id) references collection_schedule(schedule_id))";
 if (mysqli_query($conn, $sql)) {
 
 } else {
      echo "Error creating collection_records table". mysqli_error($conn)."<br>";
 }
 
-$sql = "create table IF NOT EXISTS complaints(complaint_id int primary key auto_increment, household_nic varchar(50),household_name varchar(50),contact varchar(20),district varchar(50),area varchar(100),complaint_text varchar(200), status varchar(20) DEFAULT 'Pending',worker_nic varchar(20))";
+$sql = "create table IF NOT EXISTS complaints(complaint_id int primary key auto_increment, household_nic varchar(50),household_name varchar(50),contact varchar(20),district varchar(50),area varchar(100),complaint_text varchar(200), status varchar(20) DEFAULT 'Pending',worker_nic varchar(20),submited_at timestamp DEFAULT CURRENT_TIMESTAMP)";
 if (mysqli_query($conn, $sql)) {
 
 } else {
