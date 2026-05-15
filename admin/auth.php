@@ -18,7 +18,7 @@ function is_admin_authenticated(): bool
 function require_admin_auth(): void
 {
     if (!is_admin_authenticated()) {
-        header('Location: login.php?error=auth_required');
+        header('Location: ad_login.php?error=auth_required');
         exit();
     }
 }

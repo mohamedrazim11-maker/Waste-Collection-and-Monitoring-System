@@ -52,7 +52,7 @@ $nic = $_SESSION['nic'];
             <a href="worker_profile.php"> <button type="button" class="return">Return</button></a>
         </form>
     </div>
-
+<script src="edit_profile.js"></script>
 </body>
 
 </html>

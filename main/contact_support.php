@@ -72,8 +72,8 @@ if (isset($_POST['submit'])) {
 
             <br><br>
 
-            <button type="submit" name="submit" class="button">Send Message</button>
-
+            <button type="submit" name="submit" class="button">Send Message</button><br><br>
+            <a href="Main.php"> <button type="button" class="return">Back To Main</button></a>
         </form>
         <br>
         <div class="link">

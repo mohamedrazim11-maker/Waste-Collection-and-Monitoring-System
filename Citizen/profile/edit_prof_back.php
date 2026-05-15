@@ -1,6 +1,6 @@
 <?php
 session_start();
-include '../../db/db.php';
+include '../db.php';
 
 $nic = $_POST['nic'];
 $name = $_POST['up_name'];
