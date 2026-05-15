@@ -28,7 +28,7 @@ if (isset($_POST['login'])) {
             $_SESSION['district'] = $district;
             $_SESSION['phone'] = $phone;
 
-            header("Location: complaint.php?nic=" . $nic . "&name=" . $name . "&district=" . $district . "&phone=" . $phone);
+            header("Location: ../complaint/complaint.php?nic=" . $nic . "&name=" . $name . "&district=" . $district . "&phone=" . $phone);
             exit();
         } else {
             header("Location: login.php?msg=pwd");

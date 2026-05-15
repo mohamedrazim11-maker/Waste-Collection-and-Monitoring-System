@@ -19,7 +19,7 @@ if (mysqli_num_rows($result) > 0) {
         $_SESSION['name'] = $row['staff_name'];
         $_SESSION['district'] = $row['district'];
 
-        header("Location: worker.php"); // if password matches
+        header("Location: ../worker.php"); // if password matches
         exit();
     } else {
         header("Location:login.php?msg=pwd"); // if password wrong

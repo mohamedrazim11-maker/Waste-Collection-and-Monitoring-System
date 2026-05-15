@@ -1,6 +1,6 @@
 <?php
 
-include 'tables.php';
+include '../db/tables.php';
 
 ?>
 <!DOCTYPE html>
@@ -20,18 +20,17 @@ include 'tables.php';
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="main.css">
-  <script src="main.js" defer></script>
 </head>
 
 
 
 <body>
-  <?php include 'loader.php'; ?>
+  <?php include '../loader.php'; ?>
 
   <div class="banner">
     <nav class="navbar">
       <div class="nav-brand">
-        <img src="assets/logo.png" class="logo" alt="CityConnect Logo">
+        <img src="../assets/logo.png" class="logo" alt="Municipal Waste logo">
         <div class="nav-brand-text">
           <div class="brand-name">MUNCIPAL WASTE</div>
           <div class="brand-sub">MANAGEMENT SYSTEM</div>
@@ -58,26 +57,26 @@ include 'tables.php';
       <div class="cards">
 
         <div class="card">
-          <div class="card-icon"><img src="assets/citizen.png" alt="Citizen"></div>
+          <div class="card-icon"><img src="../assets/citizen.png" alt="Citizen"></div>
           <h2 class="card-title">Citizen Login</h2>
           <p class="card-desc">Access civic services</p><br>
-          <a href="Citizen/login.php" class="card-btn btn-blue">LOG IN</a>
-          <a href="Citizen/Registration.php" class="card-btn btn-grn">Register</a>
+          <a href="../Citizen/login/login.php" class="card-btn btn-blue">LOG IN</a>
+          <a href="../Citizen/register/Registration.php" class="card-btn btn-grn">Register</a>
         </div>
 
         <div class="card">
-          <div class="card-icon"><img src="assets/worker2.png" alt="Worker"></div>
+          <div class="card-icon"><img src="../assets/worker2.png" alt="Worker"></div>
           <h2 class="card-title">Worker Login</h2>
           <p class="card-desc">Manage daily tasks &amp; reports</p><br>
-          <a href="worker/login.php" class="card-btn btn-orange">LOG IN</a>
-          <a href="worker/register.php" class="card-btn btn-grn">Register</a>
+          <a href="../worker/login/login.php" class="card-btn btn-orange">LOG IN</a>
+          <a href="../worker/register/register.php" class="card-btn btn-grn">Register</a>
         </div>
 
         <div class="card">
-          <div class="card-icon"><img src="assets/administrative.png" alt="Admin"></div>
+          <div class="card-icon"><img src="../assets/administrative.png" alt="Admin"></div>
           <h2 class="card-title">Administrator Login</h2>
           <p class="card-desc">System configuration</p><br>
-          <a href="admin/ad_login.php" class="card-btn btn-navy">LOG IN</a>
+          <a href="../admin/ad_login.php" class="card-btn btn-navy">LOG IN</a>
         </div>
 
       </div>

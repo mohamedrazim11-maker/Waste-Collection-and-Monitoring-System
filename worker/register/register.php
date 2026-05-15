@@ -11,24 +11,21 @@
 <body>
     <div class="reg_box">
         <div class="logo">
-            <img src="../assets/logo.png" alt="Municipal Waste logo" class="reg-logo">
+            <img src="../../assets/logo.png" alt="Municipal Waste logo" class="reg-logo">
         </div>
         <h2>Worker Registration</h2>
         <?php
-           if(isset($_GET['msg'])){
-               if($_GET['msg'] == "Reg"){
-                   echo "<p style='color:green;'>Registration successful!</p>";
-               }
-               elseif($_GET['msg'] == "error"){
-                   echo "<p style='color:red;'>Cannot Register</p>";
-              }
-              elseif($_GET['msg'] == "not_found"){
-                   echo "<p style='color:red;'>NIC Not Found</p>";
-              }
-              elseif($_GET['msg'] == "allreg"){
-                   echo "<p style='color:red;'>All Ready Registered</p>";
-              }
-           }
+        if (isset($_GET['msg'])) {
+            if ($_GET['msg'] == "Reg") {
+                echo "<p style='color:green;'>Registration successful!</p>";
+            } elseif ($_GET['msg'] == "error") {
+                echo "<p style='color:red;'>Cannot Register</p>";
+            } elseif ($_GET['msg'] == "not_found") {
+                echo "<p style='color:red;'>NIC Not Found</p>";
+            } elseif ($_GET['msg'] == "allreg") {
+                echo "<p style='color:red;'>All Ready Registered</p>";
+            }
+        }
         ?>
 
         <form method="POST" action="register_process.php">
@@ -53,7 +50,7 @@
             <span id="usernameError" style="color:red; font-size:12px; display:block;"></span>
 
             <label>Phone Number:</label>
-            <input type="text" name="phone" id="phone" placeholder="Enter phone Number" >
+            <input type="text" name="phone" id="phone" placeholder="Enter phone Number">
             <span id="phoneError" style="color:red; font-size:12px; display:block;"></span>
 
             <label>Email:</label>
@@ -70,9 +67,9 @@
 
             <button type="submit" class="register-btn">Register</button>
         </form>
-           
+
         <div class="loginlink">
-            <a href="login.php">Already have an account? Login</a>
+            <a href="../login/login.php">Already have an account? Login</a>
         </div>
     </div>
 

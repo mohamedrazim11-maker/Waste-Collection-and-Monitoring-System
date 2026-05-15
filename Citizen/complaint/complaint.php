@@ -28,7 +28,7 @@ include('../loader.php');
         body {
             font-family: Arial;
             background: linear-gradient(130deg, rgba(27, 44, 29, 0.82), rgba(27, 44, 29, 0.6)),
-                url('../assets/background.png') center/cover no-repeat;
+                url('../../assets/background.png') center/cover no-repeat;
             margin: 0;
             height: 170vh;
         }
@@ -254,10 +254,10 @@ include('../loader.php');
         <div class="nav-brand"><b>Complaint System</b></div>
 
         <div class="nav-right">
-            <a href="../Main.php">Home</a>
-            <a href="logout.php">Logout</a>
+            <a href="../../Main.php">Home</a>
+            <a href="../login/logout.php">Logout</a>
             <div class="icon">
-                <a href="profile.php"><img src="../assets/profile.png" alt="Profile" class="profile"></a>
+                <a href="../profile/profile.php"><img src="../../assets/profile.png" alt="Profile" class="profile"></a>
             </div>
 
 
@@ -270,7 +270,7 @@ include('../loader.php');
     <!-- FORM -->
     <div class="container">
         <div class="logo">
-            <img src="../assets/logo.png" alt="Municipal Waste logo" class="comp-logo">
+            <img src="../../assets/logo.png" alt="Municipal Waste logo" class="comp-logo">
         </div>
 
         <h2>Citizen Complaint Form</h2>
