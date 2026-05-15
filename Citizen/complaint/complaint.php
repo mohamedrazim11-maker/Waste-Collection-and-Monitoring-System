@@ -1,11 +1,11 @@
 <?php
 session_start();
 
-include "../db.php";
+include "../../db/db.php";
 
 // check login
 if (!isset($_SESSION['nic'])) {
-    header("Location: login.php");
+    header("Location:/login.php");
     exit();
 }
 
@@ -14,7 +14,7 @@ $name = $_SESSION['name'];
 $district = $_SESSION['district'];
 $contact = $_SESSION['phone'];
 
-include('../loader.php');
+include('../../loader.php');
 ?>
 
 <!DOCTYPE html>

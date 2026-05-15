@@ -42,7 +42,6 @@
 
             <button type="submit" name="login" class="login">Login</button><br><br>
             <a href="../../Main.php"> <button type="button" class="return">Back To Main</button></a>
-
         </form>
     </div>
     <script src="login.js"></script>

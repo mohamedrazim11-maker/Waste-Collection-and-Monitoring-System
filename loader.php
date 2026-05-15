@@ -56,6 +56,6 @@
                 loader.style.display = "none";
             }, 500);
 
-        }, 1250); // Your 5-second delay
+        }, 50); // Your 5-second delay
     });
 </script>
