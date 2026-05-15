@@ -5,28 +5,28 @@ document.querySelector("form").addEventListener("submit", function(e){
     let district = document.forms[0]["up_district"].value;
     let contact = document.forms[0]["up_contact"].value.trim();
 
-    // Name validation
+    // ---Namevalidation
     if(name === ""){
         alert("Please enter your name");
         e.preventDefault();
         return;
     }
 
-    // District validation
+    // ---District validation
     if(district === ""){
         alert("Please select a district");
         e.preventDefault();
         return;
     }
 
-    // Contact validation
+    // ---Contact validation
     if(contact === ""){
         alert("Please enter contact number");
         e.preventDefault();
         return;
     }
 
-    // Only numbers + 10 digits
+    // ---Only numbers validation for contact
     let phonePattern = /^[0-9]{10}$/;
 
     if(!phonePattern.test(contact)){
