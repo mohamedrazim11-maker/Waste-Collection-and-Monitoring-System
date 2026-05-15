@@ -46,7 +46,7 @@ if (!$result) {
                 <ul>
                     <li><a href="profile/worker_profile.php">Profile</a></li>
                     <li><a href="worker_tasks.php">My Tasks</a></li>
-                    <li><a href="../index.php">Logout</a></li>
+                    <li><a href="../../index.php">Logout</a></li>
                 </ul>
             </div>
         </nav>

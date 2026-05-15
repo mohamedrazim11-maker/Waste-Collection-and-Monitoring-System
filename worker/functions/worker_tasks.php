@@ -13,18 +13,15 @@ $result = mysqli_query($conn, $sql);
 <head>
     <meta charset="UTF-8">
     <title>My Tasks</title>
-    <link rel="stylesheet" href="">
-    <style>
-
-
-    </style>
+    <link rel="stylesheet" href="func.css">
+    
 </head>
 
 <body>
     <div class="banner">
         <nav class="navbar">
             <div class="nav-brand">
-                <img src="../assets/logo.png" class="logo" alt="Logo">
+                <img src="../../assets/logo.png" class="logo" alt="Logo">
                 <div class="nav-brand-text">
                     <div class="brand-name">MUNCIPAL WASTE</div>
                     <div class="brand-sub">MANAGEMENT SYSTEM</div>
@@ -34,7 +31,7 @@ $result = mysqli_query($conn, $sql);
                 <ul>
                     <li><a href="../worker.php">Dashboard</a></li>
                     <li><a href="worker_tasks.php">My Tasks</a></li>
-                    <li><a href="../index.php">Logout</a></li>
+                    <li><a href="../../index.php">Logout</a></li>
                 </ul>
             </div>
         </nav>
