@@ -9,16 +9,16 @@ $nic= $_SESSION['nic'];
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="editstyle.css">
+    <link rel="stylesheet" href="../editstyle.css">
     
 </head>
 <body>
 <div class="container">
     <div class="logo">
-        <img src="../assets/logo.png" alt="Municipal Waste logo" class="logo">
+        <img src="../../assets/logo.png" alt="Municipal Waste logo" class="logo">
     </div>
     <div class="icon">
-        <img src="../assets/profile.png" alt="Municipal Waste logo" class="icon">
+        <img src="../../assets/profile.png" alt="Municipal Waste logo" class="icon">
     </div>
 <h2>Update Profile</h2>
 
@@ -51,7 +51,7 @@ $nic= $_SESSION['nic'];
     
 
     <button type="submit" name="update">Update Profile</button>
-    <a href="complaint.php"> <button type="button" class="return">Return</button></a>
+    <a href="../complaint/complaint.php"> <button type="button" class="return">Return</button></a>
 </form>
 </div>
     

@@ -1,6 +1,6 @@
 <?php
 session_start();
-include '../db.php';
+include '../../db/db.php';
 
 $nic = $_POST['nic'];
 $name = $_POST['up_name'];
@@ -16,7 +16,7 @@ $update = "UPDATE households
 $result = mysqli_query($conn, $update);
 
 if($result){
-    header("Location: login.php?msg=updt");
+    header("Location: ../login/login.php?msg=updt");
     exit();
 } else {
     echo "Update Failed: " . mysqli_error($conn);

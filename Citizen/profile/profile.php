@@ -1,7 +1,7 @@
 
 <?php
 session_start();
-include "../db.php";
+include "../../db/db.php";
 
 $nic = $_SESSION['nic'];
 $name = $_SESSION['name'];
@@ -29,10 +29,10 @@ if(!isset($_SESSION['nic'])) {
 
 <div class="container">
     <div class="logo">
-        <img src="../assets/logo.png" alt="Municipal Waste logo" class="logo">
+        <img src="../../assets/logo.png" alt="Municipal Waste logo" class="logo">
     </div>
     <div class="icon">
-        <img src="../assets/profile.png" alt="Municipal Waste logo" class="icon">
+        <img src="../../assets/profile.png" alt="Municipal Waste logo" class="icon">
     </div>
 <h2>My Profile</h2>
     

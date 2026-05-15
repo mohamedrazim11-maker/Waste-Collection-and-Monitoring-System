@@ -4,7 +4,7 @@ include '../../db/db.php';
 
 // login check
 if(!isset($_SESSION['nic'])) {
-    header("Location: ../login.php");
+    header("Location: ../login//login.php");
     exit();
 }
 
