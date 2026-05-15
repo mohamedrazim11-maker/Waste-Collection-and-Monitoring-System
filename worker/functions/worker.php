@@ -6,7 +6,7 @@ $district = $_SESSION['district'];
 
 
 
-include './db.php';
+include '../db.php';
 
 $sql = "select c.complaint_id,c.household_name, c.district, c.Area ,c.worker_nic,c.contact ,c.status ,c.submited_at from complaints c 
  where c.district='$district'";
@@ -27,7 +27,7 @@ if (!$result) {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="../main/main.css">
+    <link rel="stylesheet" href="func.css">
     <link rel="stylesheet" href="worker.css">
 </head>
 
@@ -36,7 +36,7 @@ if (!$result) {
 
         <nav class="navbar">
             <div class="nav-brand">
-                <img src="../assets/logo.png" class="logo" alt="Logo">
+                <img src="../../assets/logo.png" class="logo" alt="Logo">
                 <div class="nav-brand-text">
                     <div class="brand-name">MUNCIPAL WASTE</div>
                     <div class="brand-sub">MANAGEMENT SYSTEM</div>
