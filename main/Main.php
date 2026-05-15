@@ -1,6 +1,6 @@
 <?php
 
-include 'tables.php';
+include '../db/tables.php';
 
 ?>
 <!DOCTYPE html>
@@ -26,12 +26,12 @@ include 'tables.php';
 
 
 <body>
-  <?php include 'loader.php'; ?>
+  <?php include '../loader.php'; ?>
 
   <div class="banner">
     <nav class="navbar">
       <div class="nav-brand">
-        <img src="assets/logo.png" class="logo" alt="CityConnect Logo">
+        <img src="../assets/logo.png" class="logo" alt="CityConnect Logo">
         <div class="nav-brand-text">
           <div class="brand-name">MUNCIPAL WASTE</div>
           <div class="brand-sub">MANAGEMENT SYSTEM</div>
@@ -58,15 +58,15 @@ include 'tables.php';
       <div class="cards">
 
         <div class="card">
-          <div class="card-icon"><img src="assets/citizen.png" alt="Citizen"></div>
+          <div class="card-icon"><img src="../assets/citizen.png" alt="Citizen"></div>
           <h2 class="card-title">Citizen Login</h2>
           <p class="card-desc">Access civic services</p><br>
-          <a href="Citizen/login.php" class="card-btn btn-blue">LOG IN</a>
-          <a href="Citizen/Registration.php" class="card-btn btn-grn">Register</a>
+          <a href="../Citizen/login.php" class="card-btn btn-blue">LOG IN</a>
+          <a href="../Citizen/Registration.php" class="card-btn btn-grn">Register</a>
         </div>
 
         <div class="card">
-          <div class="card-icon"><img src="assets/worker2.png" alt="Worker"></div>
+          <div class="card-icon"><img src="../assets/worker2.png" alt="Worker"></div>
           <h2 class="card-title">Worker Login</h2>
           <p class="card-desc">Manage daily tasks &amp; reports</p><br>
           <a href="worker/login.php" class="card-btn btn-orange">LOG IN</a>
@@ -74,10 +74,10 @@ include 'tables.php';
         </div>
 
         <div class="card">
-          <div class="card-icon"><img src="assets/administrative.png" alt="Admin"></div>
+          <div class="card-icon"><img src="../assets/administrative.png" alt="Admin"></div>
           <h2 class="card-title">Administrator Login</h2>
           <p class="card-desc">System configuration</p><br>
-          <a href="admin/ad_login.php" class="card-btn btn-navy">LOG IN</a>
+          <a href="../admin/ad_login.php" class="card-btn btn-navy">LOG IN</a>
         </div>
 
       </div>
