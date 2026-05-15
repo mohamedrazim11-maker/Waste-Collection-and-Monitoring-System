@@ -1,0 +1,312 @@
+
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+        }
+
+        body{
+            background:#f5f7fb;
+            color:#333;
+            overflow-x:hidden;
+        }
+
+        html{
+            scroll-behavior:smooth;
+        }
+
+        /* HERO SECTION */
+
+        .hero{
+            width:100%;
+            min-height:100vh;
+            background:
+                linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+                url('assets/background.jpg');
+            background-size:cover;
+            background-position:center;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            text-align:center;
+            padding:40px;
+        }
+
+        .hero-content{
+            max-width:900px;
+            color:white;
+            animation:fadeIn 1.2s ease;
+        }
+
+        .hero-content h1{
+            font-size:60px;
+            margin-bottom:20px;
+            font-weight:800;
+            letter-spacing:1px;
+        }
+
+        .hero-content p{
+            font-size:20px;
+            line-height:1.8;
+            color:#e7e7e7;
+            margin-bottom:35px;
+        }
+
+        .hero-btn{
+            display:inline-block;
+            padding:15px 35px;
+            background:#2ecc71;
+            color:white;
+            text-decoration:none;
+            border-radius:50px;
+            font-size:18px;
+            font-weight:600;
+            transition:0.3s;
+        }
+
+        .hero-btn:hover{
+            background:#27ae60;
+            transform:translateY(-3px);
+        }
+
+        /* SECTION */
+
+        section{
+            padding:90px 10%;
+        }
+
+        .section-title{
+            text-align:center;
+            margin-bottom:60px;
+        }
+
+        .section-title h2{
+            font-size:42px;
+            color:#1e293b;
+            margin-bottom:15px;
+        }
+
+        .section-title p{
+            color:#666;
+            font-size:17px;
+        }
+
+        /* ABOUT */
+
+       .about-grid{
+    display:flex;
+    justify-content:center;
+}
+
+.about-text{
+    max-width:900px;
+    text-align:center;
+}
+
+.about-text h3{
+    font-size:34px;
+    margin-bottom:25px;
+    color:#0f172a;
+}
+
+.about-text p{
+    line-height:1.9;
+    color:#555;
+    margin-bottom:18px;
+    font-size:16px;
+    text-align:center;
+}
+
+.about-image{
+    display:flex;
+    justify-content:center;
+}
+
+.about-image img{
+    max-width:500px;
+    width:100%;
+}
+.about-text{
+    padding:10px 20px;
+}
+
+.about-text h3{
+    font-size:34px;
+    margin-bottom:25px;
+    color:#0f172a;
+    text-align:left;
+}
+
+.about-text{
+    max-width:850px;
+}
+
+.about-text p{
+    line-height:1.9;
+    color:#555;
+    margin-bottom:18px;
+    font-size:16px;
+    text-align:center;
+}
+        
+        
+
+        /* CARDS */
+
+        .card-container{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:30px;
+            margin-top:40px;
+        }
+
+        .card{
+            background:white;
+            padding:35px 25px;
+            border-radius:20px;
+            text-align:center;
+            transition:0.3s;
+            box-shadow:0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+        }
+
+        .card-icon{
+            font-size:50px;
+            margin-bottom:20px;
+        }
+
+        .card h3{
+            margin-bottom:15px;
+            color:#111827;
+        }
+
+        .card p{
+            color:#666;
+            line-height:1.8;
+        }
+
+        /* STATS */
+
+        .stats{
+            background:#0f172a;
+            color:white;
+        }
+
+        .stats-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:30px;
+            text-align:center;
+        }
+
+        .stat-box h2{
+            font-size:50px;
+            color:#2ecc71;
+            margin-bottom:10px;
+        }
+
+        .stat-box p{
+            font-size:18px;
+        }
+
+        /* TEAM */
+
+        .team-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:30px;
+            margin-top:40px;
+        }
+
+        .team-card{
+            background:white;
+            border-radius:20px;
+            overflow:hidden;
+            text-align:center;
+            box-shadow:0 5px 20px rgba(0,0,0,0.08);
+            transition:0.3s;
+        }
+
+        .team-card:hover{
+            transform:translateY(-8px);
+        }
+
+        .team-card img{
+            width:100%;
+            height:260px;
+            object-fit:cover;
+        }
+
+        .team-info{
+            padding:25px;
+        }
+
+        .team-info h3{
+            margin-bottom:8px;
+        }
+
+        .team-info p{
+            color:#777;
+        }
+
+        /* FOOTER */
+
+        footer{
+            background:#111827;
+            color:white;
+            text-align:center;
+            padding:35px 20px;
+        }
+
+        footer p{
+            color:#cbd5e1;
+        }
+
+        .back-btn{
+            display:inline-block;
+            margin-top:25px;
+            padding:14px 30px;
+            background:#2ecc71;
+            color:white;
+            text-decoration:none;
+            border-radius:50px;
+            transition:0.3s;
+        }
+
+        .back-btn:hover{
+            background:#27ae60;
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:translateY(30px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        @media(max-width:768px){
+
+            .hero-content h1{
+                font-size:38px;
+            }
+
+            .hero-content p{
+                font-size:16px;
+            }
+
+            .section-title h2{
+                font-size:32px;
+            }
+
+        }
+
+    
