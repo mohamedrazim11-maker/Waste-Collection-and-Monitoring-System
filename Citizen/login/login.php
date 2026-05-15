@@ -3,13 +3,13 @@
 
 <head>
     <title>Citizen Login</title>
-    <link rel="stylesheet" href="Citizen.css">
+    <link rel="stylesheet" href="../Citizen.css">
 </head>
 
 <body>
     <div class="log_box">
         <div class="logo">
-             <img src="../assets/logo.png" alt="Municipal Waste logo" class="login-logo">
+             <img src="../../assets/logo.png" alt="Municipal Waste logo" class="login-logo">
         </div>
         <h2>Citizen Login</h2>
         <?php
@@ -44,7 +44,7 @@
 
             
             <button type="submit" name="login" class="login">Login</button><br><br>
-           <a href="../Main.php"> <button type="button" class="return">Back To Main</button></a>
+           <a href="../main/Main.php"> <button type="button" class="return">Back To Main</button></a>
             
         </form>
     </div>

@@ -61,16 +61,16 @@ include '../db/tables.php';
           <div class="card-icon"><img src="../assets/citizen.png" alt="Citizen"></div>
           <h2 class="card-title">Citizen Login</h2>
           <p class="card-desc">Access civic services</p><br>
-          <a href="../Citizen/login.php" class="card-btn btn-blue">LOG IN</a>
-          <a href="../Citizen/Registration.php" class="card-btn btn-grn">Register</a>
+          <a href="../Citizen/login/login.php" class="card-btn btn-blue">LOG IN</a>
+          <a href="../Citizen/register/Registration.php" class="card-btn btn-grn">Register</a>
         </div>
 
         <div class="card">
           <div class="card-icon"><img src="../assets/worker2.png" alt="Worker"></div>
           <h2 class="card-title">Worker Login</h2>
           <p class="card-desc">Manage daily tasks &amp; reports</p><br>
-          <a href="worker/login.php" class="card-btn btn-orange">LOG IN</a>
-          <a href="worker/register.php" class="card-btn btn-grn">Register</a>
+          <a href="../worker/login/login.php" class="card-btn btn-orange">LOG IN</a>
+          <a href="../worker/register/register.php" class="card-btn btn-grn">Register</a>
         </div>
 
         <div class="card">

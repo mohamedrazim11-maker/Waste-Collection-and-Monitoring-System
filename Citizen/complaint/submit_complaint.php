@@ -1,6 +1,6 @@
 <?php
 session_start();
-include '../db.php'; 
+include '../../db/db.php'; 
 
 // login check
 if(!isset($_SESSION['nic'])) {
