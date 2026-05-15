@@ -59,18 +59,18 @@ if ($messageKey === 'logged_out') {
 
             <form method="POST" action="login_process.php" class="login-form">
                 <label for="username">Username</label>
-                <input id="username" type="text" name="username" placeholder="Enter username" >
+                <input id="username" type="text" name="username" placeholder="Enter username">
                 <span id="usernameError" style="color:red; font-size:12px; display:block;"></span>
 
                 <label for="password">Password</label>
-                <input id="password" type="password" name="password" placeholder="Enter password" >
+                <input id="password" type="password" name="password" placeholder="Enter password">
                 <span id="passwordError" style="color:red; font-size:12px; display:block;"></span>
 
                 <button type="submit">Login</button>
-                <a href="../Main.php"> <button type="button" class>Main</button></a>
+                <a href="../Main.php"> <button type="button" class="main">Main</button></a>
             </form>
 
-            
+
         </div>
     </section>
     <script src="admin_login.js"></script>

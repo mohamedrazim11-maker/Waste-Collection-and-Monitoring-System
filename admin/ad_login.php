@@ -18,33 +18,38 @@
             <h1>Administrator Login</h1>
             <p>Municipal Waste Management Command Center</p>
             <?php
-           if(isset($_GET['msg'])){
-               if($_GET['msg'] == "pwd"){
-                   echo "<p style='color:red;'>Invalid Password!</p>";
-               }
-               elseif($_GET['msg'] == "usr"){
-                   echo "<p style='color:red;'>Invalid User Name !</p>";
-              }
-              elseif($_GET['message'] == "logged_out"){
-                   echo "<p style='color:green;'>You have been logged out.</p>";
-              }
-           }
-?>
+            $loginMessageKey = (string)($_GET['msg'] ?? $_GET['error'] ?? '');
+            $loginMessage = '';
+            $loginMessageColor = 'red';
+
+            if ($loginMessageKey === 'pwd') {
+                $loginMessage = 'Wrong password.';
+            } elseif ($loginMessageKey === 'usr') {
+                $loginMessage = 'Wrong username.';
+            } elseif ((string)($_GET['message'] ?? '') === 'logged_out') {
+                $loginMessage = 'You have been logged out.';
+                $loginMessageColor = 'green';
+            }
+
+            if ($loginMessage !== '') {
+                echo "<p style='color:{$loginMessageColor};'>{$loginMessage}</p>";
+            }
+            ?>
 
             <form method="POST" action="ad_log_process.php" class="login-form">
                 <label for="username">Username</label>
-                <input id="username" type="text" name="username" placeholder="Enter username" >
+                <input id="username" type="text" name="username" placeholder="Enter username">
                 <span id="usernameError" style="color:red; font-size:12px; display:block;"></span>
 
                 <label for="password">Password</label>
-                <input id="password" type="password" name="password" placeholder="Enter password" >
+                <input id="password" type="password" name="password" placeholder="Enter password">
                 <span id="passwordError" style="color:red; font-size:12px; display:block;"></span>
 
                 <button type="submit">Login</button>
-                <a href="../Main.php"> <button type="button" class>Main</button></a>
+                <a href="../Main.php"> <button type="button" class="main">Main</button></a>
             </form>
 
-            
+
         </div>
     </section>
     <script src="admin_login.js"></script>

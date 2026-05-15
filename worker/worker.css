@@ -1,0 +1,34 @@
+ .content-container {
+            padding: 40px;
+            background: white;
+            margin: 20px auto;
+            width: 90%;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th {
+            background-color: #2eb032;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .btn-action {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+            font-weight: 600;
+        }
+        .btn-do { background-color: #2eb032; }
+        .btn-rem { background-color: #e74c3c; }
+        .btn-comp { background-color: #585ae1; }

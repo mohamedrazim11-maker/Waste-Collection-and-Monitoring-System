@@ -38,8 +38,6 @@
     }
 </style>
 
-<script src="/main.js" defer></script>
-</head>
 <div id="loader-wrapper">
     <div class="spinner"></div>
     <div class="loading-text">Preparing your site...</div>
@@ -58,7 +56,6 @@
                 loader.style.display = "none";
             }, 500);
 
-        }, 1250); // Your 5-second delay
+        }, 50); // Your 5-second delay
     });
-    s
 </script>
