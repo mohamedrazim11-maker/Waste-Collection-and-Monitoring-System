@@ -2,7 +2,7 @@
 session_start();
 include '../db.php';
 
-if(isset($_POST['verify'])){
+if (isset($_POST['verify'])) {
     $nic = $_POST['nic'];
     $phone = $_POST['phone'];
     $name = $_POST['name'];
@@ -12,12 +12,11 @@ if(isset($_POST['verify'])){
     $stmt->execute();
     $result = $stmt->get_result();
 
-    if($result->num_rows > 0){
+    if ($result->num_rows > 0) {
         $_SESSION['reset_nic'] = $nic;
         header("Location: reset_password.php");
     } else {
-        echo "<script>alert('Details do not match!'); window.location='forgot_password.php';</script>";
+        echo "<script>alert('Details do not match!'); window.location='../pass/forgot_password.php';</script>";
     }
     $stmt->close();
 }
-?>

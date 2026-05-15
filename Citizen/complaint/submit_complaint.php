@@ -1,6 +1,6 @@
 <?php
 session_start();
-include '../../db/db.php'; 
+include '../db.php';
 
 // login check
 if(!isset($_SESSION['nic'])) {
@@ -32,11 +32,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             alert('Complaint submitted successfully!');
             window.location.href='complaint.php';
         </script>";
-
     } else {
         echo "Error: " . mysqli_error($conn);
     }
 }
 
 mysqli_close($conn);
-?>

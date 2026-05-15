@@ -14,7 +14,7 @@ body {
     justify-content: center;
     background:
         linear-gradient(130deg, rgba(27, 44, 29, 0.82), rgba(27, 44, 29, 0.6)),
-        url('../assets/background.png') center/cover no-repeat;
+        url('../../assets/background.png') center/cover no-repeat;
 }
 
 /* ── Dark overlay on background ── */

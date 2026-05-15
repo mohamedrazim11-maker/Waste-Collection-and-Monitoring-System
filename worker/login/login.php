@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Worker Login</title>
     <link rel="stylesheet" href="login.css">
 </head>
+
 <body>
 
     <div class="overlay"></div>
@@ -14,22 +16,20 @@
         <div class="login_box">
 
             <div class="logo">
-                <img src="../assets/logo.png" alt="Municipal Waste logo" class="login-logo">
+                <img src="../../assets/logo.png" alt="Municipal Waste logo" class="login-logo">
             </div>
 
             <h2>Worker Login</h2>
             <p class="subtitle">Municipal Waste Management Command Center</p>
             <?php
-           if(isset($_GET['msg'])){
-               if($_GET['msg'] == "pwd"){
-                   echo "<p style='color:red;'>Invalid Password!</p>";
-               }
-               elseif($_GET['msg'] == "nic"){
-                   echo "<p style='color:red;'>Invalid NIC Number !</p>";
-              }
-              
-           }
-?>
+            if (isset($_GET['msg'])) {
+                if ($_GET['msg'] == "pwd") {
+                    echo "<p style='color:red;'>Invalid Password!</p>";
+                } elseif ($_GET['msg'] == "nic") {
+                    echo "<p style='color:red;'>Invalid NIC Number !</p>";
+                }
+            }
+            ?>
 
             <form id="loginForm" method="POST" action="login_process.php" novalidate>
 
@@ -45,16 +45,16 @@
 
                 <button type="submit" class="btn_login">LOGIN</button>
 
-                <a href="forgot_password.php" class="btn_forgot">Forgot Password?</a>
+                <a href="../pass/forgot_password.php" class="btn_forgot">Forgot Password?</a>
 
-                <a href="../Main.php" class="btn_back">BACK TO MAIN</a>
+                <a href="../../Main.php" class="btn_back">BACK TO MAIN</a>
 
             </form>
 
             <p class="demo_note">Temporary credentials enabled for demo.</p>
 
             <div class="register_link">
-                <a href="register.php">Create an Account</a>
+                <a href="../register/register.php">Create an Account</a>
             </div>
 
         </div>
@@ -62,4 +62,5 @@
 
     <script src="login.js"></script>
 </body>
+
 </html>

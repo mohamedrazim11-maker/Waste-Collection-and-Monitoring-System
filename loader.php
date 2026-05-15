@@ -38,7 +38,6 @@
     }
 </style>
 
-<script src="/main.js" defer></script>
 <div id="loader-wrapper">
     <div class="spinner"></div>
     <div class="loading-text">Preparing your site...</div>

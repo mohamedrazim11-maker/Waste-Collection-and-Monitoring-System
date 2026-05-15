@@ -46,7 +46,7 @@
                 <span id="passwordError" style="color:red; font-size:12px; display:block;"></span>
 
                 <button type="submit">Login</button>
-                <a href="../Main.php"> <button type="button" class>Main</button></a>
+                <a href="../Main.php"> <button type="button" class="main">Main</button></a>
             </form>
 
 

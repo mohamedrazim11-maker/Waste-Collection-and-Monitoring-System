@@ -20,7 +20,6 @@ include '../db/tables.php';
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="main.css">
-  <script src="main.js" defer></script>
 </head>
 
 
@@ -31,7 +30,7 @@ include '../db/tables.php';
   <div class="banner">
     <nav class="navbar">
       <div class="nav-brand">
-        <img src="../assets/logo.png" class="logo" alt="CityConnect Logo">
+        <img src="../assets/logo.png" class="logo" alt="Municipal Waste logo">
         <div class="nav-brand-text">
           <div class="brand-name">MUNCIPAL WASTE</div>
           <div class="brand-sub">MANAGEMENT SYSTEM</div>

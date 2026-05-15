@@ -254,8 +254,8 @@ include('../../loader.php');
         <div class="nav-brand"><b>Complaint System</b></div>
 
         <div class="nav-right">
-            <a href="../../main/Main.php">Home</a>
-            <a href="../../logout.php">Logout</a>
+            <a href="../../Main.php">Home</a>
+            <a href="../login/logout.php">Logout</a>
             <div class="icon">
                 <a href="../profile/profile.php"><img src="../../assets/profile.png" alt="Profile" class="profile"></a>
             </div>
