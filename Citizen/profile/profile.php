@@ -1,6 +1,6 @@
 <?php
 session_start();
-include "../../db/db.php";
+include "../db.php";
 
 $nic = $_SESSION['nic'];
 $name = $_SESSION['name'];

@@ -1,7 +1,7 @@
    body {
             font-family: Arial;
             background:linear-gradient(130deg, rgba(27, 44, 29, 0.82), rgba(27, 44, 29, 0.6)),
-            url('../assets/background.png') center/cover no-repeat;
+            url('../../assets/background.png') center/cover no-repeat;
             margin: 0;
             height: 130vh;
         }
