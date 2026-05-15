@@ -97,3 +97,15 @@ tr:hover {
   letter-spacing: 3px; 
   color: #666
 }
+
+.nav-right ul li a::after {
+  content: ''; 
+  position: absolute; 
+  bottom: 4px; 
+  left: 18px; 
+  right: 18px;
+  height: 2px; 
+  background: #2eb032; 
+  transform: scaleX(0); 
+  transition: transform 0.3s;
+}

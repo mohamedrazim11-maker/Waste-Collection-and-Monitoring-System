@@ -29,7 +29,7 @@ $result = mysqli_query($conn, $sql);
             </div>
             <div class="nav-right">
                 <ul>
-                    <li><a href="../worker.php">Dashboard</a></li>
+                    <li><a href="worker.php">Dashboard</a></li>
                     <li><a href="worker_tasks.php">My Tasks</a></li>
                     <li><a href="../../index.php">Logout</a></li>
                 </ul>
