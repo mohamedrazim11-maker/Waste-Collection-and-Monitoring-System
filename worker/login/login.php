@@ -21,9 +21,9 @@
 
             <h2>Worker Login</h2>
             <p class="subtitle">Municipal Waste Management Command Center</p>
-            <?php
-            if (isset($_GET['msg'])) {
-                if ($_GET['msg'] == "pwd") {
+            <?php // Starts PHP backend section for error handling.
+            if (isset($_GET['msg'])) {  // Checks whether an error message
+                if ($_GET['msg'] == "pwd") {  // Checks whether an error password
                     echo "<p style='color:red;'>Invalid Password!</p>";
                 } elseif ($_GET['msg'] == "nic") {
                     echo "<p style='color:red;'>Invalid NIC Number !</p>";
@@ -31,10 +31,12 @@
             }
             ?>
 
+            <!-- Creates the login form and securely sends user data to login_process.php using POST method. -->
+
             <form id="loginForm" method="POST" action="login_process.php" novalidate>
 
                 <div class="form_group">
-                    <label for="nic">NIC Number</label>
+                    <label for="nic">NIC Number</label> 
                     <input type="text" id="nic" name="nic" placeholder="Enter NIC Number">
                 </div>
 
