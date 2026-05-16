@@ -1,6 +1,6 @@
 <?php
 session_start();
-include '../db.php';
+require_once __DIR__ . '/../../db/db.php';
 
 if (isset($_POST['updatepassword']) && isset($_SESSION['reset_nic'])) {
     $pass1 = $_POST['new_password'];
@@ -18,7 +18,7 @@ if (isset($_POST['updatepassword']) && isset($_SESSION['reset_nic'])) {
 
             session_destroy();
 
-            header("Location: login.php?msg=success");
+            header("Location: http://localhost/Waste-Collection-and-Monitoring-System/Citizen/login/login.php?msg=success");
             exit();
         } else {
             echo "Error updating password: " . $conn->error;

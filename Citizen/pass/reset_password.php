@@ -9,7 +9,7 @@ if (!isset($_SESSION['reset_nic'])) {
 <html>
 
 <head>
-    <title>Set New Password</title>
+    <title>Reset Password</title>
     <link rel="stylesheet" href="../Citizen.css">
 </head>
 

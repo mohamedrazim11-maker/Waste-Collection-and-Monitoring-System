@@ -1,6 +1,6 @@
 <?php
 session_start();
-include '../db.php';
+require_once __DIR__ . '/../../db/db.php';
 
 if (isset($_POST['verify'])) {
     $nic = $_POST['nic'];
