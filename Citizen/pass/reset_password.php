@@ -18,7 +18,7 @@ if (!isset($_SESSION['reset_nic'])) {
         <div class="log">
             <img src="../../assets/logo.png" alt="Municipal Waste logo" class="log">
         </div>
-        <h2>New Password</h2>
+        <h2>Reset Password</h2>
         <form method="POST" action="update_password.php" id="resetForm">
             <label>New Password:</label>
             <input type="password" name="new_password" id="new_password"><br><br>
