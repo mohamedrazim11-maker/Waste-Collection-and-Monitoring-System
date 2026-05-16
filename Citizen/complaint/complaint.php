@@ -101,7 +101,7 @@ include('../../loader.php');
         </form>
 
     </div>
-
+<script src="complaint.js"></script>
 </body>
 
 </html>
