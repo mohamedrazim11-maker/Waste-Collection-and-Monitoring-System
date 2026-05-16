@@ -14,6 +14,10 @@ function admin_db_connection(): mysqli
 function fetch_scalar_int(mysqli $con, string $sql): int
 {
     $result = mysqli_query($con, $sql);
+    if (!$result instanceof mysqli_result) {
+        return 0;
+    }
+
     $row = mysqli_fetch_row($result);
     return isset($row[0]) ? (int)$row[0] : 0;
 }
@@ -32,7 +36,6 @@ function get_dashboard_kpis(mysqli $con): array
     return [
         'households' => fetch_scalar_int($con, 'SELECT COUNT(*) FROM households'),
         'staff' => fetch_scalar_int($con, 'SELECT COUNT(*) FROM staff'),
-        'vehicles' => fetch_scalar_int($con, 'SELECT COUNT(*) FROM vehicles'),
         'schedules' => fetch_scalar_int($con, 'SELECT COUNT(*) FROM collection_schedule'),
         'total_complaints' => fetch_scalar_int($con, 'SELECT COUNT(*) FROM complaints'),
         'pending_complaints' => $pendingComplaints,
@@ -40,29 +43,6 @@ function get_dashboard_kpis(mysqli $con): array
         'completed_collections' => $completedCollections,
         'completion_rate' => $completionRate,
     ];
-}
-
-function get_vehicle_status_breakdown(mysqli $con): array
-{
-    $query = "SELECT COALESCE(status, 'Unknown') AS status_label, COUNT(*) AS total
-              FROM vehicles
-              GROUP BY status_label
-              ORDER BY total DESC, status_label ASC";
-    $result = mysqli_query($con, $query);
-
-    if (!$result instanceof mysqli_result) {
-        return [];
-    }
-
-    $rows = [];
-    while ($row = mysqli_fetch_assoc($result)) {
-        $rows[] = [
-            'status' => (string)$row['status_label'],
-            'total' => (int)$row['total'],
-        ];
-    }
-
-    return $rows;
 }
 
 function table_column_exists(mysqli $con, string $table, string $column): bool
@@ -86,15 +66,11 @@ function ensure_assignment_schema(mysqli $con): void
         }
     }
 
-    if (!table_column_exists($con, 'vehicles', 'district')) {
-        mysqli_query($con, "ALTER TABLE vehicles ADD COLUMN district VARCHAR(20) NULL");
-    }
-
     $recordColumns = [
         'assigned_worker_id' => 'ALTER TABLE collection_records ADD COLUMN assigned_worker_id INT NULL',
-        'vehicle_id' => 'ALTER TABLE collection_records ADD COLUMN vehicle_id INT NULL',
         'complaint_id' => 'ALTER TABLE collection_records ADD COLUMN complaint_id INT NULL',
         'district' => 'ALTER TABLE collection_records ADD COLUMN district VARCHAR(20) NULL',
+        'timestamp' => 'ALTER TABLE collection_records ADD COLUMN timestamp DATETIME NULL DEFAULT CURRENT_TIMESTAMP',
     ];
 
     foreach ($recordColumns as $column => $sql) {
@@ -229,30 +205,43 @@ function get_recent_collection_records(mysqli $con, int $limit = 6): array
 {
     $limit = max(1, $limit);
     $hasWorkerId = table_column_exists($con, 'collection_records', 'assigned_worker_id');
-    $hasVehicleId = table_column_exists($con, 'collection_records', 'vehicle_id');
     $hasDistrict = table_column_exists($con, 'collection_records', 'district');
+    $hasScheduleId = table_column_exists($con, 'collection_records', 'schedule_id');
+
+    $hasTimestamp = table_column_exists($con, 'collection_records', 'timestamp');
+    $hasSubmittedAt = table_column_exists($con, 'collection_records', 'submitted_at');
+
+    $timestampSelect = "'' AS timestamp";
+    $orderBy = 'cr.collection_id DESC';
+    if ($hasTimestamp) {
+        $timestampSelect = 'cr.timestamp';
+        $orderBy = 'cr.timestamp DESC, cr.collection_id DESC';
+    } elseif ($hasSubmittedAt) {
+        $timestampSelect = 'cr.submitted_at AS timestamp';
+        $orderBy = 'cr.submitted_at DESC, cr.collection_id DESC';
+    }
 
     $workerSelect = $hasWorkerId ? 's.staff_name AS worker_name,' : "'' AS worker_name,";
-    $vehicleSelect = $hasVehicleId ? 'v.vehicle_number,' : "'' AS vehicle_number,";
     $districtSelect = $hasDistrict ? 'cr.district,' : "'' AS district,";
 
     $workerJoin = $hasWorkerId ? 'LEFT JOIN staff s ON s.staff_id = cr.assigned_worker_id' : '';
-    $vehicleJoin = $hasVehicleId ? 'LEFT JOIN vehicles v ON v.vehicle_id = cr.vehicle_id' : '';
+    $scheduleJoin = $hasScheduleId ? 'LEFT JOIN collection_schedule cs ON cs.schedule_id = cr.schedule_id' : 'LEFT JOIN collection_schedule cs ON 1 = 0';
 
-    $query = "SELECT cr.collection_id, cr.status, cr.timestamp, h.name AS household_name, cs.area,
+    $query = "SELECT cr.collection_id, cr.status, $timestampSelect, h.name AS household_name, cs.area,
                      $workerSelect
-                     $vehicleSelect
                      $districtSelect
                      cr.household_id
               FROM collection_records cr
               LEFT JOIN households h ON h.household_id = cr.household_id
-              LEFT JOIN collection_schedule cs ON cs.schedule_id = cr.schedule_id
+              $scheduleJoin
               $workerJoin
-              $vehicleJoin
-              ORDER BY cr.timestamp DESC, cr.collection_id DESC
+              ORDER BY $orderBy
               LIMIT $limit";
 
     $result = mysqli_query($con, $query);
+    if (!$result instanceof mysqli_result) {
+        return [];
+    }
 
     $rows = [];
     while ($row = mysqli_fetch_assoc($result)) {
@@ -272,7 +261,6 @@ function get_recent_collection_records(mysqli $con, int $limit = 6): array
             'household_name' => (string)($row['household_name'] ?? 'Unknown household'),
             'area' => $area,
             'worker_name' => (string)($row['worker_name'] ?? ''),
-            'vehicle_number' => (string)($row['vehicle_number'] ?? ''),
         ];
     }
 
@@ -436,53 +424,12 @@ function get_available_workers_by_district(mysqli $con): array
     return $grouped;
 }
 
-function get_available_vehicles_by_district(mysqli $con): array
+function assign_resources_for_complaint(mysqli $con, int $complaintId, int $workerId): array
 {
-    $hasDistrict = table_column_exists($con, 'vehicles', 'district');
-    $hasType = table_column_exists($con, 'vehicles', 'type');
-    $statusFilter = "WHERE LOWER(COALESCE(status, 'active')) IN ('active', 'available')";
-
-    $districtSelect = $hasDistrict ? 'district' : "'' AS district";
-    $typeSelect = $hasType ? 'type' : "'' AS type";
-
-    $query = "SELECT vehicle_id, vehicle_number, $typeSelect, $districtSelect
-              FROM vehicles
-              $statusFilter
-              ORDER BY district ASC, vehicle_number ASC, vehicle_id ASC";
-
-    $result = mysqli_query($con, $query);
-    if (!$result instanceof mysqli_result) {
-        return [];
-    }
-
-    $grouped = [];
-    while ($row = mysqli_fetch_assoc($result)) {
-        $district = trim((string)($row['district'] ?? ''));
-        if ($district === '') {
-            $district = 'Unassigned';
-        }
-
-        if (!isset($grouped[$district])) {
-            $grouped[$district] = [];
-        }
-
-        $grouped[$district][] = [
-            'vehicle_id' => (int)$row['vehicle_id'],
-            'vehicle_number' => (string)($row['vehicle_number'] ?? ''),
-            'type' => (string)($row['type'] ?? ''),
-            'district' => $district,
-        ];
-    }
-
-    return $grouped;
-}
-
-function assign_resources_for_complaint(mysqli $con, int $complaintId, int $workerId, int $vehicleId): array
-{
-    if ($complaintId <= 0 || $workerId <= 0 || $vehicleId <= 0) {
+    if ($complaintId <= 0 || $workerId <= 0) {
         return [
             'ok' => false,
-            'message' => 'Please select complaint, worker, and vehicle.',
+            'message' => 'Please select complaint and worker.',
         ];
     }
 
@@ -634,34 +581,6 @@ function assign_resources_for_complaint(mysqli $con, int $complaintId, int $work
             throw new RuntimeException('Selected worker is not in the same district as the complaint.');
         }
 
-        $vehicleSql = "SELECT vehicle_id, district, status
-                       FROM vehicles
-                       WHERE vehicle_id = ?
-                       LIMIT 1";
-        $vehicleStmt = mysqli_prepare($con, $vehicleSql);
-        if (!$vehicleStmt) {
-            throw new RuntimeException('Could not read vehicle details.');
-        }
-
-        mysqli_stmt_bind_param($vehicleStmt, 'i', $vehicleId);
-        mysqli_stmt_execute($vehicleStmt);
-        $vehicleResult = mysqli_stmt_get_result($vehicleStmt);
-        $vehicle = $vehicleResult ? mysqli_fetch_assoc($vehicleResult) : null;
-
-        if (!$vehicle) {
-            throw new RuntimeException('Selected vehicle was not found.');
-        }
-
-        $vehicleStatus = strtolower(trim((string)($vehicle['status'] ?? 'available')));
-        if (!in_array($vehicleStatus, ['available', 'active'], true)) {
-            throw new RuntimeException('Selected vehicle is not currently available.');
-        }
-
-        $vehicleDistrict = trim((string)($vehicle['district'] ?? ''));
-        if ($vehicleDistrict !== '' && strtolower($vehicleDistrict) !== strtolower($district)) {
-            throw new RuntimeException('Selected vehicle is not in the same district as the complaint.');
-        }
-
         $householdId = isset($complaint['household_id']) && $complaint['household_id'] !== null
             ? (int)$complaint['household_id']
             : null;
@@ -699,8 +618,8 @@ function assign_resources_for_complaint(mysqli $con, int $complaintId, int $work
 
         $recordStatus = 'Assigned';
         if ($householdId !== null) {
-            $recordSql = 'INSERT INTO collection_records (household_id, schedule_id, status, timestamp, assigned_worker_id, vehicle_id, complaint_id, district)
-                          VALUES (?, NULL, ?, NOW(), ?, ?, ?, ?)';
+            $recordSql = 'INSERT INTO collection_records (household_id, schedule_id, status, timestamp, assigned_worker_id, complaint_id, district)
+                          VALUES (?, NULL, ?, NOW(), ?, ?, ?)';
             $recordStmt = mysqli_prepare($con, $recordSql);
             if (!$recordStmt) {
                 throw new RuntimeException('Could not create collection record.');
@@ -708,18 +627,17 @@ function assign_resources_for_complaint(mysqli $con, int $complaintId, int $work
 
             mysqli_stmt_bind_param(
                 $recordStmt,
-                'isiiis',
+                'isiis',
                 $householdId,
                 $recordStatus,
                 $workerId,
-                $vehicleId,
                 $complaintId,
                 $district
             );
             mysqli_stmt_execute($recordStmt);
         } else {
-            $recordSql = 'INSERT INTO collection_records (household_id, schedule_id, status, timestamp, assigned_worker_id, vehicle_id, complaint_id, district)
-                          VALUES (NULL, NULL, ?, NOW(), ?, ?, ?, ?)';
+            $recordSql = 'INSERT INTO collection_records (household_id, schedule_id, status, timestamp, assigned_worker_id, complaint_id, district)
+                          VALUES (NULL, NULL, ?, NOW(), ?, ?, ?)';
             $recordStmt = mysqli_prepare($con, $recordSql);
             if (!$recordStmt) {
                 throw new RuntimeException('Could not create collection record.');
@@ -727,10 +645,9 @@ function assign_resources_for_complaint(mysqli $con, int $complaintId, int $work
 
             mysqli_stmt_bind_param(
                 $recordStmt,
-                'siiis',
+                'siis',
                 $recordStatus,
                 $workerId,
-                $vehicleId,
                 $complaintId,
                 $district
             );
@@ -753,19 +670,11 @@ function assign_resources_for_complaint(mysqli $con, int $complaintId, int $work
         mysqli_stmt_bind_param($workerUpdateStmt, 'i', $workerId);
         mysqli_stmt_execute($workerUpdateStmt);
 
-        $vehicleUpdateStmt = mysqli_prepare($con, "UPDATE vehicles SET status = 'On Route' WHERE vehicle_id = ?");
-        if (!$vehicleUpdateStmt) {
-            throw new RuntimeException('Could not update vehicle status.');
-        }
-
-        mysqli_stmt_bind_param($vehicleUpdateStmt, 'i', $vehicleId);
-        mysqli_stmt_execute($vehicleUpdateStmt);
-
         mysqli_commit($con);
 
         return [
             'ok' => true,
-            'message' => 'Worker and vehicle assigned successfully. Collection record created.',
+            'message' => 'Worker assigned successfully. Collection record created.',
         ];
     } catch (Throwable $exception) {
         mysqli_rollback($con);

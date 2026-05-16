@@ -8,7 +8,7 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="about.css">
-   
+
 </head>
 
 <body>
@@ -95,9 +95,9 @@
             </div>
 
             <div class="card">
-                <div class="card-icon">🚛</div>
+                <div class="card-icon">🗂️</div>
                 <h3>Task Allocation</h3>
-                <p>Supervisors can assign workers, vehicles, and collection schedules.</p>
+                <p>Supervisors can assign workers and collection schedules.</p>
             </div>
 
             <div class="card">
