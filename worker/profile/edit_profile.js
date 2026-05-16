@@ -1,4 +1,3 @@
-<script>
 document.querySelector("form").addEventListener("submit", function(e){
 
     let name = document.forms[0]["up_name"].value.trim();
@@ -36,4 +35,3 @@ document.querySelector("form").addEventListener("submit", function(e){
     }
 
 });
-</script>

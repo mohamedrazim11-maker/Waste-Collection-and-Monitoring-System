@@ -16,7 +16,7 @@ $update = "UPDATE staff
 $result = mysqli_query($conn, $update);
 
 if ($result) {
-    header("Location: ../login/login.php?msg=updt");
+    header("Location: worker_profile.php?msg=updt");
     exit();
 } else {
     echo "Update Failed: " . mysqli_error($conn);

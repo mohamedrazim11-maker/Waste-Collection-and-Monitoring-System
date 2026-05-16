@@ -44,9 +44,9 @@ if ($result && mysqli_num_rows($result) > 0) {
             </div>
             <div class="nav-right">
                 <ul>
-                    <li><a href="../worker.php">Dashboard</a></li>
-                    <li><a href="../worker_tasks.php">My Tasks</a></li>
-                    <li><a href="../index.php">Logout</a></li>
+                    <li><a href="../functions/worker.php">Dashboard</a></li>
+                    <li><a href="../functions/worker_tasks.php">My Tasks</a></li>
+                    <li><a href="../../index.php">Logout</a></li>
                 </ul>
             </div>
         </nav>
@@ -80,8 +80,7 @@ if ($result && mysqli_num_rows($result) > 0) {
                 <input value="<?php echo htmlspecialchars($contact); ?>" >
 
                 <a href="edit_profile.php"> <button type="button">Edit Profile</button></a>
-                <a href="../worker.php"> <button type="button" class="return">Return</button></a>
-
+                <a href="../functions/worker.php"> <button type="button" class="return">Cancel</button></a>
 
             </div>
         </div>
