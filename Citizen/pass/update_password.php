@@ -18,7 +18,7 @@ if (isset($_POST['updatepassword']) && isset($_SESSION['reset_nic'])) {
 
             session_destroy();
 
-            header("Location: http://localhost/Waste-Collection-and-Monitoring-System/Citizen/login/login.php?msg=success");
+            header("Location: http://localhost/JS Project/Citizen/login/login.php?msg=success");
             exit();
         } else {
             echo "Error updating password: " . $conn->error;
