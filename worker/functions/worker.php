@@ -44,9 +44,12 @@ if (!$result) {
             </div>
             <div class="nav-right">
                 <ul>
-                    <li><a href="../profile/worker_profile.php">Profile</a></li>
+                    
                     <li><a href="worker_tasks.php">My Tasks</a></li>
                     <li><a href="../../index.php">Logout</a></li>
+                    <li><div class="icon">
+                    <a href="../profile/worker_profile.php"><img src="../../assets/profile.png" alt="Profile" class="profile"></a>
+                    </div></li>
                 </ul>
             </div>
         </nav>

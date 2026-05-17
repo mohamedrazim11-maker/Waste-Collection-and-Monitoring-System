@@ -1,4 +1,14 @@
- .content-container {
+profile {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid #2eb032;
+            display: block;
+        }
+
+.content-container {
             padding: 40px;
             background: white;
             margin: 20px auto;
