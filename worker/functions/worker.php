@@ -28,7 +28,7 @@ if (!$result) {
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="func.css">
-    <link rel="stylesheet" href="worker.css">
+
 </head>
 
 <body>
