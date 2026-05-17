@@ -32,8 +32,6 @@ if (!$result) {
 </head>
 
 <body>
-    <div class="banner">
-
         <nav class="navbar">
             <div class="nav-brand">
                 <img src="../../assets/logo.png" class="logo" alt="Logo">
@@ -53,16 +51,16 @@ if (!$result) {
                 </ul>
             </div>
         </nav>
-        <?php
+       
 
 
-        echo  "<div class='content-container'><h2>Complaint Details Table</h2>";
-        echo  "<table border='1' cellpadding='10'>";
+         <div class='content-container'><h2>Complaint Details Table</h2>
+         <table border='1' cellpadding='10'>
 
 
 
-        echo  "<tr>
-         <th>Complaint Name</th>
+          <tr>
+          <th>Complaint Name</th>
           <th>District</th>
           <th>Area</th>
           <th>Contact Number</th>
@@ -70,8 +68,9 @@ if (!$result) {
           <th>Submitted_on</th>
           <th>do\t</th>            
           <th>Remove</th>
-          <th>Completed</th>";
-        echo "</tr>";
+          <th>Completed</th>
+          </tr>
+           <?php
         while ($row = mysqli_fetch_assoc($result)) {
 
             if (($row['worker_nic'] == $nic && $row['status'] == 'Picked') || ($row['status'] != "completed" && $row['status'] != 'Picked')) {      //if one worker picked one job
