@@ -56,11 +56,7 @@ $nic = $_SESSION['nic'];
             <a href="../complaint/complaint.php"> <button type="button" class="return">Return</button></a>
         </form>
     </div>
-
-    <button type="submit" name="update">Update Profile</button>
-    <a href="../complaint/complaint.php"> <button type="button" class="return">Return</button></a>
-</form>
-</div>
+    <script src="edit_prof.js" defer></script>
     
 </body>
 

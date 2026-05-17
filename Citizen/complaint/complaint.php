@@ -14,7 +14,7 @@ $name = $_SESSION['name'];
 $district = $_SESSION['district'];
 $contact = $_SESSION['phone'];
 
-include('../../loader.php');
+
 ?>
 
 <!DOCTYPE html>

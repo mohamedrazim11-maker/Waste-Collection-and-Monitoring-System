@@ -25,7 +25,6 @@ include '../db/tables.php';
 
 
 <body>
-  <?php include '../loader.php'; ?>
 
   <div class="banner">
     <nav class="navbar">
