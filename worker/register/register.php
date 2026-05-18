@@ -61,7 +61,7 @@
             <input type="number" name="age" id="age" placeholder="Enter Age">
             <span id="ageError" style="color:red; font-size:12px; display:block;"></span>
 
-            <label>Password:</label>\
+            <label>Password:</label>
             <input type="password" name="password" id="password" placeholder="Enter Password">
             <span id="passwordError" style="color:red; font-size:12px; display:block;"></span>
 
