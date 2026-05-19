@@ -49,7 +49,7 @@ $nic = $_SESSION['nic'];
 
 
             <button type="submit" name="update">Update Profile</button>
-            <a href="worker_profile.php"> <button type="button" class="return">Return</button></a>
+            <a href="worker_profile.php"> <button type="button" class="return">Back</button></a>
         </form>
     </div>
 <script src="edit_profile.js"></script>

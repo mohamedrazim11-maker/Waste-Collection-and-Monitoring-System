@@ -16,7 +16,6 @@ if (isset($_GET['submit_process'])) {
              complaint_id=$c_id";
     $update = mysqli_query($conn, $sql);
 
-    $_SESSION['remove'] = "remove";
     header("Location: worker.php");
   }
 };
